@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - CST with Narayni</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        teal: {
+                            deep: '#16362D',
+                            dark: '#0E2922',
+                            medium: '#203B32',
+                            light: '#2C5446'
+                        },
+                        cream: {
+                            base: '#F8F5E9',
+                            light: '#FCF9F2',
+                            dark: '#EDE4D1'
+                        },
+                        gold: {
+                            polished: '#D3A169',
+                            light: '#E6B57D',
+                            dark: '#956537',
+                            bronze: '#B8854F'
+                        },
+                        charcoal: {
+                            soft: '#203B32',
+                            muted: '#5A6961'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Noto Serif Devanagari"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #16362D;
+            color: #203B32;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-serif-luxury {
+            font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', Georgia, serif;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #D3A169 0%, #B8854F 50%, #956537 100%);
+            color: #16362D;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(211, 161, 105, 0.25);
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #E6B57D 0%, #D3A169 50%, #B8854F 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(211, 161, 105, 0.4);
+        }
+
+        .luxury-card-shadow {
+            box-shadow: 0 10px 30px -5px rgba(22, 54, 45, 0.08), 0 0 0 1px rgba(211, 161, 105, 0.25);
+        }
+
+        .bg-dots-pattern {
+            background-image: radial-gradient(#D3A169 1px, transparent 1px);
+            background-size: 18px 18px;
+            opacity: 0.12;
+        }
+
+        .diamond-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        @media (min-width: 640px) {
+            .diamond-divider { margin: 2.5rem 0; }
+        }
+        .diamond-divider::before, .diamond-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(211, 161, 105, 0.6), transparent);
+        }
+        .diamond-divider span {
+            padding: 0 12px;
+            color: #D3A169;
+            font-size: 0.75rem;
+        }
+
+        .gold-glow-border {
+            box-shadow: inset 0 0 0 1px rgba(211, 161, 105, 0.4), 0 0 25px rgba(211, 161, 105, 0.15);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen relative flex flex-col justify-between selection:bg-gold-polished selection:text-teal-deep">
+
+    <!-- Top Left Accent -->
+    <div class="fixed top-0 left-0 w-48 sm:w-80 h-48 sm:h-80 pointer-events-none z-10 opacity-90">
+        <svg viewBox="0 0 200 200" class="w-full h-full text-teal-deep">
+            <path fill="currentColor" d="M0,0 L120,0 C80,40 100,100 0,140 Z" />
+            <path fill="none" stroke="#D3A169" stroke-width="2.5" d="M120,0 C80,40 100,100 0,140" />
+            <path fill="none" stroke="#E6B57D" stroke-width="0.8" opacity="0.6" d="M122,0 C82,40 102,100 0,142" />
+        </svg>
+    </div>
+
+    <div class="fixed inset-0 bg-dots-pattern pointer-events-none z-0"></div>
+
+    <!-- Header -->
+    <header class="relative z-40 max-w-7xl mx-auto px-3 sm:px-8 pt-6 pb-2 w-full overflow-hidden">
+        <div class="bg-cream-base/95 backdrop-blur-md rounded-2xl px-3 sm:px-6 py-4 border border-gold-polished/40 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+
+            <a href="../index.html" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-12 h-12 rounded-full border-2 border-gold-polished flex items-center justify-center bg-teal-deep text-gold-polished shadow-inner overflow-hidden">
+                    <img src="../logo.png" alt="Logo" class="w-full h-full object-cover" />
+                </div>
+                <div>
+                    <h1 class="font-serif-luxury text-2xl font-bold tracking-wide text-teal-deep leading-none">CSTwithNarayni</h1>
+                    <p class="text-[10px] text-charcoal-muted uppercase tracking-wider sm:tracking-widest mt-0.5" data-i18n="subtitle">Medicine-Free Treatment</p>
+                </div>
+            </a>
+
+            <nav class="flex items-center gap-1 sm:gap-2 bg-teal-deep/5 p-1.5 rounded-xl border border-gold-polished/20">
+                <a href="../index.html" class="px-2 sm:px-4 py-2 rounded-lg text-[10px] sm:text-sm font-medium text-teal-deep bg-cream-light font-serif-luxury font-semibold shadow-sm" data-i18n="nav_home">HOME</a>
+                <a href="../index.html#page-about" class="px-2 sm:px-4 py-2 rounded-lg text-[10px] sm:text-sm font-medium text-charcoal-soft hover:text-teal-deep font-serif-luxury font-semibold" data-i18n="nav_about">ABOUT US</a>
+                <a href="../index.html#page-impact" class="px-2 sm:px-4 py-2 rounded-lg text-[10px] sm:text-sm font-medium text-charcoal-soft hover:text-teal-deep font-serif-luxury font-semibold" data-i18n="nav_impact">IMPACT & REVIEWS</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="lang-toggle-btn" onclick="toggleLanguage()" class="px-3 py-2 rounded-xl text-xs font-serif-luxury font-semibold border border-gold-polished/40 bg-teal-deep text-gold-polished hover:bg-teal-dark transition-all flex items-center gap-1.5 shadow-sm cursor-pointer" title="Switch Language / भाषा बदला">
+                    <i class="fa-solid fa-globe text-xs"></i>
+                    <span id="lang-btn-text" class="tracking-wide font-sans text-xs font-semibold">मराठी</span>
+                </button>
+
+                <a href="../index.html" class="btn-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wider uppercase font-sans flex items-center gap-2">
+                    <span data-i18n="book_session">Book Session</span>
+                    <i class="fa-solid fa-calendar-check text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative z-20 max-w-5xl mx-auto px-2 sm:px-6 my-6 w-full flex-grow">
+        <div class="relative bg-cream-base rounded-[2.5rem] sm:rounded-[3.5rem] border-2 border-gold-polished/50 p-6 sm:p-10 md:p-14 shadow-2xl gold-glow-border overflow-hidden">
+
+            <div class="diamond-divider max-w-md mx-auto my-0 mb-6 px-2">
+                <span data-i18n="contact_badge">◆ &nbsp; CONTACT US &nbsp; ◆</span>
+            </div>
+
+            <!-- Page Title Header -->
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <h1 class="font-serif-luxury text-3xl sm:text-5xl text-teal-deep font-bold" data-i18n="contact_title">Contact Us</h1>
+                <p class="text-xs text-gold-dark font-medium mt-2 uppercase tracking-wider" data-i18n="contact_updated">We are here to support your Health & Recovery Journey</p>
+                <p class="text-charcoal-soft text-sm sm:text-base leading-relaxed mt-4" data-i18n="contact_intro">Have questions about Craniosacral Therapy (CST) or want to schedule your session? Get in touch with us through any of the channels below.</p>
+            </div>
+
+            <!-- Content Card -->
+            <div class="bg-cream-light rounded-2xl border border-gold-polished/30 p-6 sm:p-10 luxury-card-shadow space-y-6 text-charcoal-soft text-sm leading-relaxed">
+
+                <div class="p-4 rounded-xl bg-teal-deep/5 border-l-4 border-gold-polished">
+                    <h3 class="font-bold text-teal-deep" data-i18n="contact_box_title">Fastest Way to Book</h3>
+                    <p class="mt-1" data-i18n="contact_box_text">WhatsApp is our preferred channel for quick session scheduling and consultations. You can reach us directly at +91 9529618315.</p>
+                </div>
+
+                <div>
+                    <h2 class="font-serif-luxury text-xl font-bold text-teal-deep mb-2" data-i18n="sec1_title">1. Direct Contact Details</h2>
+                    <p class="whitespace-pre-line" data-i18n="sec1_text">Email: support@cstwithnarayni.com&#10;Phone / WhatsApp: +91 9529618315&#10;Location: Pune, Satara & Sangli (Maharashtra, India)</p>
+                </div>
+
+                <div>
+                    <h2 class="font-serif-luxury text-xl font-bold text-teal-deep mb-2" data-i18n="sec2_title">2. Working Hours</h2>
+                    <p class="whitespace-pre-line" data-i18n="sec2_text">Monday to Saturday: 9:00 AM – 6:00 PM&#10;Sunday: By prior appointment only</p>
+                </div>
+
+                <div>
+                    <h2 class="font-serif-luxury text-xl font-bold text-teal-deep mb-2" data-i18n="sec3_title">3. Primary Treatment Locations</h2>
+                    <p data-i18n="sec3_text">Pune (PCMC, Hadapsar, Viman Nagar, Loni Kalbhor, Akurdi) and monthly consultation camps in Sangli and Satara.</p>
+                </div>
+
+                <div>
+                    <h2 class="font-serif-luxury text-xl font-bold text-teal-deep mb-2" data-i18n="sec4_title">4. Send Us a Message</h2>
+                    <p data-i18n="sec4_text">Feel free to drop us an email or message on WhatsApp for customized session bookings or corporate/wellness consultations.</p>
+                </div>
+
+                <!-- Action Button Grid -->
+                <div class="pt-4 flex flex-wrap items-center gap-4">
+                    <a href="https://wa.me/919529618315?text=Hello%20Narayni%20mam.%20I%20want%20CST%20session." target="_blank" rel="noopener noreferrer" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span data-i18n="btn_whatsapp">Message on WhatsApp</span>
+                    </a>
+                    <a href="mailto:support@cstwithnarayni.com" class="px-6 py-3 rounded-xl bg-teal-deep text-cream-base hover:bg-teal-dark transition-all text-xs sm:text-sm font-medium border border-gold-polished/30 flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-gold-polished"></i>
+                        <span data-i18n="btn_email">Email Us</span>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Bottom Back Link -->
+            <div class="mt-8 text-center">
+                <a href="../index.html" class="inline-flex items-center gap-2 text-xs font-bold text-teal-deep hover:text-gold-dark transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span data-i18n="back_home">Back to Home</span>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+        <footer class="relative z-30 bg-teal-dark border-t-2 border-gold-polished text-cream-base py-10 px-6 sm:px-12 mt-8 overflow-hidden">
+        
+        <!-- Bottom Left Gold Leaf Line-Art -->
+        <div class="absolute bottom-0 left-0 w-40 sm:w-64 h-40 sm:h-64 pointer-events-none opacity-40 text-gold-polished">
+            <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M10,190 Q60,120 120,80 M120,80 Q100,50 80,30 M120,80 Q150,70 170,50 M60,120 Q40,90 20,80 M80,100 Q110,110 130,130"></path>
+                <path d="M20,180 Q80,100 150,40 M80,100 Q60,70 50,50 M110,80 Q130,60 140,40"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full border border-gold-polished flex items-center justify-center text-gold-polished bg-teal-deep">
+                        <span class="font-serif-luxury font-bold">CST</span>
+                    </div>
+                    <span class="font-serif-luxury text-xl font-bold text-gold-light">CST with Narayni</span>
+                </div>
+                <p class="text-xs text-cream-base/70 leading-relaxed font-light" data-i18n="footer_brand_desc">
+                    Gentle, medicine-free treatment that guides your body in restoring its health.
+                </p>
+                <div class="flex items-center gap-4 pt-2">
+                    <a href="https://www.instagram.com/cstwithnarayni" target="_blank" rel="noopener noreferrer" class="text-cream-base/60 hover:text-gold-polished transition-colors text-lg">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@cstwithnarayni" target="_blank" rel="noopener noreferrer" class="text-cream-base/60 hover:text-gold-polished transition-colors text-lg">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/narayanimhetre" target="_blank" rel="noopener noreferrer" class="text-cream-base/60 hover:text-gold-polished transition-colors text-lg">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif-luxury font-bold text-gold-light text-base mb-3 border-b border-gold-polished/20 pb-1" data-i18n="footer_quick_links">Quick Links</h4>
+                <ul class="space-y-2 text-xs text-cream-base/80">
+                    <li><a href="../index.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_home_spec">Home & Specialties</a></li>
+                    <li><a href="../index.html#page-about" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_about_blogs">About Therapist & Blogs</a></li>
+                    <li><a href="../index.html#page-impact" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_impact">Impact & Reviews</a></li>
+                    <li><a href="../index.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_schedule">Schedule Consultation</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif-luxury font-bold text-gold-light text-base mb-3 border-b border-gold-polished/20 pb-1" data-i18n="footer_legal">Legal & Policies</h4>
+                <ul class="space-y-2 text-xs text-cream-base/80">
+                    <li><a href="new_privacy_policy.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_privacy">Privacy Policy</a></li>
+                    <li><a href="new_terms_and_conditions.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_terms">Terms & Conditions</a></li>
+                    <li><a href="new_shipping_policy.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_shipping">Shipping Policy</a></li>
+                    <li><a href="new_cancellations_and_refunds.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_cancellations">Cancellations & Refunds</a></li>
+                    <li><a href="new_contact.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_contact">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="font-serif-luxury font-bold text-gold-light text-base mb-1 border-b border-gold-polished/20 pb-1" data-i18n="footer_location_title">Our Location</h4>
+                <p class="text-xs text-cream-base/70"><i class="fa-solid fa-location-dot text-gold-polished mr-1.5"></i> <span data-i18n="footer_location_val">Pune • Satara • Sangli</span></p>
+                <p class="text-xs text-cream-base/70"><i class="fa-solid fa-envelope text-gold-polished mr-1.5"></i> support@cstwithnarayni.com</p>
+                <p class="text-xs text-cream-base/70"><i class="fa-solid fa-phone text-gold-polished mr-1.5"></i> +91 9529618315</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Translation Manager Script -->
+    <script>
+        (function() {
+            const fallbackTranslations = {
+            "en": {
+                        "subtitle": "Medicine-Free Treatment",
+                        "nav_home": "HOME",
+                        "nav_about": "ABOUT US",
+                        "nav_impact": "IMPACT & REVIEWS",
+                        "book_session": "Book Session",
+                        "contact_badge": "CONTACT US",
+                        "contact_title": "Contact Us",
+                        "contact_updated": "We are here to support your Health & Recovery Journey",
+                        "contact_intro": "Have questions about Craniosacral Therapy (CST) or want to schedule your session? Get in touch with us through any of the channels below.",
+                        "contact_box_title": "Fastest Way to Book",
+                        "contact_box_text": "WhatsApp is our preferred channel for quick session scheduling and consultations. You can reach us directly at +91 9529618315.",
+                        "sec1_title": "1. Direct Contact Details",
+                        "sec1_text": "Email: support@cstwithnarayni.com\nPhone / WhatsApp: +91 9529618315\nLocation: Pune, Satara & Sangli (Maharashtra, India)",
+                        "sec2_title": "2. Working Hours",
+                        "sec2_text": "Monday to Saturday: 9:00 AM – 6:00 PM\nSunday: By prior appointment only",
+                        "sec3_title": "3. Primary Treatment Locations",
+                        "sec3_text": "Pune (PCMC, Hadapsar, Viman Nagar, Loni Kalbhor, Akurdi) and monthly consultation camps in Sangli and Satara.",
+                        "sec4_title": "4. Send Us a Message",
+                        "sec4_text": "Feel free to drop us an email or message on WhatsApp for customized session bookings or corporate/wellness consultations.",
+                        "btn_whatsapp": "Message on WhatsApp",
+                        "btn_email": "Email Us",
+                        "back_home": "Back to Home",
+                        "footer_rights": "© 2026 CST with Narayni. All Rights Reserved.",
+                        "privacy_title": "Privacy Policy",
+                        "terms_title": "Terms & Conditions",
+                        "footer_brand_desc": "Gentle, medicine-free treatment that guides your body in restoring its health.",
+                        "footer_quick_links": "Quick Links",
+                        "footer_link_home_spec": "Home & Specialties",
+                        "footer_link_about_blogs": "About Therapist & Blogs",
+                        "footer_link_impact": "Impact & Reviews",
+                        "footer_link_schedule": "Schedule Consultation",
+                        "footer_legal": "Legal & Policies",
+                        "footer_link_privacy": "Privacy Policy",
+                        "footer_link_terms": "Terms & Conditions",
+                        "footer_link_shipping": "Shipping Policy",
+                        "footer_link_cancellations": "Cancellations & Refunds",
+                        "footer_link_contact": "Contact Us",
+                        "footer_location_title": "Our Location",
+                        "footer_location_val": "Pune • Satara • Sangli"
+            },
+            "mr": {
+                        "subtitle": "औषध-मुक्त उपचार",
+                        "nav_home": "मुख्यपृष्ठ",
+                        "nav_about": "आमच्याबद्दल",
+                        "nav_impact": "प्रभाव आणि पुनरावलोकने",
+                        "book_session": "सत्र बुक करा",
+                        "contact_badge": "संपर्क साधा",
+                        "contact_title": "संपर्क साधा",
+                        "contact_updated": "तुमच्या आरोग्य प्रवासात मदत करण्यास आम्ही तयार आहोत",
+                        "contact_intro": "क्रॅनिओसॅक्रल थेरपी (CST) बद्दल काही प्रश्न आहेत किंवा तुमचे सत्र निश्चित करायचे आहे? खालील कोणत्याही माध्यमाद्वारे आमच्याशी संपर्क साधा.",
+                        "contact_box_title": "बुकिंगचा सर्वात जलद मार्ग",
+                        "contact_box_text": "जलद सत्र बुकिंग आणि सल्लामसलत करण्यासाठी व्हॉट्सॲप हा आमचा प्राधान्य मार्ग आहे. तुम्ही +91 9529618315 वर थेट संपर्क साधू शकता.",
+                        "sec1_title": "१. थेट संपर्क तपशील",
+                        "sec1_text": "ईमेल: support@cstwithnarayni.com\nफोन / व्हॉट्सॲप: +91 9529618315\nठिकाण: पुणे, सातारा आणि सांगली (महाराष्ट्र, भारत)",
+                        "sec2_title": "२. कामकाजाची वेळ",
+                        "sec2_text": "सोमवार ते शनिवार: सकाळी ९:०० ते संध्याकाळी ६:००\nरविवार: केवळ पूर्व अपॉइंटमेंटनुसार",
+                        "sec3_title": "३. मुख्य उपचार ठिकाणे",
+                        "sec3_text": "पुणे (PCMC, हडपसर, विमान नगर, लोणी काळभोर, आकुर्डी) आणि सांगली व सातारा येथे मासिक थेरपी कॅम्प.",
+                        "sec4_title": "४. संदेश पाठवा",
+                        "sec4_text": "वैयक्तिक सत्र बुकिंग किंवा वेलनेस कन्सल्टेशनसाठी आम्हाला ईमेल किंवा व्हॉट्सॲपवर मोकळेपणाने संदेश पाठवा.",
+                        "btn_whatsapp": "व्हॉट्सॲपवर संदेश पाठवा",
+                        "btn_email": "आम्हाला ईमेल करा",
+                        "back_home": "मुख्यपृष्ठावर जा",
+                        "footer_rights": "© २०२६ CST with Narayni. सर्व हक्क सुरक्षित.",
+                        "privacy_title": "गोपनीयता धोरण",
+                        "terms_title": "नियम आणि अटी",
+                        "footer_brand_desc": "तुमच्या शरीराला स्वतःचे आरोग्य पुनर्संचयित करण्यात मदत करणारे सौम्य, औषधमुक्त उपचार.",
+                        "footer_quick_links": "द्रुत लिंक्स",
+                        "footer_link_home_spec": "मुख्यपृष्ठ आणि वैशिष्ट्ये",
+                        "footer_link_about_blogs": "थेरपिस्ट आणि लेख",
+                        "footer_link_impact": "प्रभाव आणि पुनरावलोकने",
+                        "footer_link_schedule": "सल्लामसलत निश्चित करा",
+                        "footer_legal": "कायदेशीर आणि धोरणे",
+                        "footer_link_privacy": "गोपनीयता धोरण",
+                        "footer_link_terms": "नियम आणि अटी",
+                        "footer_link_shipping": "शिपिंग धोरण",
+                        "footer_link_cancellations": "रद्दीकरण आणि परतावा",
+                        "footer_link_contact": "आमच्याशी संपर्क साधा",
+                        "footer_location_title": "आमचे ठिकाण",
+                        "footer_location_val": "पुणे • सातारा • सांगली"
+            }
+};
+
+            let i18nData = fallbackTranslations;
+            let currentLang = localStorage.getItem('cst_lang') || 'en';
+
+            async function initI18n() {
+                try {
+                    const res = await fetch('formality_contact.json');
+                    if (res.ok) {
+                        const fetchedData = await res.json();
+                        if (fetchedData && fetchedData.en && fetchedData.mr) {
+                            i18nData = fetchedData;
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Could not fetch formality_contact.json, using built-in fallback.', e);
+                }
+                window.applyLanguage(currentLang);
+            }
+
+            window.applyLanguage = function(lang) {
+                currentLang = lang;
+                localStorage.setItem('cst_lang', lang);
+
+                const btnText = document.getElementById('lang-btn-text');
+                if (btnText) {
+                    btnText.innerText = lang === 'en' ? 'मराठी' : 'English';
+                }
+
+                if (!i18nData || !i18nData[lang]) return;
+                const dict = i18nData[lang];
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key]) {
+                        el.innerText = dict[key];
+                    }
+                });
+            };
+
+            window.toggleLanguage = function() {
+                const nextLang = currentLang === 'en' ? 'mr' : 'en';
+                window.applyLanguage(nextLang);
+            };
+
+            document.addEventListener('DOMContentLoaded', initI18n);
+        })();
+    </script>
+</body>
+</html>

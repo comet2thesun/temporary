@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CST with Narayni - Gentle, Medicine-Free Relief in Pune, Satara &amp; Sangli</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        teal: {
+                            deep: '#16362D',     /* Dark Forest Teal - Base Background */
+                            dark: '#0E2922',     /* Ultra Dark Teal */
+                            medium: '#203B32',   /* Mid Accent Teal */
+                            light: '#2C5446'     /* Soft Teal Highlight */
+                        },
+                        cream: {
+                            base: '#F8F5E9',     /* Vintage Champagne Cream - Main Container */
+                            light: '#FCF9F2',    /* Soft Off-White Accent */
+                            dark: '#EDE4D1'      /* Cream Shadow/Border */
+                        },
+                        gold: {
+                            polished: '#D3A169', /* Primary Metallic Gold */
+                            light: '#E6B57D',    /* Soft Gold Glow */
+                            dark: '#956537',     /* Deep Gold Accent */
+                            bronze: '#B8854F'
+                        },
+                        charcoal: {
+                            soft: '#203B32',     /* Softened Charcoal for Body Text */
+                            muted: '#5A6961'    /* Muted Secondary Text */
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Noto Serif Devanagari"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Luxury Styling & Texture Effects derived from Reference Design */
+        body {
+            background-color: #16362D;
+            color: #203B32;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-serif-luxury {
+            font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', Georgia, serif;
+        }
+
+        /* Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #D3A169 0%, #956537 50%, #7A5230 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Gold Metallic Border Gradient */
+        .border-gold-gradient {
+            border-image: linear-gradient(135deg, #E6B57D, #D3A169, #956537) 1;
+        }
+
+        /* Gold Metallic Button Styling */
+        .btn-gold {
+            background: linear-gradient(135deg, #D3A169 0%, #B8854F 50%, #956537 100%);
+            color: #16362D;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(211, 161, 105, 0.25);
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #E6B57D 0%, #D3A169 50%, #B8854F 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(211, 161, 105, 0.4);
+        }
+
+        /* Vintage Champagne Organic Card Shadow */
+        .luxury-card-shadow {
+            box-shadow: 0 10px 30px -5px rgba(22, 54, 45, 0.08), 0 0 0 1px rgba(211, 161, 105, 0.25);
+        }
+
+        .testimonial-badge {
+            font-size: 9px;
+            white-space: nowrap;
+        }
+        @media (min-width: 640px) {
+            .testimonial-badge {
+                font-size: 10px;
+            }
+        }
+
+        /* Gold Leaf Dotted Pattern Background simulation */
+        .bg-dots-pattern {
+            background-image: radial-gradient(#D3A169 1px, transparent 1px);
+            background-size: 18px 18px;
+            opacity: 0.12;
+        }
+
+        /* Smooth tab transition */
+        .page-tab {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+        .page-tab.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Gold Diamond Divider Line CSS */
+        .diamond-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+@media (min-width: 640px) {
+    .diamond-divider {
+        margin: 2.5rem 0;
+    }
+}
+        .diamond-divider::before,
+        .diamond-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(211, 161, 105, 0.6), transparent);
+        }
+        .diamond-divider span {
+            padding: 0 12px;
+            color: #D3A169;
+            font-size: 0.75rem;
+        }
+
+        /* Gold Frame Trim Glow */
+        .gold-glow-border {
+            box-shadow: inset 0 0 0 1px rgba(211, 161, 105, 0.4), 0 0 25px rgba(211, 161, 105, 0.15);
+        }
+
+        /* Swiper Custom Pagination & Navigation */
+        .swiper-pagination-bullet {
+            background: #D3A169 !important;
+            opacity: 0.5;
+        }
+        .swiper-pagination-bullet-active {
+            opacity: 1;
+            width: 24px;
+            border-radius: 4px;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            position: static !important;
+            margin-top: 0 !important;
+            color: #D3A169 !important;
+            background: rgba(22, 54, 45, 0.8);
+            width: 44px;
+            height: 44px;
+            flex: 0 0 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(211, 161, 105, 0.4);
+            backdrop-blur: 4px;
+            transition: all 0.3s ease;
+        }
+        .swiper-button-next:hover, .swiper-button-prev:hover {
+            background: #D3A169;
+            color: #16362D !important;
+        }
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 16px !important;
+            font-weight: 800;
+        }
+        .swiper-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 0.25rem;
+        }
+        @media (max-width: 767px) {
+            .testimonial-swiper {
+                max-height: 420px;
+            }
+        }
+        .swiper-pagination {
+            position: static !important;
+            width: auto !important;
+        }
+        .testimonial-img-wrapper {
+            width: 100%;
+            position: relative;
+        }
+        @media (min-width: 768px) {
+            .testimonial-img-wrapper {
+                aspect-ratio: 1 / 1;
+            }
+        }
+        .testimonial-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 1.5rem;
+        }
+        .swiper-slide {
+            height: auto;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+        }
+        /* Phone: horizontal swipe for reels */
+        .reels-scroller { scrollbar-width: none; }
+        .reels-scroller::-webkit-scrollbar { display: none; }
+
+        .t-card, .testimonial-img-wrapper {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+
+</head>
+
+  <body class="min-h-screen relative flex flex-col justify-between selection:bg-gold-polished selection:text-teal-deep">
+
+    <!-- Top Left Organic Dark Teal Accent Overlay with Gold Metallic Swoosh Trim -->
+  
+    <div class="fixed top-0 left-0 w-48 sm:w-80 h-48 sm:h-80 pointer-events-none z-10 opacity-90">
+        <svg viewBox="0 0 200 200" class="w-full h-full text-teal-deep">
+            <path fill="currentColor" d="M0,0 L120,0 C80,40 100,100 0,140 Z" />
+            <path fill="none" stroke="#D3A169" stroke-width="2.5" d="M120,0 C80,40 100,100 0,140" />
+            <path fill="none" stroke="#E6B57D" stroke-width="0.8" opacity="0.6" d="M122,0 C82,40 102,100 0,142" />
+        </svg>
+    </div>
+
+    <!-- Background Gold Dotted Texture Overlay -->
+    <div class="fixed inset-0 bg-dots-pattern pointer-events-none z-0"></div>
+
+    <!-- Main Header / Navigation Bar -->
+    <header class="relative z-40 max-w-7xl mx-auto px-3 sm:px-8 pt-6 pb-2 w-full overflow-hidden">
+        <div class="bg-cream-base/95 backdrop-blur-md rounded-2xl px-3 sm:px-6 py-4 border border-gold-polished/40 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+            
+            <!-- Logo Section -->
+          
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchPage('home')">            
+<div class="w-12 h-12 rounded-full border-2 border-gold-polished flex items-center justify-center bg-teal-deep text-gold-polished shadow-inner overflow-hidden">
+    <img src="logo.png" alt="Logo" class="w-full h-full object-cover" />
+</div>          
+                <div>
+                    <h1 class="font-serif-luxury text-2xl font-bold tracking-wide text-teal-deep leading-none">CSTwithNarayni<span class="text-xs italic font-normal text-gold-dark font-sans block tracking-normal"></span></h1>
+                    <p class="text-[10px] text-charcoal-muted uppercase tracking-wider sm:tracking-widest mt-0.5" data-i18n="subtitle">Medicine-Free Treatment</p>
+                </div>
+            </div>
+
+
+          <!-- Navigation Links -->
+          
+            <nav class="flex items-center gap-1 sm:gap-2 bg-teal-deep/5 p-1.5 rounded-xl border border-gold-polished/20">
+                <button onclick="switchPage('home')" id="nav-home" class="nav-btn px-2 sm:px-4 py-2 rounded-lg text-[10px] sm:text-sm font-medium transition-all duration-300 text-teal-deep bg-cream-light font-serif-luxury font-semibold shadow-sm" data-i18n="nav_home">
+                    HOME
+                </button>
+                <button onclick="switchPage('about')" id="nav-about" class="nav-btn px-2 sm:px-4 py-2 rounded-lg text-[10px] sm:text-sm font-medium transition-all duration-300 text-charcoal-soft hover:text-teal-deep hover:bg-cream-base/60 font-serif-luxury font-semibold" data-i18n="nav_about">
+                    ABOUT US
+                </button>
+                <button onclick="switchPage('impact')" id="nav-impact" class="nav-btn px-2 sm:px-4 py-2 rounded-lg text-[10px] sm:text-sm font-medium transition-all duration-300 text-charcoal-soft hover:text-teal-deep hover:bg-cream-base/60 font-serif-luxury font-semibold" data-i18n="nav_impact">
+                    IMPACT & REVIEWS
+                </button>
+                <button onclick="switchPage('collab')" id="nav-collab" class="nav-btn px-2 sm:px-4 py-2 rounded-lg text-[10px] sm:text-sm font-medium transition-all duration-300 text-charcoal-soft hover:text-teal-deep hover:bg-cream-base/60 font-serif-luxury font-semibold" data-i18n="nav_collab">
+                    COLLABORATE
+                </button>
+            </nav>
+
+            <!-- CTA & Language Toggle Header Group -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Language Toggle Button -->
+                <button id="lang-toggle-btn" onclick="toggleLanguage()" class="px-3 py-2 rounded-xl text-xs font-serif-luxury font-semibold border border-gold-polished/40 bg-teal-deep text-gold-polished hover:bg-teal-dark hover:border-gold-polished transition-all flex items-center gap-1.5 shadow-sm cursor-pointer" title="Switch Language / भाषा बदला">
+                    <i class="fa-solid fa-globe text-xs"></i>
+                    <span id="lang-btn-text" class="tracking-wide font-sans text-xs font-semibold">मराठी</span>
+                </button>
+
+                <!-- CTA Header Button -->
+                <button onclick="openModal('booking-modal')" class="btn-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wider uppercase font-sans flex items-center gap-2">
+                    <span data-i18n="book_session">Book Session</span>
+                    <i class="fa-solid fa-calendar-check text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Organic Wavy Container (Imitating reference image organic border) -->
+    <main class="relative z-20 max-w-7xl mx-auto px-2 sm:px-6 my-6 w-full flex-grow">
+        <!-- Main Cream Container Card -->
+        <div class="relative bg-cream-base rounded-[2.5rem] sm:rounded-[3.5rem] border-2 border-gold-polished/50 p-2 sm:p-10 md:p-14 shadow-2xl gold-glow-border overflow-hidden">
+          
+            
+            <!-- Top Elegant Gold Ornament Accent -->
+            <div class="diamond-divider max-w-md mx-auto my-0 mb-6 px-2">
+                <span class="text-[10px] sm:text-xs">◆ &nbsp; 100-YEAR OLD • SCIENTIFIC • NON-INVASIVE &nbsp; ◆</span>
+            </div>
+
+            <!-- PAGE 1: HOME PAGE -->
+            <div id="page-home" class="page-tab active">
+                
+<!-- Hero Section -->
+<section class="py-6 md:py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+            <!-- Badge -->
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-polished/15 border border-gold-polished/30 text-teal-deep text-[10px] sm:text-xs font-semibold tracking-wide">
+                    <i class="fa-solid fa-spa text-gold-dark"></i>
+                    <span class="whitespace-nowrap sm:whitespace-normal" data-i18n="badge_tagline">Gentle Touch. Deeper Balance.</span>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-deep text-cream-base border border-gold-polished/40 text-[10px] sm:text-xs font-semibold tracking-wide">
+                    <i class="fa-solid fa-location-dot text-gold-polished"></i>
+                    <span class="whitespace-nowrap" data-i18n="hero_locations">Pune • Satara • Sangli</span>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <h1 class="font-serif-luxury text-3xl sm:text-5xl lg:text-6xl text-teal-deep leading-tight sm:leading-snug font-bold">
+                <span data-i18n="hero_title_1">Helping Your Body</span> <br>
+                <span class="italic text-gold-gradient font-normal pl-0 sm:pl-2 inline-block" data-i18n="hero_title_2">Restore its own Health</span>
+            </h1>
+
+            <!-- Description -->
+            <p class="text-charcoal-soft text-base sm:text-lg leading-relaxed max-w-2xl" data-i18n="hero_desc">Craniosacral Therapy (CST) is a scientific, medicine-free way to release deep-seated tensions in the body. This helps you feel more comfortable and find relief naturally.</p>
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+                <button onclick="switchPage('about')" class="btn-gold px-7 py-3.5 rounded-xl text-sm font-semibold tracking-wider flex items-center gap-3">
+                    <span style="color: #ffffff;" data-i18n="learn_more_us">Learn more about us</span>
+                    <i class="fa-solid fa-arrow-right text-xs" style="color: #ffffff;"></i>
+                </button>
+                <button onclick="switchPage('impact')" class="px-6 py-3.5 rounded-xl bg-teal-deep text-cream-base hover:bg-teal-dark transition-all text-sm font-medium border border-gold-polished/30 flex items-center gap-2">
+                    <i class="fa-solid fa-comments text-gold-polished"></i>
+                    <span data-i18n="read_client_stories">Read Success Stories</span>
+                </button>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="pt-6 border-t border-gold-polished/20 grid grid-cols-3 gap-4 text-center">
+                
+<div>
+    <p class="font-sans text-2xl font-bold tracking-tight text-teal-deep" data-i18n="years_exp">6+ Years</p>
+    <p class="text-xs font-bold text-charcoal-muted" data-i18n="years_exp_lbl">Years of Experience</p>
+</div>
+<div>
+    <p class="font-sans text-2xl font-bold tracking-tight text-teal-deep" data-i18n="successful_treatments">1,650+</p>
+    <p class="text-xs font-bold text-charcoal-muted" data-i18n="successful_treatments_lbl">Successful Treatments</p>
+</div>
+<div>
+    <p class="font-sans text-2xl font-bold tracking-tight text-teal-deep" data-i18n="non_invasive">100%</p>
+    <p class="text-xs font-bold text-charcoal-muted" data-i18n="non_invasive_lbl">Non-Invasive Approach</p>
+</div>
+            </div>
+        </div>
+
+        <!-- Hero Graphic Frame -->
+        <div class="lg:col-span-5 relative">
+            <div class="relative mx-auto w-full max-w-sm sm:max-w-md aspect-square rounded-3xl bg-teal-deep p-4 shadow-2xl border-2 border-gold-polished/60 flex flex-col justify-between overflow-hidden">
+                <div class="absolute inset-0 bg-dots-pattern opacity-20"></div>
+                
+                <!-- Central Circle Symbol -->
+                <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center p-6 space-y-4">
+                    <div class="relative w-24 h-24 rounded-full border-2 border-gold-polished flex items-center justify-center bg-teal-dark text-gold-polished shadow-2xl animate-pulse">
+                        <!-- Soft glowing light held between the hands -->
+                        <svg class="hands-glow absolute left-1/2 -translate-x-1/2 w-10 h-10 pointer-events-none" style="top: 14px;" viewBox="0 0 40 40" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="handsGlowGrad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#FFF8DC" stop-opacity="0.45"/>
+                                    <stop offset="35%" stop-color="#E6B57D" stop-opacity="0.18"/>
+                                    <stop offset="100%" stop-color="#D3A169" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="20" cy="20" r="14" fill="url(#handsGlowGrad)"/>
+                            <path d="M20 11 L21.5 18.5 L29 20 L21.5 21.5 L20 29 L18.5 21.5 L11 20 L18.5 18.5 Z" fill="#E6B57D" fill-opacity="0.8"/>
+                            <circle cx="20" cy="20" r="1.3" fill="#FFF8DC" fill-opacity="0.85"/>
+                        </svg>
+                        <i class="fa-solid fa-hands-holding text-4xl relative mt-4"></i>
+                    </div>
+                    <h2 class="font-serif-luxury text-2xl font-semibold text-cream-base" data-i18n="how_cst_helps">How CST Helps You</h2>
+                    <p class="text-xs text-cream-base/80 leading-relaxed font-light" data-i18n="cst_helps_quote">"Non-invasive touch therapy that releases tension in the body brings relief across a variety of ailments and symptoms."</p>
+                </div>
+
+                <!-- Gold corner SVG line art -->
+                <svg class="absolute bottom-2 right-2 w-20 h-20 text-gold-polished/40 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+                    <path d="M50,90 Q70,70 90,50 Q70,30 50,10 Q30,30 10,50 Q30,70 50,90 Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+                <div class="diamond-divider"><span>◆ &nbsp; OUR SPECIALTIES &nbsp; ◆</span></div>
+
+
+<section class="py-8">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-xs font-semibold text-gold-dark uppercase tracking-widest" data-i18n="our_specialties_badge">How We Can Help You</p>
+        <h2 class="font-serif-luxury text-3xl sm:text-4xl text-teal-deep font-bold mt-1" data-i18n="our_specialties_title">Our Specialities</h2>
+        <p class="text-charcoal-muted text-sm mt-2" data-i18n="our_specialties_desc">CST is safe and effective for everyone. Kids, professionals, expecting mothers & senior citizens- all can obtain relief using CST. It has been found to help our clients with many different physical and emotional issues.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
+                    <i class="fa-solid fa-bone"></i>
+                </div>
+                <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="spec_1_title">Back & Joint Care</h3>
+                <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="spec_1_desc">
+                    CST brings relief in cases of Back Pain, Sciatica, Arthritis, and general body stiffness or injuries.
+                </p>
+            </div>
+            <span class="mt-4 inline-flex items-center text-xs font-semibold text-gold-dark gap-1"><span data-i18n="learn_more">Learn More</span> <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="spec_2_title">Headache, Neck & Jaw Pain</h3>
+                <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="spec_2_desc">
+                    Relief from Headaches, Migraines, Neck pain, Jaw-related discomfort, and Sinus issues.
+                </p>
+            </div>
+            <span class="mt-4 inline-flex items-center text-xs font-semibold text-gold-dark gap-1"><span data-i18n="learn_more">Learn More</span> <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
+                    <i class="fa-solid fa-bed"></i>
+                </div>
+                <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="spec_3_title">Better Sleep & Calm Mind</h3>
+                <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="spec_3_desc">
+                    Calms mind and body. Improves sleep, reduces tiredness, and gives deep rest.
+                </p>
+            </div>
+            <span class="mt-4 inline-flex items-center text-xs font-semibold text-gold-dark gap-1"><span data-i18n="learn_more">Learn More</span> <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
+                    <i class="fa-solid fa-shield-heart"></i>
+                </div>
+                <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="spec_4_title">Stress & Emotional wellbeing</h3>
+                <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="spec_4_desc">
+                    CST helps soothe anxiety and low moods. It releases long-term tension from the body.
+                </p>
+            </div>
+            <span class="mt-4 inline-flex items-center text-xs font-semibold text-gold-dark gap-1"><span data-i18n="learn_more">Learn More</span> <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
+                    <!-- Simple woman sign: round head, triangle dress, two legs -->
+                    <svg class="w-7 h-8" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true">
+                        <circle cx="10" cy="3.2" r="2.8"/>
+                        <path d="M9.1 7 L10.9 7 L14 17 L6 17 Z" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/>
+                        <path d="M8.6 8 L5.4 13.8 M11.4 8 L14.6 13.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+                        <rect x="7.9" y="17" width="1.8" height="6.5" rx="0.9"/>
+                        <rect x="10.3" y="17" width="1.8" height="6.5" rx="0.9"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="spec_5_title">Women's Health</h3>
+                <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="spec_5_desc">
+                    Gives supporting comfort for pregnancy, hormonal changes, and pelvic-related discomfort.
+                </p>
+            </div>
+            <span class="mt-4 inline-flex items-center text-xs font-semibold text-gold-dark gap-1"><span data-i18n="learn_more">Learn More</span> <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+                <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="spec_6_title">Full Body Relief</h3>
+                <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="spec_6_desc">
+                    Helps with chronic body pain, tiredness, and digestive issues like acidity or IBS.
+                </p>
+            </div>
+            <span class="mt-4 inline-flex items-center text-xs font-semibold text-gold-dark gap-1"><span data-i18n="learn_more">Learn More</span> <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+        </div>
+    </div>
+</section>
+
+                <div class="diamond-divider"><span>◆ &nbsp; UNDERSTANDING CST &nbsp; ◆</span></div>
+
+                <!-- About CST Section -->
+              
+                <section class="py-8 bg-teal-deep/5 rounded-3xl p-6 sm:p-10 border border-gold-polished/20">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                        <div class="space-y-2 md:space-y-4 lg:col-span-2 max-w-3xl">
+                            <p class="text-xs font-bold text-gold-dark uppercase tracking-widest" data-i18n="cst_badge">What is CST?</p>
+                            <h2 class="font-serif-luxury text-3xl sm:text-4xl text-teal-deep font-bold" data-i18n="cst_title">Understanding Craniosacral Therapy</h2>
+                            <p class="text-charcoal-soft text-sm leading-relaxed" data-i18n="cst_desc_1">
+                                Craniosacral Therapy (CST) is a gentle, non-invasive and medicine-free therapy. Using a very light touch, it helps the body let go of deep-seated stress and tension in a natural way, bringing relief and recovery across a broad range of ailments.
+                            </p>
+                            <p class="text-charcoal-soft text-sm leading-relaxed" data-i18n="cst_desc_2">
+                                Its roots go back to 1929, when physician Dr. William Garner Sutherland first explored the subtle movements of the skull and spine. Building on nearly a century of this work, Narayni uses the same gentle techniques to guide your body back towards comfort and balance.
+                            </p>
+                        </div>
+
+                        <!-- Benefits Feature Box (mirrors the "How it happens" card) -->
+                        <div class="bg-teal-deep text-cream-base rounded-2xl p-6 border-2 border-gold-polished shadow-xl space-y-4 relative">
+                            <div class="flex items-center justify-between border-b border-gold-polished/30 pb-3">
+                                <h3 class="font-serif-luxury text-xl font-bold text-gold-light" data-i18n="cst_benefits_title">How CST Benefits You</h3>
+                                <i class="fa-solid fa-heart-pulse text-gold-polished text-lg"></i>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <div class="flex gap-3 items-start bg-teal-dark/60 rounded-xl p-3 border border-gold-polished/20">
+                                    <div class="w-9 h-9 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center shrink-0"><i class="fa-solid fa-bone"></i></div>
+                                    <p class="font-semibold text-cream-base text-sm leading-snug" data-i18n="benefit_1">Reduces chronic pain & stiffness</p>
+                                </div>
+                                <div class="flex gap-3 items-start bg-teal-dark/60 rounded-xl p-3 border border-gold-polished/20">
+                                    <div class="w-9 h-9 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center shrink-0"><i class="fa-solid fa-person"></i></div>
+                                    <p class="font-semibold text-cream-base text-sm leading-snug" data-i18n="benefit_2">Relieves stiffness in back and neck</p>
+                                </div>
+                                <div class="flex gap-3 items-start bg-teal-dark/60 rounded-xl p-3 border border-gold-polished/20">
+                                    <div class="w-9 h-9 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center shrink-0"><i class="fa-solid fa-face-smile"></i></div>
+                                    <p class="font-semibold text-cream-base text-sm leading-snug" data-i18n="benefit_3">Lifts mood and reduces anxiety</p>
+                                </div>
+                                <div class="flex gap-3 items-start bg-teal-dark/60 rounded-xl p-3 border border-gold-polished/20">
+                                    <div class="w-9 h-9 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center shrink-0"><i class="fa-solid fa-bandage"></i></div>
+                                    <p class="font-semibold text-cream-base text-sm leading-snug" data-i18n="benefit_4">Speeds up recovery from injury or surgery</p>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-gold-polished/30 space-y-3">
+                                <p class="text-[11px] font-semibold text-gold-light uppercase tracking-widest" data-i18n="benefits_more">Clients Also Notice</p>
+                                <div class="flex flex-wrap gap-2 text-[11px]">
+                                    <span class="px-3 py-1 rounded-full border border-gold-polished/40 text-gold-light"><i class="fa-solid fa-moon mr-1"></i><span data-i18n="benefit_chip_1">Deeper sleep</span></span>
+                                    <span class="px-3 py-1 rounded-full border border-gold-polished/40 text-gold-light"><i class="fa-solid fa-leaf mr-1"></i><span data-i18n="benefit_chip_2">Calmer mind</span></span>
+                                    <span class="px-3 py-1 rounded-full border border-gold-polished/40 text-gold-light"><i class="fa-solid fa-seedling mr-1"></i><span data-i18n="benefit_chip_3">Easier digestion</span></span>
+                                    <span class="px-3 py-1 rounded-full border border-gold-polished/40 text-gold-light"><i class="fa-solid fa-battery-full mr-1"></i><span data-i18n="benefit_chip_4">More energy</span></span>
+                                </div>
+                            </div>
+                            <div class="bg-gold-polished/15 rounded-xl p-4 border border-gold-polished/30">
+                                <p class="text-xs text-cream-base/90 leading-relaxed italic" data-i18n="benefits_note">Gentle enough for babies, expecting mothers and senior citizens — no medicines, no cracking, no pressure. You stay fully clothed throughout.</p>
+                            </div>
+                        </div>
+
+                        <!-- Illustrated Diagram / Feature Box -->
+                        <div class="bg-teal-deep text-cream-base rounded-2xl p-6 border-2 border-gold-polished shadow-xl space-y-4 relative">
+                            <div class="flex items-center justify-between border-b border-gold-polished/30 pb-3">
+                                <h3 class="font-serif-luxury text-xl font-bold text-gold-light" data-i18n="how_it_happens">How it happens</h3>
+                                <span class="text-xs bg-gold-dark/30 text-gold-light px-2.5 py-1 rounded-full border border-gold-polished/30" data-i18n="session_duration">45-60 Minute Session</span>
+                            </div>
+
+                            <div class="space-y-3 text-xs">
+                                <div class="flex gap-3 items-start">
+                                    <div class="w-6 h-6 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center font-bold text-xs shrink-0">1</div>
+                                    <div>
+                                        <p class="font-semibold text-cream-base text-sm" data-i18n="step_1_title">Gentle Touch</p>
+                                        <p class="text-cream-base/70" data-i18n="step_1_desc">You gently lie down while Narayni uses light touch to check for discomfort.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3 items-start">
+                                    <div class="w-6 h-6 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center font-bold text-xs shrink-0">2</div>
+                                    <div>
+                                        <p class="font-semibold text-cream-base text-sm" data-i18n="step_2_title">Locating of tension</p>
+                                        <p class="text-cream-base/70" data-i18n="step_2_desc">Identifying and soothing out any affected or tensed regions in your body.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3 items-start">
+                                    <div class="w-6 h-6 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center font-bold text-xs shrink-0">3</div>
+                                    <div>
+                                        <p class="font-semibold text-cream-base text-sm" data-i18n="step_3_title">Tension Release</p>
+                                        <p class="text-cream-base/70" data-i18n="step_3_desc">CST helps body release tightness, bringing relief and balancing sleep & appetite.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- What CST works with -->
+                            <div class="pt-3 border-t border-gold-polished/30 space-y-3">
+                                <p class="text-[11px] font-semibold text-gold-light uppercase tracking-widest" data-i18n="cst_works_with">What CST Works With</p>
+                                <div class="grid grid-cols-1 gap-2.5 text-xs">
+                                    <div class="flex gap-3 items-start bg-teal-dark/60 rounded-xl p-3 border border-gold-polished/20">
+                                        <div class="w-8 h-8 rounded-full border border-gold-polished text-gold-polished flex items-center justify-center shrink-0"><i class="fa-solid fa-wave-square"></i></div>
+                                        <div>
+                                            <p class="font-semibold text-cream-base text-sm" data-i18n="sys_vagus_title">Vagus Nerve</p>
+                                            <p class="text-cream-base/70 leading-relaxed" data-i18n="sys_vagus_desc">The body's main "calm-down" nerve. Slow, gentle touch helps switch the body out of stress mode and into rest &amp; repair, which supports sleep, digestion and mood.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-3 items-start bg-teal-dark/60 rounded-xl p-3 border border-gold-polished/20">
+                                        <div class="w-8 h-8 rounded-full border border-gold-polished text-gold-polished flex items-center justify-center shrink-0"><i class="fa-solid fa-droplet"></i></div>
+                                        <div>
+                                            <p class="font-semibold text-cream-base text-sm" data-i18n="sys_csf_title">Cerebrospinal Fluid (CSF)</p>
+                                            <p class="text-cream-base/70 leading-relaxed" data-i18n="sys_csf_desc">The fluid that cushions and nourishes the brain and spinal cord. CST works with its natural rhythm, easing restrictions around the head, spine and sacrum.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-3 items-start bg-teal-dark/60 rounded-xl p-3 border border-gold-polished/20">
+                                        <div class="w-8 h-8 rounded-full border border-gold-polished text-gold-polished flex items-center justify-center shrink-0"><i class="fa-solid fa-diagram-project"></i></div>
+                                        <div>
+                                            <p class="font-semibold text-cream-base text-sm" data-i18n="sys_fascia_title">Fascia</p>
+                                            <p class="text-cream-base/70 leading-relaxed" data-i18n="sys_fascia_desc">A thin web of tissue that wraps every muscle and organ. Old injuries and stress get "held" here; CST gently releases these tight spots so the body can move freely again.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="diamond-divider"><span>◆ &nbsp; WHAT TO EXPECT &nbsp; ◆</span></div>
+
+                <!-- What to Expect Section -->
+                <section class="py-8">
+                    <div class="text-center max-w-2xl mx-auto mb-8">
+                        <p class="text-xs font-semibold text-gold-dark uppercase tracking-widest" data-i18n="wte_badge">Your Session Experience</p>
+                        <h2 class="font-serif-luxury text-3xl sm:text-4xl text-teal-deep font-bold mt-1" data-i18n="wte_title">What to Expect</h2>
+                        <p class="text-charcoal-muted text-sm sm:text-base leading-relaxed mt-2" data-i18n="wte_desc">
+                            During your session, you simply lie down fully clothed in a peaceful, softly lit, and clean ambience. As gentle CST touch is applied, you relax and your body is able to release deep-seated tension.
+                        </p>
+                    </div>
+
+                    <!-- Photoshoot Carousel -->
+                    <div class="swiper photoshoot-swiper relative group max-w-5xl mx-auto">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide h-auto">
+                                <div class="luxury-card-shadow bg-cream-light rounded-2xl overflow-hidden border border-gold-polished/30 aspect-[4/5] w-full">
+                                    <img src="newphotoshootimages/20260426_194931(0)_original-resized.jpg" alt="Clean and Peaceful Therapy Room" loading="lazy" class="w-full h-full object-cover" style="object-position: 50% 60%;">
+                                </div>
+                            </div>
+                            <div class="swiper-slide h-auto">
+                                <div class="luxury-card-shadow bg-cream-light rounded-2xl overflow-hidden border border-gold-polished/30 aspect-[4/5] w-full">
+                                    <img src="newphotoshootimages/img_8573_original-resized.jpg" alt="Gentle CST Touch at the Head" loading="lazy" class="w-full h-full object-cover" style="object-position: 50% 70%;">
+                                </div>
+                            </div>
+                            <div class="swiper-slide h-auto">
+                                <div class="luxury-card-shadow bg-cream-light rounded-2xl overflow-hidden border border-gold-polished/30 aspect-[4/5] w-full">
+                                    <img src="newphotoshootimages/img_8554_original-resized.jpg" alt="Light-Touch Session" loading="lazy" class="w-full h-full object-cover" style="object-position: 50% 40%;">
+                                </div>
+                            </div>
+                            <div class="swiper-slide h-auto">
+                                <div class="luxury-card-shadow bg-cream-light rounded-2xl overflow-hidden border border-gold-polished/30 aspect-[4/5] w-full">
+                                    <img src="newphotoshootimages/img_8569_original-resized.jpg" alt="Deep Relaxation Therapy" loading="lazy" class="w-full h-full object-cover" style="object-position: 35% 50%;">
+                                </div>
+                            </div>
+                            <div class="swiper-slide h-auto">
+                                <div class="luxury-card-shadow bg-cream-light rounded-2xl overflow-hidden border border-gold-polished/30 aspect-[4/5] w-full">
+                                    <img src="newphotoshootimages/img_8585_original-resized.jpg" alt="Releasing Deep Tension" loading="lazy" class="w-full h-full object-cover" style="object-position: 50% 75%;">
+                                </div>
+                            </div>
+                            <div class="swiper-slide h-auto">
+                                <div class="luxury-card-shadow bg-cream-light rounded-2xl overflow-hidden border border-gold-polished/30 aspect-[4/5] w-full">
+                                    <img src="newphotoshootimages/img_8542_original-resized.jpg" alt="CST at the Feet" loading="lazy" class="w-full h-full object-cover" style="object-position: 40% 70%;">
+                                </div>
+                            </div>
+                            <div class="swiper-slide h-auto">
+                                <div class="luxury-card-shadow bg-cream-light rounded-2xl overflow-hidden border border-gold-polished/30 aspect-[4/5] w-full">
+                                    <img src="newphotoshootimages/20260426_175345_original-resized.jpg" alt="Softly Lit Treatment Room" loading="lazy" class="w-full h-full object-cover" style="object-position: 45% 60%;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation & Pagination Controls -->
+                        <div class="swiper-controls mt-4">
+                            <div class="swiper-button-prev photoshoot-prev"></div>
+                            <div class="swiper-pagination photoshoot-pagination"></div>
+                            <div class="swiper-button-next photoshoot-next"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="diamond-divider"><span>◆ &nbsp; WELLNESS COUNSELLING &nbsp; ◆</span></div>
+
+                <!-- Online Wellness Counselling Section -->
+                <section id="counselling" class="py-8 bg-teal-deep/5 rounded-3xl p-6 sm:p-10 border border-gold-polished/20">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                        <div class="space-y-3 md:space-y-4">
+                            <p class="text-xs font-bold text-gold-dark uppercase tracking-widest" data-i18n="couns_badge">Online • One-to-One</p>
+                            <h2 class="font-serif-luxury text-3xl sm:text-4xl text-teal-deep font-bold" data-i18n="couns_title">Online Wellness Counselling</h2>
+                            <p class="text-charcoal-soft text-sm leading-relaxed" data-i18n="couns_desc_1">Healing is not only physical. Alongside CST, Narayni is an online counsellor and offers one-to-one wellness counselling sessions from the comfort of your home.</p>
+                            <p class="text-charcoal-soft text-sm leading-relaxed" data-i18n="couns_desc_2">Sessions give you a calm, private space to talk things through, understand what your mind and body are telling you, and build simple, practical habits for everyday wellbeing.</p>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <button onclick="openBooking('Online Wellness Counselling')" class="btn-gold px-6 py-3 rounded-xl text-sm tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-comments"></i> <span data-i18n="couns_cta">Book a Counselling Session</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-teal-deep text-cream-base rounded-2xl p-6 border-2 border-gold-polished shadow-xl space-y-4">
+                            <div class="flex items-center justify-between border-b border-gold-polished/30 pb-3">
+                                <h3 class="font-serif-luxury text-xl font-bold text-gold-light" data-i18n="couns_helps_title">Counselling Can Help With</h3>
+                                <i class="fa-solid fa-laptop-medical text-gold-polished text-lg"></i>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <div class="flex gap-3 items-center bg-teal-dark/60 rounded-xl p-3 border border-gold-polished/20">
+                                    <div class="w-9 h-9 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center shrink-0"><i class="fa-solid fa-cloud-rain"></i></div>
+                                    <p class="font-semibold text-cream-base text-sm leading-snug" data-i18n="couns_h1">Stress & burnout</p>
+                                </div>
+                                <div class="flex gap-3 items-center bg-teal-dark/60 rounded-xl p-3 border border-gold-polished/20">
+                                    <div class="w-9 h-9 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center shrink-0"><i class="fa-solid fa-brain"></i></div>
+                                    <p class="font-semibold text-cream-base text-sm leading-snug" data-i18n="couns_h2">Anxiety & overthinking</p>
+                                </div>
+                                <div class="flex gap-3 items-center bg-teal-dark/60 rounded-xl p-3 border border-gold-polished/20">
+                                    <div class="w-9 h-9 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center shrink-0"><i class="fa-solid fa-moon"></i></div>
+                                    <p class="font-semibold text-cream-base text-sm leading-snug" data-i18n="couns_h3">Sleep & lifestyle balance</p>
+                                </div>
+                                <div class="flex gap-3 items-center bg-teal-dark/60 rounded-xl p-3 border border-gold-polished/20">
+                                    <div class="w-9 h-9 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center shrink-0"><i class="fa-solid fa-route"></i></div>
+                                    <p class="font-semibold text-cream-base text-sm leading-snug" data-i18n="couns_h4">Life changes & transitions</p>
+                                </div>
+                            </div>
+                            <ul class="pt-3 border-t border-gold-polished/30 space-y-2 text-xs text-cream-base/80">
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-video text-gold-polished mt-0.5"></i><span data-i18n="couns_f1">Online video or phone sessions — join from anywhere</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-lock text-gold-polished mt-0.5"></i><span data-i18n="couns_f2">Private, confidential and non-judgemental</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-hands-holding text-gold-polished mt-0.5"></i><span data-i18n="couns_f3">Can be taken on its own or alongside CST sessions</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Online Counselling Testimonial -->
+                    <div class="mt-8 bg-cream-light p-6 sm:p-8 rounded-2xl border-2 border-gold-polished/40 luxury-card-shadow relative overflow-hidden">
+                        <i class="fa-solid fa-quote-left absolute top-4 left-5 text-gold-polished/20 text-5xl"></i>
+                        <div class="relative space-y-4 max-w-3xl mx-auto text-center">
+                            <p class="text-xs font-semibold text-gold-dark uppercase tracking-widest" data-i18n="couns_review_badge">What Clients Say</p>
+                            <div class="flex justify-center text-gold-dark text-sm gap-0.5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="font-serif-luxury text-lg sm:text-2xl text-teal-deep italic leading-relaxed">"People like Narayni who really understand the full depth of the words and sentences they speak are very rare to find. Life feels much sorted in just 1 online session, it genuinely helped a lot."</p>
+                            <p class="text-xs text-charcoal-muted uppercase tracking-wider" data-i18n="couns_review_who">— Entrepreneur, Bombay (Name hidden for privacy)</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="diamond-divider"><span>◆ &nbsp; PRICING & PACKAGES &nbsp; ◆</span></div>
+
+                <!-- Pricing & Packages Section -->
+                <section id="pricing" class="py-8">
+                    <div class="text-center max-w-2xl mx-auto mb-8">
+                        <p class="text-xs font-semibold text-gold-dark uppercase tracking-widest" data-i18n="price_badge">Simple, Transparent Pricing</p>
+                        <h2 class="font-serif-luxury text-3xl sm:text-4xl text-teal-deep font-bold mt-1" data-i18n="price_title">Pricing & Packages</h2>
+                        <p class="text-charcoal-muted text-sm mt-2" data-i18n="price_desc">In-person CST sessions in Pune. The session location will be as per venue availability.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                        <!-- Pre-consultation -->
+                        <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md"><i class="fa-solid fa-phone"></i></div>
+                                <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="price_1_title">Pre-Consultation Call</h3>
+                                <p class="font-sans text-3xl font-bold text-teal-deep mt-3">₹499</p>
+                                <p class="text-charcoal-soft text-xs leading-relaxed mt-3" data-i18n="price_1_desc">A short call to understand your concerns and health history, and whether CST is the right fit for you.</p>
+                            </div>
+                            <button onclick="openBooking('Pre-Consultation Call (₹499)')" class="mt-6 w-full px-5 py-3 rounded-xl bg-teal-deep text-cream-base hover:bg-teal-dark transition-all text-xs font-semibold uppercase tracking-wider border border-gold-polished/30" data-i18n="price_book_call">Book a Call</button>
+                        </div>
+
+                        <!-- Standard CST -->
+                        <div class="bg-cream-light p-6 rounded-2xl border-2 border-gold-polished/60 luxury-card-shadow flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md"><i class="fa-solid fa-hands-holding"></i></div>
+                                <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="price_2_title">Standard CST Session</h3>
+                                <p class="font-sans text-3xl font-bold text-teal-deep mt-3">₹2,500</p>
+                                <p class="text-charcoal-soft text-xs leading-relaxed mt-3" data-i18n="price_2_desc">A complete, gentle Craniosacral Therapy session to release deep-seated tension and bring relief.</p>
+                            </div>
+                            <button onclick="openBooking('Standard CST Session (₹2,500)')" class="btn-gold mt-6 w-full px-5 py-3 rounded-xl text-xs uppercase tracking-wider" data-i18n="price_book_session">Book Session</button>
+                        </div>
+
+                        <!-- Level 2 CST -->
+                        <div class="bg-teal-deep text-cream-base p-6 rounded-2xl border-2 border-gold-polished shadow-xl flex flex-col justify-between relative">
+                            <span class="absolute -top-3 right-4 bg-gold-polished text-teal-deep text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full" data-i18n="price_3_tag">In-Depth</span>
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-gold-polished text-teal-deep flex items-center justify-center text-xl mb-4 shadow-md"><i class="fa-solid fa-diagram-project"></i></div>
+                                <h3 class="font-serif-luxury text-xl font-bold text-gold-light" data-i18n="price_3_title">Level 2 CST Session</h3>
+                                <p class="text-xs text-gold-light/90 font-semibold mt-1" data-i18n="price_3_sub">Full Body Fascial Unwinding</p>
+                                <p class="font-sans text-3xl font-bold text-cream-base mt-3">₹3,500</p>
+                                <p class="text-cream-base/80 text-xs leading-relaxed mt-3" data-i18n="price_3_desc">A deeper session that works through the fascia of the whole body, gently unwinding long-held tension and restrictions.</p>
+                            </div>
+                            <button onclick="openBooking('Level 2 CST – Full Body Fascial Unwinding (₹3,500)')" class="btn-gold mt-6 w-full px-5 py-3 rounded-xl text-xs uppercase tracking-wider" data-i18n="price_book_session">Book Session</button>
+                        </div>
+                    </div>
+
+                    <!-- Home Visits -->
+                    <div class="max-w-5xl mx-auto mt-8 bg-teal-deep/5 rounded-2xl p-6 border border-gold-polished/30 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                        <div class="md:col-span-2 space-y-3">
+                            <h3 class="font-serif-luxury text-2xl font-bold text-teal-deep flex items-center gap-2"><i class="fa-solid fa-house-medical text-gold-dark text-xl"></i> <span data-i18n="home_visit_title">Home Visits (On Request)</span></h3>
+                            <p class="text-charcoal-soft text-xs leading-relaxed" data-i18n="home_visit_desc">If you have genuine difficulty travelling, you can request a home visit.</p>
+                            <ul class="space-y-1.5 text-xs text-charcoal-soft">
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-gold-dark mt-0.5"></i><span data-i18n="home_visit_1">Your location must be within Pune and meet venue requirements.</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-gold-dark mt-0.5"></i><span data-i18n="home_visit_2">You will need to either arrange travel or cover the travel fare. Travel time is compensated in both cases.</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-gold-dark mt-0.5"></i><span data-i18n="home_visit_3">Home visits are subject to therapist availability.</span></li>
+                            </ul>
+                        </div>
+                        <div class="md:text-right">
+                            <button onclick="openBooking('Home Visit Request')" class="px-6 py-3 rounded-xl bg-teal-deep text-cream-base hover:bg-teal-dark transition-all text-xs font-semibold uppercase tracking-wider border border-gold-polished/30 inline-flex items-center gap-2">
+                                <i class="fa-solid fa-house text-gold-polished"></i> <span data-i18n="home_visit_cta">Request a Home Visit</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+          
+            </div>
+
+
+            <!-- PAGE 2: ABOUT US PAGE -->
+            <div id="page-about" class="page-tab">
+                
+<!-- About Therapist Header Section -->
+              
+<section class="py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 text-center">
+            <div class="relative inline-block">
+                <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-teal-deep border-4 border-gold-polished p-2 mx-auto shadow-2xl overflow-hidden relative">
+                    <!-- Profile Photo replaces icon/initials container -->
+                    <img src="profilephoto.png" alt="Therapist Profile Photo" class="w-full h-full rounded-full object-cover">
+                </div>
+            </div>
+            
+            <!-- Name & Designation placed below avatar -->
+            <div class="mt-4 space-y-2">
+                <p class="font-serif-luxury text-2xl font-bold text-teal-deep">Ms. Narayni Mhetre</p>
+                <!-- Accreditation Badge -->
+                <div class="inline-flex items-center gap-2 bg-teal-deep text-gold-light px-4 py-2 rounded-full font-sans font-semibold text-xs sm:text-sm tracking-wide shadow-lg border-2 border-gold-polished">
+                    <i class="fa-solid fa-award text-gold-polished"></i>
+                    <span data-i18n="about_badge">Registered Advanced CST Therapist</span>
+                </div>
+                <p class="text-xs text-charcoal-muted leading-relaxed max-w-xs mx-auto pt-1" data-i18n="about_badge_sub">Former Executive Committee Member, Pacific Association of Craniosacral Therapy (2023–2025)</p>
+                <!-- Verified credentials at a glance -->
+                <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto pt-3">
+                    <div class="bg-cream-light border border-gold-polished/40 rounded-xl py-2 px-3">
+                        <p class="font-serif-luxury text-xl font-bold text-teal-deep leading-tight" data-i18n="years_exp">6+ Years</p>
+                        <p class="text-[10px] font-semibold text-charcoal-muted uppercase tracking-wider" data-i18n="years_exp_lbl">Years of Experience</p>
+                    </div>
+                    <div class="bg-cream-light border border-gold-polished/40 rounded-xl py-2 px-3">
+                        <p class="font-serif-luxury text-xl font-bold text-teal-deep leading-tight" data-i18n="successful_treatments">1,650+</p>
+                        <p class="text-[10px] font-semibold text-charcoal-muted uppercase tracking-wider" data-i18n="successful_treatments_lbl">Successful Treatments</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+<div class="lg:col-span-7 space-y-6">
+    <p class="text-xs font-semibold text-gold-dark uppercase tracking-widest" data-i18n="meet_therapist_badge">Meet Your Therapist</p>
+    <h2 class="font-serif-luxury text-3xl sm:text-5xl text-teal-deep font-bold" data-i18n="meet_therapist_title">Helping You Find Relief & Healing</h2>
+    
+    <p class="text-charcoal-soft text-sm sm:text-base leading-relaxed" data-i18n="therapist_bio">
+        My path into Craniosacral Therapy didn't start as a career move—it began with my own search for healing. Learning to listen to what my body was telling me changed everything. Today, I bring that same focus to my practice, giving you the time and attention needed to work through pain and restore your health.
+    </p>
+
+    <!-- Credentials & Highlights -->
+    <div class="space-y-3 pt-2">
+        <h3 class="text-sm font-semibold text-teal-deep uppercase tracking-wider" data-i18n="credentials_title">Credentials & Experience</h3>
+        <ul class="space-y-2 text-xs sm:text-sm text-charcoal-soft">
+            <li class="flex items-start gap-2">
+                <span class="text-gold-dark font-bold">•</span>
+                <span data-i18n="cred_1">Registered Advanced CST Therapist, currently training to become a CST Trainer</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-gold-dark font-bold">•</span>
+                <span data-i18n="cred_2">Specialized in Pain Relief, Women's Health, and Fascial Techniques</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-gold-dark font-bold">•</span>
+                <span data-i18n="cred_3">6+ years of hands-on experience</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-gold-dark font-bold">•</span>
+                <span data-i18n="cred_7">Trauma-informed practice</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-gold-dark font-bold">•</span>
+                <span data-i18n="cred_8">Online counsellor, offering wellness counselling sessions</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-gold-dark font-bold">•</span>
+                <span data-i18n="cred_4">1,650+ successful treatments</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-gold-dark font-bold">•</span>
+                <span data-i18n="cred_6">Sessions available in Pune, Satara &amp; Sangli</span>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Quote Card -->
+    <div class="bg-cream-light p-4 rounded-xl border border-gold-polished/40 text-xs sm:text-sm text-teal-deep italic">
+        <span data-i18n="therapist_quote">"Instead of waiting for the disease to go away, I believe in getting back to the health."</span>
+    </div>
+</div>
+		
+    </div>
+</section>
+
+<div class="diamond-divider"><span>◆ &nbsp; WATCH & LEARN (YOUTUBE CHANNEL) &nbsp; ◆</span></div>
+<!-- YouTube Shorts / Reels Showcase Section -->
+              
+<section class="py-8 px-4">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+        <p class="text-xs font-semibold text-gold-dark uppercase tracking-widest" data-i18n="cst_insights_badge">CST Insights</p>
+        <h2 class="font-serif-luxury text-2xl sm:text-3xl text-teal-deep font-bold mt-1" data-i18n="cst_insights_title">Watch & Learn with Narayni</h2>
+        <p class="text-charcoal-muted text-xs sm:text-sm mt-1.5" data-i18n="cst_insights_desc">Simple explanations, daily tips for relaxation, and a look at how CST works.</p>
+        <p class="sm:hidden text-[10px] text-gold-dark mt-2 font-semibold tracking-wide"><i class="fa-solid fa-hand-pointer mr-1"></i><span data-i18n="swipe_hint">Swipe to see more</span> <i class="fa-solid fa-arrow-right ml-1"></i></p>
+    </div>
+
+    <!-- Cards Grid -->
+    <div id="youtube-dynamic-container" class="reels-scroller flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8 max-w-5xl mx-auto sm:justify-items-center overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-3 sm:pb-0 -mx-4 px-4 sm:mx-auto sm:px-0">
+        <!-- Skeleton Loaders -->
+        <div class="shrink-0 w-[75%] sm:w-full max-w-[280px] sm:max-w-[300px] aspect-[4/5] bg-cream-light rounded-2xl border border-gold-polished/30 animate-pulse"></div>
+        <div class="shrink-0 w-[75%] sm:w-full max-w-[280px] sm:max-w-[300px] aspect-[4/5] bg-cream-light rounded-2xl border border-gold-polished/30 animate-pulse"></div>
+        <div class="shrink-0 w-[75%] sm:w-full max-w-[280px] sm:max-w-[300px] aspect-[4/5] bg-cream-light rounded-2xl border border-gold-polished/30 animate-pulse"></div>
+    </div>
+</section>
+
+<script>
+(function() {
+    const mediaUrls = [
+        "https://www.youtube.com/shorts/TZ9_uTvqqJM",
+        "https://www.instagram.com/reel/DbqRuNYIrCg",
+        "https://www.instagram.com/reel/Db5tr1Tt4Ey/"
+    ];
+
+    function extractYTId(url) {
+        const match = url.match(/(?:v=|\/embed\/|\/shorts\/|https:\/\/youtu\.be\/|\/e\/|watch\?v=|\?v=)([^#\&\?]*)/);
+        return (match && match[1].length === 11) ? match[1] : null;
+    }
+
+    function getEmbedUrl(url) {
+        const ytId = extractYTId(url);
+        if (ytId) {
+            return `https://www.youtube.com/embed/${ytId}?autoplay=1`;
+        }
+        if (url.includes("instagram.com")) {
+            const cleanUrl = url.split('?')[0];
+            return `${cleanUrl}${cleanUrl.endsWith('/') ? '' : '/'}embed`;
+        }
+        return url;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        const container = document.getElementById('youtube-dynamic-container');
+        if (!container) return;
+
+        const cardsHTML = await Promise.all(mediaUrls.map(async (url) => {
+            const embedUrl = getEmbedUrl(url);
+            const ytId = extractYTId(url);
+            const isVertical = url.includes("shorts") || url.includes("reel");
+
+            let title = url.includes("instagram.com") ? "Instagram Reel" : "YouTube Short";
+            let description = "Watch this video insight directly.";
+            let thumbnail = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : "";
+
+            try {
+                // Fetching via Microlink API (Works on Localhost for both IG & YT)
+                const res = await fetch(`https://api.microlink.io?url=${encodeURIComponent(url)}`);
+                const json = await res.json();
+                
+                if (json.status === "success" && json.data) {
+                    if (json.data.title) title = json.data.title;
+                    if (json.data.description) description = json.data.description;
+                    if (json.data.image && json.data.image.url) {
+                        thumbnail = json.data.image.url;
+                    }
+                }
+            } catch (e) {
+                console.warn("Microlink fetch error for:", url, e);
+            }
+
+            const isInsta = url.includes("instagram.com");
+            const badgeIcon = isInsta ? "fa-instagram" : "fa-youtube";
+            const badgeText = isInsta ? "Instagram" : "YouTube";
+            const safeTitle = title.replace(/"/g, '&quot;').replace(/'/g, "&#39;");
+
+            return `
+                <div class="relative bg-teal-dark aspect-[3/4] sm:aspect-[4/5] rounded-2xl overflow-hidden border border-gold-polished/30 luxury-card-shadow group cursor-pointer max-w-[280px] sm:max-w-[300px] shrink-0 w-[75%] sm:w-full snap-center sm:mx-auto" onclick="openVideoModal('${safeTitle}', '${embedUrl}', ${isVertical})">
+
+                    ${thumbnail ? `<img src="${thumbnail}" alt="${safeTitle}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80" />` : `<div class="absolute inset-0 bg-teal-dark flex items-center justify-center text-gold-polished/40"><i class="fa-brands ${badgeIcon} text-5xl"></i></div>`}
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-teal-deep via-teal-deep/40 to-transparent"></div>
+
+                    <!-- Play Button Overlay -->
+                    <div class="absolute inset-0 flex items-center justify-center z-10">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gold-polished/90 text-teal-deep flex items-center justify-center text-lg sm:text-xl shadow-xl group-hover:scale-110 group-hover:bg-gold-light transition-all duration-300">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </div>
+                    </div>
+
+                    <!-- Top Badge -->
+                    <div class="absolute top-3 inset-x-3 flex justify-between items-center z-10 pointer-events-none">
+                        <span class="bg-teal-deep/80 backdrop-blur-sm text-gold-light text-[10px] px-2.5 py-1 rounded-full font-medium tracking-wide border border-gold-polished/20">
+                            <i class="fa-brands ${badgeIcon} text-[10px] mr-1"></i>${badgeText}
+                        </span>
+                    </div>
+
+                    <!-- Bottom Overlay Text -->
+                    <div class="absolute inset-x-0 bottom-0 p-4 pt-10 z-10 flex flex-col justify-end">
+                        <h3 class="font-serif-luxury font-bold text-cream-light text-base leading-snug group-hover:text-gold-light transition-colors line-clamp-2">${title}</h3>
+                        <p class="text-[10px] text-cream-light/80 mt-1 line-clamp-2 leading-relaxed font-light">${description}</p>
+                    </div>
+                </div>
+            `;
+        }));
+
+        container.innerHTML = cardsHTML.join('');
+    });
+})();
+</script>
+
+
+<div class="diamond-divider"><span>◆ &nbsp; ARTICLES & INSIGHTS (BLOGS) &nbsp; ◆</span></div>
+<!-- Blogs Section -->
+
+<section class="py-6">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+        <p class="text-xs font-semibold text-gold-dark uppercase tracking-widest" data-i18n="blogs_badge">Tangible Relief</p>
+        <h2 class="font-serif-luxury text-3xl text-teal-deep font-bold mt-1" data-i18n="blogs_title">CST Articles & Insights</h2>
+        <p class="text-charcoal-muted text-xs mt-1" data-i18n="blogs_desc">Articles on finding relief, managing stress, and understanding how your body works.</p>
+    </div>
+
+    <!-- Blogs Grid -->
+    <div id="blogs-dynamic-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <!-- Skeleton Loaders -->
+        <div class="h-48 bg-cream-light rounded-2xl border border-gold-polished/30 animate-pulse"></div>
+        <div class="h-48 bg-cream-light rounded-2xl border border-gold-polished/30 animate-pulse"></div>
+    </div>
+</section>
+              
+<script>
+(function() {
+    const blogItems = [
+        {
+            url: "https://medium.com/@narayanimhetre/the-circle-of-wellness-breath-touch-sound-4c593af7db30",
+            date: "September 21, 2025",
+            readTime: "5 Min Read"
+        },
+        {
+            url: "https://medium.com/@narayanimhetre/the-quiet-conversations-of-the-body-6dd6fa95b7fb",
+            date: "September 21, 2025",
+            readTime: "7 Min Read"
+        }
+    ];
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        const container = document.getElementById('blogs-dynamic-container');
+        if (!container) return;
+
+        const cardsHTML = await Promise.all(blogItems.map(async (item) => {
+            let title = "Sleep & Digestion";
+            let description = "Read our latest article on finding tangible relief and better sleep with craniosacral therapy.";
+            let image = "";
+
+            try {
+                const res = await fetch(`https://api.microlink.io?url=${encodeURIComponent(item.url)}`);
+                const json = await res.json();
+                if (json.status === 'success' && json.data) {
+                    if (json.data.title) title = json.data.title;
+                    if (json.data.description) description = json.data.description;
+                    if (json.data.image && json.data.image.url) image = json.data.image.url;
+                }
+            } catch (e) {
+                console.warn("Blog metadata fetch failed for", item.url);
+            }
+
+            return `
+                <article class="bg-cream-light rounded-2xl border border-gold-polished/30 luxury-card-shadow overflow-hidden flex flex-col group transition-transform duration-300 hover:-translate-y-1">
+                    ${image ? `<img src="${image}" alt="${title}" class="w-full h-40 object-cover border-b border-gold-polished/20" />` : ''}
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-[10px] text-gold-dark mb-2 font-medium">
+                                <span><i class="fa-regular fa-calendar mr-1"></i> ${item.date}</span>
+                                <span>${item.readTime}</span>
+                            </div>
+                            <h3 class="font-serif-luxury text-lg font-bold text-teal-deep line-clamp-2 leading-snug group-hover:text-gold-dark transition-colors">${title}</h3>
+                            <p class="text-[11px] text-charcoal-muted mt-2 line-clamp-3 leading-relaxed">${description}</p>
+                        </div>
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="mt-4 text-xs font-bold text-teal-deep flex items-center gap-1 hover:underline">
+                            Read Full Article on Medium <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </article>
+            `;
+        }));
+
+        container.innerHTML = cardsHTML.join('');
+    });
+})();
+</script>
+              
+<!-- Social & Contact Row -->
+<div class="mt-10 pt-8 border-t border-gold-polished/20 px-6 sm:px-0">
+    <div class="flex flex-wrap justify-start sm:justify-center items-center gap-x-8 gap-y-5">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/cstwithnarayni" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-full border border-gold-polished/40 flex items-center justify-center text-teal-deep group-hover:bg-gold-polished group-hover:text-cream-base transition-all duration-300 shadow-sm">
+                <i class="fa-brands fa-instagram text-xl"></i>
+            </div>
+            <span class="text-xs font-bold text-teal-deep group-hover:text-gold-dark transition-colors">@cstwithnarayni</span>
+        </a>
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/narayanimhetre" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-full border border-gold-polished/40 flex items-center justify-center text-teal-deep group-hover:bg-gold-polished group-hover:text-cream-base transition-all duration-300 shadow-sm">
+                <i class="fa-brands fa-linkedin-in text-lg"></i>
+            </div>
+            <span class="text-xs font-bold text-teal-deep group-hover:text-gold-dark transition-colors">Narayni Mhetre</span>
+        </a>
+        <!-- YouTube -->
+        <a href="https://www.youtube.com/@cstwithnarayni" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-full border border-gold-polished/40 flex items-center justify-center text-teal-deep group-hover:bg-gold-polished group-hover:text-cream-base transition-all duration-300 shadow-sm">
+                <i class="fa-brands fa-youtube text-lg"></i>
+            </div>
+            <span class="text-xs font-bold text-teal-deep group-hover:text-gold-dark transition-colors">@cstwithnarayni</span>
+        </a>
+        <!-- Email -->
+        <a href="mailto:support@cstwithnarayni.com" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-full border border-gold-polished/40 flex items-center justify-center text-teal-deep group-hover:bg-gold-polished group-hover:text-cream-base transition-all duration-300 shadow-sm">
+                <i class="fa-solid fa-envelope text-lg"></i>
+            </div>
+            <span class="text-xs font-bold text-teal-deep group-hover:text-gold-dark transition-colors">support@cstwithnarayni.com</span>
+        </a>
+        <!-- Phone -->
+        <a href="tel:+919529618315" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-full border border-gold-polished/40 flex items-center justify-center text-teal-deep group-hover:bg-gold-polished group-hover:text-cream-base transition-all duration-300 shadow-sm">
+                <i class="fa-solid fa-phone text-lg"></i>
+            </div>
+            <span class="text-xs font-bold text-teal-deep group-hover:text-gold-dark transition-colors">+91 9529618315</span>
+        </a>
+    </div>
+</div>
+</div>
+
+
+      
+            <!-- PAGE 3: IMPACT & 20 TESTIMONIAL CARDS -->
+            <div id="page-impact" class="page-tab">
+                
+                <!-- Impact Section Header -->
+                <section class="py-6">
+    <div class="text-center max-w-3xl mx-auto space-y-3">
+        <p class="text-xs font-bold text-gold-dark uppercase tracking-widest" data-i18n="impact_badge">Proven Impact</p>
+        <h2 class="font-serif-luxury text-3xl sm:text-5xl text-teal-deep font-bold" data-i18n="impact_title">The Results of CST with Narayni</h2>
+        <p class="text-charcoal-soft text-sm sm:text-base leading-relaxed" data-i18n="impact_desc">
+            Over 1,650 successful treatments have shown how CST can help with chronic pain, calming the mind, and helping you feel better.
+        </p>
+    </div>
+
+    <!-- Impact Key Figures -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+        <div class="bg-teal-deep text-cream-base p-5 rounded-2xl text-center border-2 border-gold-polished/50 shadow-md">
+            <p class="font-serif-luxury text-3xl font-bold text-gold-light" data-i18n="treatments_cond">1,650+</p>
+            <p class="text-[11px] text-cream-base/80 mt-1 uppercase tracking-wider" data-i18n="treatments_cond_lbl">Treatments Conducted</p>
+        </div>
+        <div class="bg-teal-deep text-cream-base p-5 rounded-2xl text-center border-2 border-gold-polished/50 shadow-md">
+            <p class="font-serif-luxury text-3xl font-bold text-gold-light" data-i18n="medicine_free">100%</p>
+            <p class="text-[11px] text-cream-base/80 mt-1 uppercase tracking-wider" data-i18n="medicine_free_lbl">Medicine-Free Approach</p>
+        </div>
+        <div class="bg-teal-deep text-cream-base p-5 rounded-2xl text-center border-2 border-gold-polished/50 shadow-md">
+            <p class="font-serif-luxury text-3xl font-bold text-gold-light" data-i18n="exp_years">6+ Yrs</p>
+            <p class="text-[11px] text-cream-base/80 mt-1 uppercase tracking-wider" data-i18n="exp_years_lbl">Years of Experience</p>
+        </div>
+    </div>
+</section>
+
+      
+                <div class="diamond-divider"><span>◆ &nbsp; CLIENT SUCCESS STORIES &nbsp; ◆</span></div>
+                <section class="py-4 sm:py-12 px-0 sm:px-0">
+                    <div class="text-center mb-4 sm:mb-12">
+                        <h3 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-teal-deep" data-i18n="client_stories_title">Experience the Transformation</h3>
+                        <p class="text-sm text-charcoal-muted mt-2 max-w-2xl mx-auto" data-i18n="client_stories_desc">Authentic feedback from patients, mothers, and individuals who have found relief through CST with Narayni.</p>
+                    </div>
+
+                    <!-- Carousel 1: Image Testimonials -->
+                    <p class="text-center text-xs font-semibold text-gold-dark uppercase tracking-widest mb-3" data-i18n="stories_pictures">Stories in Pictures</p>
+                    <div class="swiper testimonial-img-swiper relative group max-w-6xl mx-auto mb-10 sm:mb-16">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide h-auto">
+                                <div class="testimonial-img-wrapper luxury-card-shadow bg-cream-base rounded-2xl overflow-hidden">
+                                    <img src="1_sciatica.png" alt="Sciatica Relief Testimonial" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <div class="swiper-slide h-auto">
+                                <div class="testimonial-img-wrapper luxury-card-shadow bg-cream-base rounded-2xl overflow-hidden">
+                                    <img src="2_migraine.png" alt="Migraine Relief Testimonial" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <div class="swiper-slide h-auto">
+                                <div class="testimonial-img-wrapper luxury-card-shadow bg-cream-base rounded-2xl overflow-hidden">
+                                    <img src="3_arthritis.png" alt="Arthritis Relief Testimonial" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <div class="swiper-slide h-auto">
+                                <div class="testimonial-img-wrapper luxury-card-shadow bg-cream-base rounded-2xl overflow-hidden">
+                                    <img src="4_pregnancy back pain.png" alt="Pregnancy Back Pain Relief Testimonial" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <div class="swiper-slide h-auto">
+                                <div class="testimonial-img-wrapper luxury-card-shadow bg-cream-base rounded-2xl overflow-hidden">
+                                    <img src="5_depression.png" alt="Depression Relief Testimonial" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <div class="swiper-slide h-auto">
+                                <div class="testimonial-img-wrapper luxury-card-shadow bg-cream-base rounded-2xl overflow-hidden">
+                                    <img src="anxiety.png" alt="Anxiety Relief Testimonial" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="swiper-controls mt-4">
+                            <div class="swiper-button-prev img-t-prev"></div>
+                            <div class="swiper-pagination img-t-pagination"></div>
+                            <div class="swiper-button-next img-t-next"></div>
+                        </div>
+                    </div>
+
+                    <!-- Carousel 2: Text Testimonials -->
+                    <p class="text-center text-xs font-semibold text-gold-dark uppercase tracking-widest mb-3" data-i18n="stories_words">In Their Own Words</p>
+                    <div class="swiper testimonial-swiper relative group max-w-7xl mx-auto">
+                        <div class="swiper-wrapper">
+
+                            <div class="swiper-slide h-auto">
+                                <div class="t-card bg-cream-light p-3.5 md:p-8 rounded-2xl border-2 border-gold-polished/40 luxury-card-shadow flex flex-col justify-between h-full relative overflow-hidden">
+                                    <div class="space-y-2 md:space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex text-gold-dark text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                            <span class="testimonial-badge font-semibold uppercase tracking-wider text-teal-deep bg-gold-polished/20 px-2 py-0.5 rounded-full">Sleep & Mental Wellness</span>
+                                        </div>
+                                        <p class="testimonial-text text-lg md:text-xl text-charcoal-soft italic leading-relaxed">
+                                            "I was in a bad place, couldn't sleep properly and had to take pills for anxiety and depression. I only had two CST sessions, but they helped so much. I slept like a baby."
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 md:mt-8 pt-3 md:pt-4 border-t border-gold-polished/20 flex items-center justify-between">
+                                        <div>
+                                            <p class="font-serif-luxury font-bold text-teal-deep text-lg md:text-2xl">Samarth C.</p>
+                                            <p class="text-sm text-charcoal-muted uppercase tracking-wide">Pune</p>
+                                        </div>
+                                        <i class="fa-solid fa-quote-right text-gold-polished/20 text-4xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide h-auto">
+                                <div class="t-card bg-cream-light p-3.5 md:p-8 rounded-2xl border-2 border-gold-polished/40 luxury-card-shadow flex flex-col justify-between h-full relative overflow-hidden">
+                                    <div class="space-y-2 md:space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex text-gold-dark text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                            <span class="testimonial-badge font-semibold uppercase tracking-wider text-teal-deep bg-gold-polished/20 px-2 py-0.5 rounded-full">Migraine Relief</span>
+                                        </div>
+                                        <p class="testimonial-text text-lg md:text-xl text-charcoal-soft italic leading-relaxed">
+                                            "After years of suffering from chronic migraines, I had almost given up hope. But after just two CST sessions, I saw a noticeable improvement. I haven't had another headache episode since the treatment."
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 md:mt-8 pt-3 md:pt-4 border-t border-gold-polished/20 flex items-center justify-between">
+                                        <div>
+                                            <p class="font-serif-luxury font-bold text-teal-deep text-lg md:text-2xl">Amol K.</p>
+                                            <p class="text-sm text-charcoal-muted uppercase tracking-wide">Pune</p>
+                                        </div>
+                                        <i class="fa-solid fa-quote-right text-gold-polished/20 text-4xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide h-auto">
+                                <div class="t-card bg-cream-light p-3.5 md:p-8 rounded-2xl border-2 border-gold-polished/40 luxury-card-shadow flex flex-col justify-between h-full relative overflow-hidden">
+                                    <div class="space-y-2 md:space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex text-gold-dark text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                            <span class="testimonial-badge font-semibold uppercase tracking-wider text-teal-deep bg-gold-polished/20 px-2 py-0.5 rounded-full">Sciatica Relief</span>
+                                        </div>
+                                        <p class="testimonial-text text-lg md:text-xl text-charcoal-soft italic leading-relaxed">
+                                            "I was in so much pain from sciatica that I couldn't even walk. But after three CST sessions, I felt a significant difference. My pain has totally reduced since then."
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 md:mt-8 pt-3 md:pt-4 border-t border-gold-polished/20 flex items-center justify-between">
+                                        <div>
+                                            <p class="font-serif-luxury font-bold text-teal-deep text-lg md:text-2xl">Vidheya L.</p>
+                                            <p class="text-sm text-charcoal-muted uppercase tracking-wide">Pune</p>
+                                        </div>
+                                        <i class="fa-solid fa-quote-right text-gold-polished/20 text-4xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide h-auto">
+                                <div class="t-card bg-cream-light p-3.5 md:p-8 rounded-2xl border-2 border-gold-polished/40 luxury-card-shadow flex flex-col justify-between h-full relative overflow-hidden">
+                                    <div class="space-y-2 md:space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex text-gold-dark text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                            <span class="testimonial-badge font-semibold uppercase tracking-wider text-teal-deep bg-gold-polished/20 px-2 py-0.5 rounded-full">Arthritis Relief</span>
+                                        </div>
+                                        <p class="testimonial-text text-lg md:text-xl text-charcoal-soft italic leading-relaxed">
+                                            "I had arthritis, and I took a CST session for the constant pain & discomfort. After her session, 80% of my pain got cured. Thankyou Narayani!"
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 md:mt-8 pt-3 md:pt-4 border-t border-gold-polished/20 flex items-center justify-between">
+                                        <div>
+                                            <p class="font-serif-luxury font-bold text-teal-deep text-lg md:text-2xl">Pooja D.</p>
+                                            <p class="text-sm text-charcoal-muted uppercase tracking-wide">Pune</p>
+                                        </div>
+                                        <i class="fa-solid fa-quote-right text-gold-polished/20 text-4xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide h-auto">
+                                <div class="t-card bg-cream-light p-3.5 md:p-8 rounded-2xl border-2 border-gold-polished/40 luxury-card-shadow flex flex-col justify-between h-full relative overflow-hidden">
+                                    <div class="space-y-2 md:space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex text-gold-dark text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                            <span class="testimonial-badge font-semibold uppercase tracking-wider text-teal-deep bg-gold-polished/20 px-2 py-0.5 rounded-full">Pregnancy Relief</span>
+                                        </div>
+                                        <p class="testimonial-text text-lg md:text-xl text-charcoal-soft italic leading-relaxed">
+                                            "I was pregnant and in pain. CST reduced my pain and discomfort by 95%. Thankyou!"
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 md:mt-8 pt-3 md:pt-4 border-t border-gold-polished/20 flex items-center justify-between">
+                                        <div>
+                                            <p class="font-serif-luxury font-bold text-teal-deep text-lg md:text-2xl">NAME HIDDEN</p>
+                                            <p class="text-sm text-charcoal-muted uppercase tracking-wide">Pune</p>
+                                        </div>
+                                        <i class="fa-solid fa-quote-right text-gold-polished/20 text-4xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide h-auto">
+                                <div class="t-card bg-cream-light p-3.5 md:p-8 rounded-2xl border-2 border-gold-polished/40 luxury-card-shadow flex flex-col justify-between h-full relative overflow-hidden">
+                                    <div class="space-y-2 md:space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex text-gold-dark text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                            <span class="testimonial-badge font-semibold uppercase tracking-wider text-teal-deep bg-gold-polished/20 px-2 py-0.5 rounded-full">Back Pain Relief</span>
+                                        </div>
+                                        <p class="testimonial-text text-lg md:text-xl text-charcoal-soft italic leading-relaxed">
+                                            "I took two CST sessions for my back pain. I found noticeable relief in my complaint. 90% of my back pain had been reduced."
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 md:mt-8 pt-3 md:pt-4 border-t border-gold-polished/20 flex items-center justify-between">
+                                        <div>
+                                            <p class="font-serif-luxury font-bold text-teal-deep text-lg md:text-2xl">Abhishek P.</p>
+                                            <p class="text-sm text-charcoal-muted uppercase tracking-wide">Pune</p>
+                                        </div>
+                                        <i class="fa-solid fa-quote-right text-gold-polished/20 text-4xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide h-auto">
+                                <div class="t-card bg-cream-light p-3.5 md:p-8 rounded-2xl border-2 border-gold-polished/40 luxury-card-shadow flex flex-col justify-between h-full relative overflow-hidden">
+                                    <div class="space-y-2 md:space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex text-gold-dark text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                            <span class="testimonial-badge font-semibold uppercase tracking-wider text-teal-deep bg-gold-polished/20 px-2 py-0.5 rounded-full">Holistic Relief</span>
+                                        </div>
+                                        <p class="testimonial-text text-lg md:text-xl text-charcoal-soft italic leading-relaxed">
+                                            "I had shoulder pain, heaviness in my head, acidity, and mental stress. After taking CST sessions, I felt relief. My shoulder pain reduced 40%, heaviness in my head reduced 60%, and overthinking reduced 30%."
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 md:mt-8 pt-3 md:pt-4 border-t border-gold-polished/20 flex items-center justify-between">
+                                        <div>
+                                            <p class="font-serif-luxury font-bold text-teal-deep text-lg md:text-2xl">Grishma E.</p>
+                                            <p class="text-sm text-charcoal-muted uppercase tracking-wide">Pune</p>
+                                        </div>
+                                        <i class="fa-solid fa-quote-right text-gold-polished/20 text-4xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide h-auto">
+                                <div class="t-card bg-cream-light p-3.5 md:p-8 rounded-2xl border-2 border-gold-polished/40 luxury-card-shadow flex flex-col justify-between h-full relative overflow-hidden">
+                                    <div class="space-y-2 md:space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex text-gold-dark text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                            <span class="testimonial-badge font-semibold uppercase tracking-wider text-teal-deep bg-gold-polished/20 px-2 py-0.5 rounded-full">Sugar & BP Relief</span>
+                                        </div>
+                                        <p class="testimonial-text text-lg md:text-xl text-charcoal-soft italic leading-relaxed">
+                                            "I had high blood sugar and hypertension. I found four CST sessions beneficial. My blood reports showed my fasting sugar level dropped from 202 mg/dL to 62.7 mg/dL and my postprandial sugar level dropped from 398 mg/dL to 135 mg/dL."
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 md:mt-8 pt-3 md:pt-4 border-t border-gold-polished/20 flex items-center justify-between">
+                                        <div>
+                                            <p class="font-serif-luxury font-bold text-teal-deep text-lg md:text-2xl">Pruthvi W.</p>
+                                            <p class="text-sm text-charcoal-muted uppercase tracking-wide">Pune</p>
+                                        </div>
+                                        <i class="fa-solid fa-quote-right text-gold-polished/20 text-4xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide h-auto">
+                                <div class="t-card bg-cream-light p-3.5 md:p-8 rounded-2xl border-2 border-gold-polished/40 luxury-card-shadow flex flex-col justify-between h-full relative overflow-hidden">
+                                    <div class="space-y-2 md:space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex text-gold-dark text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                            <span class="testimonial-badge font-semibold uppercase tracking-wider text-teal-deep bg-gold-polished/20 px-2 py-0.5 rounded-full">Sleep & Anxiety Relief</span>
+                                        </div>
+                                        <p class="testimonial-text text-lg md:text-xl text-charcoal-soft italic leading-relaxed">
+                                            "I was suffering from anxiety, headaches, back pain, and tension in my neck and head. After a CST session, my complaints were relieved. My sleep is much better, and I see significant improvement in my back pain."
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 md:mt-8 pt-3 md:pt-4 border-t border-gold-polished/20 flex items-center justify-between">
+                                        <div>
+                                            <p class="font-serif-luxury font-bold text-teal-deep text-lg md:text-2xl">Kailash A.</p>
+                                            <p class="text-sm text-charcoal-muted uppercase tracking-wide">Pune</p>
+                                        </div>
+                                        <i class="fa-solid fa-quote-right text-gold-polished/20 text-4xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide h-auto">
+                                <div class="t-card bg-cream-light p-3.5 md:p-8 rounded-2xl border-2 border-gold-polished/40 luxury-card-shadow flex flex-col justify-between h-full relative overflow-hidden">
+                                    <div class="space-y-2 md:space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex text-gold-dark text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                            <span class="testimonial-badge font-semibold uppercase tracking-wider text-teal-deep bg-gold-polished/20 px-2 py-0.5 rounded-full">Chronic Pain Relief</span>
+                                        </div>
+                                        <p class="testimonial-text text-lg md:text-xl text-charcoal-soft italic leading-relaxed">
+                                            "On four separate occasions, I've had CST from Narayani for longstanding sharp-shooting pain in my spine, chronic pain in my wrist and thumb, acute knee pain, and even a tooth injury. In every single case, my pain would be gone by the time her session finished. My hand today feels good as new. My spine hasn't hurt in years. It is dream-like. Narayani is the excellent at CST. Incredible!"
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 md:mt-8 pt-3 md:pt-4 border-t border-gold-polished/20 flex items-center justify-between">
+                                        <div>
+                                            <p class="font-serif-luxury font-bold text-teal-deep text-lg md:text-2xl">Jayant N.</p>
+                                            <p class="text-sm text-charcoal-muted uppercase tracking-wide">Pune</p>
+                                        </div>
+                                        <i class="fa-solid fa-quote-right text-gold-polished/20 text-4xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation & Pagination Controls -->
+                        <div class="swiper-controls">
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-next"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Book a session (end of Impact & Reviews) -->
+                <section id="reviews-book" class="py-8">
+                    <div class="bg-teal-deep text-cream-base rounded-3xl p-6 sm:p-10 text-center border-2 border-gold-polished/50 shadow-md max-w-3xl mx-auto space-y-4">
+                        <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-gold-light" data-i18n="impact_book_title">Ready to feel the difference yourself?</h3>
+                        <p class="text-sm text-cream-base/85" data-i18n="impact_book_desc">Book a gentle, non-invasive CST session in Pune, Satara or Sangli.</p>
+                        <button onclick="openBooking('')" class="btn-gold px-6 py-3.5 rounded-xl font-semibold" data-i18n="impact_book_cta">Book a Session</button>
+                    </div>
+                </section>
+            </div>
+
+
+            <!-- PAGE 4: COLLABORATION PAGE (DRAFT) -->
+            <div id="page-collab" class="page-tab">
+<section class="py-6">
+    <div class="text-center max-w-3xl mx-auto space-y-3">
+        <p class="text-xs font-bold text-gold-dark uppercase tracking-widest" data-i18n="collab_badge">Work With Us</p>
+        <h2 class="font-serif-luxury text-3xl sm:text-5xl text-teal-deep font-bold" data-i18n="collab_title">Let's Collaborate</h2>
+        <p class="text-charcoal-soft text-sm sm:text-base leading-relaxed" data-i18n="collab_desc">
+            Narayni partners with organisations, health professionals and communities to bring gentle, non-invasive Craniosacral Therapy to more people. If you share our belief in medicine-free healing, we would love to hear from you.
+        </p>
+    </div>
+</section>
+
+<div class="diamond-divider"><span>◆ &nbsp; WAYS TO PARTNER &nbsp; ◆</span></div>
+
+<section class="py-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
+                <i class="fa-solid fa-building"></i>
+            </div>
+            <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="collab_1_title">Corporate Wellness</h3>
+            <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="collab_1_desc">On-site or studio sessions and stress-relief workshops for teams dealing with desk-related pain, burnout and poor sleep.</p>
+        </div>
+        <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+            <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="collab_2_title">Clinics & Health Professionals</h3>
+            <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="collab_2_desc">Referral partnerships with doctors, physiotherapists, chiropractors and dentists looking for a gentle, complementary therapy for their patients.</p>
+        </div>
+        <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
+                <i class="fa-solid fa-person-praying"></i>
+            </div>
+            <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="collab_3_title">Yoga Studios & Wellness Centres</h3>
+            <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="collab_3_desc">Guest sessions, pop-up clinics and joint workshops that add hands-on CST to your existing classes and retreats.</p>
+        </div>
+        <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
+                <i class="fa-solid fa-person-pregnant"></i>
+            </div>
+            <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="collab_4_title">Mothers & Women's Groups</h3>
+            <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="collab_4_desc">Prenatal and postnatal support sessions and talks for maternity centres, doulas, lactation consultants and women's communities.</p>
+        </div>
+        <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
+                <i class="fa-solid fa-microphone"></i>
+            </div>
+            <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="collab_5_title">Talks & Workshops</h3>
+            <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="collab_5_desc">Awareness talks and live demonstrations on CST, the nervous system and stress for societies, schools, colleges and clubs.</p>
+        </div>
+        <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
+                <i class="fa-solid fa-video"></i>
+            </div>
+            <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="collab_6_title">Content & Media</h3>
+            <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="collab_6_desc">Podcasts, interviews, reels and articles on gentle, medicine-free healing and body awareness.</p>
+        </div>
+    </div>
+</section>
+
+<div class="diamond-divider"><span>◆ &nbsp; HOW IT WORKS &nbsp; ◆</span></div>
+
+<section class="py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <div class="bg-teal-deep text-cream-base rounded-2xl p-6 border-2 border-gold-polished shadow-xl space-y-4">
+            <h3 class="font-serif-luxury text-xl font-bold text-gold-light border-b border-gold-polished/30 pb-3" data-i18n="collab_steps_title">Three Simple Steps</h3>
+            <div class="space-y-3 text-xs">
+                <div class="flex gap-3 items-start">
+                    <div class="w-6 h-6 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center font-bold text-xs shrink-0">1</div>
+                    <div>
+                        <p class="font-semibold text-cream-base text-sm" data-i18n="collab_step_1_title">Reach Out</p>
+                        <p class="text-cream-base/70" data-i18n="collab_step_1_desc">Send a short note about your organisation and what you have in mind.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3 items-start">
+                    <div class="w-6 h-6 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center font-bold text-xs shrink-0">2</div>
+                    <div>
+                        <p class="font-semibold text-cream-base text-sm" data-i18n="collab_step_2_title">Discovery Call</p>
+                        <p class="text-cream-base/70" data-i18n="collab_step_2_desc">We talk through your audience, goals, dates and the format that suits you best.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3 items-start">
+                    <div class="w-6 h-6 rounded-full bg-gold-polished text-teal-deep flex items-center justify-center font-bold text-xs shrink-0">3</div>
+                    <div>
+                        <p class="font-semibold text-cream-base text-sm" data-i18n="collab_step_3_title">Tailored Plan</p>
+                        <p class="text-cream-base/70" data-i18n="collab_step_3_desc">You receive a clear proposal — sessions, workshop outline or referral process — ready to begin.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-cream-light rounded-2xl p-6 border-2 border-gold-polished/40 luxury-card-shadow flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+                <h3 class="font-serif-luxury text-2xl font-bold text-teal-deep" data-i18n="collab_cta_title">Start a Conversation</h3>
+                <p class="text-charcoal-soft text-sm leading-relaxed" data-i18n="collab_cta_desc">Tell us a little about your idea and we will get back to you within 2–3 working days.</p>
+                <p class="text-xs text-charcoal-muted"><i class="fa-solid fa-location-dot text-gold-dark mr-1.5"></i><span data-i18n="collab_locations">Available in Pune, Satara &amp; Sangli — online talks anywhere.</span></p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <a href="https://wa.me/919529618315?text=Hello%20Narayni%2C%20I%20would%20like%20to%20discuss%20a%20collaboration." target="_blank" rel="noopener noreferrer" class="btn-gold px-6 py-3 rounded-xl text-sm tracking-wider flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i> <span data-i18n="collab_whatsapp">WhatsApp Us</span>
+                </a>
+                <a href="mailto:support@cstwithnarayni.com?subject=Collaboration%20Inquiry" class="px-6 py-3 rounded-xl bg-teal-deep text-cream-base hover:bg-teal-dark transition-all text-sm font-medium border border-gold-polished/30 flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-gold-polished"></i> <span data-i18n="collab_email">Email a Proposal</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+            </div>
+
+
+            <!-- Bottom Wavy Organic Trim Decoration (Direct match with reference image bottom) -->
+            <div class="mt-12 pt-6 border-t border-gold-polished/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-charcoal-muted">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full border border-gold-polished flex items-center justify-center text-teal-deep bg-gold-light/20">
+                        <i class="fa-solid fa-leaf text-gold-dark text-xs"></i>
+                    </div>
+                    <span>CST with Narayni</span>
+                </div>
+                <p>© 2026 CST with Narayni. All Rights Reserved.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="relative z-30 bg-teal-dark border-t-2 border-gold-polished text-cream-base py-10 px-6 sm:px-12 mt-8 overflow-hidden">
+        
+        <!-- Bottom Left Gold Leaf Line-Art -->
+        <div class="absolute bottom-0 left-0 w-40 sm:w-64 h-40 sm:h-64 pointer-events-none opacity-40 text-gold-polished">
+            <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M10,190 Q60,120 120,80 M120,80 Q100,50 80,30 M120,80 Q150,70 170,50 M60,120 Q40,90 20,80 M80,100 Q110,110 130,130"></path>
+                <path d="M20,180 Q80,100 150,40 M80,100 Q60,70 50,50 M110,80 Q130,60 140,40"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full border border-gold-polished flex items-center justify-center text-gold-polished bg-teal-deep">
+                        <span class="font-serif-luxury font-bold">CST</span>
+                    </div>
+                    <span class="font-serif-luxury text-xl font-bold text-gold-light">CST with Narayni</span>
+                </div>
+                <p class="text-xs text-cream-base/70 leading-relaxed font-light" data-i18n="footer_brand_desc">
+                    Gentle, medicine-free treatment that guides your body in restoring its health.
+                </p>
+                <div class="flex items-center gap-4 pt-2">
+                    <a href="https://www.instagram.com/cstwithnarayni" target="_blank" rel="noopener noreferrer" class="text-cream-base/60 hover:text-gold-polished transition-colors text-lg">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@cstwithnarayni" target="_blank" rel="noopener noreferrer" class="text-cream-base/60 hover:text-gold-polished transition-colors text-lg">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/narayanimhetre" target="_blank" rel="noopener noreferrer" class="text-cream-base/60 hover:text-gold-polished transition-colors text-lg">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif-luxury font-bold text-gold-light text-base mb-3 border-b border-gold-polished/20 pb-1" data-i18n="footer_quick_links">Quick Links</h4>
+                <ul class="space-y-2 text-xs text-cream-base/80">
+                    <li><a href="index.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_home_spec">Home & Specialties</a></li>
+                    <li><a href="index.html#page-about" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_about_blogs">About Therapist & Blogs</a></li>
+                    <li><a href="index.html#page-impact" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_impact">Impact & Reviews</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); switchPage('collab');" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_collab">Collaborate With Us</a></li>
+                    <li><a href="index.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_schedule">Schedule Consultation</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif-luxury font-bold text-gold-light text-base mb-3 border-b border-gold-polished/20 pb-1" data-i18n="footer_legal">Legal & Policies</h4>
+                <ul class="space-y-2 text-xs text-cream-base/80">
+                    <li><a href="newformalitypages/new_privacy_policy.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_privacy">Privacy Policy</a></li>
+                    <li><a href="newformalitypages/new_terms_and_conditions.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_terms">Terms & Conditions</a></li>
+                    <li><a href="newformalitypages/new_shipping_policy.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_shipping">Shipping Policy</a></li>
+                    <li><a href="newformalitypages/new_cancellations_and_refunds.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_cancellations">Cancellations & Refunds</a></li>
+                    <li><a href="newformalitypages/new_contact.html" class="hover:text-gold-polished transition-colors" data-i18n="footer_link_contact">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="font-serif-luxury font-bold text-gold-light text-base mb-1 border-b border-gold-polished/20 pb-1" data-i18n="footer_location_title">Our Location</h4>
+                <p class="text-xs text-cream-base/70"><i class="fa-solid fa-location-dot text-gold-polished mr-1.5"></i> <span data-i18n="footer_location_val">Pune • Satara • Sangli</span></p>
+                <p class="text-xs text-cream-base/70"><i class="fa-solid fa-envelope text-gold-polished mr-1.5"></i> support@cstwithnarayni.com</p>
+                <p class="text-xs text-cream-base/70"><i class="fa-solid fa-phone text-gold-polished mr-1.5"></i> +91 9529618315</p>
+            </div>
+        </div>
+    </footer>
+
+      
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+      
+<script>
+    // Module: Testimonials (Filter & Swiper Carousel)
+    function filterTestimonials(category) {
+        const cards = document.querySelectorAll('.t-card');
+        const btns = document.querySelectorAll('.filter-btn');
+
+        btns.forEach(btn => {
+            btn.classList.remove('bg-teal-deep', 'text-cream-base');
+            btn.classList.add('bg-cream-light', 'text-charcoal-soft');
+        });
+        event.currentTarget.classList.add('bg-teal-deep', 'text-cream-base');
+
+        cards.forEach(card => {
+            if (category === 'all' || card.classList.contains(category)) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    // Initialize Swiper Carousel after DOM loads
+    document.addEventListener('DOMContentLoaded', () => {
+        const testimonialSwiper = new Swiper('.testimonial-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 12,
+            loop: true,
+            pagination: {
+                el: '.testimonial-swiper .swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.testimonial-swiper .swiper-button-next',
+                prevEl: '.testimonial-swiper .swiper-button-prev',
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30,
+                },
+                1280: {
+                    slidesPerView: 2,
+                    spaceBetween: 40,
+                },
+            },
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+        });
+
+        const testimonialImgSwiper = new Swiper('.testimonial-img-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 12,
+            loop: true,
+            pagination: {
+                el: '.img-t-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.img-t-next',
+                prevEl: '.img-t-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 24,
+                },
+            },
+            autoplay: {
+                delay: 4500,
+                disableOnInteraction: false,
+            },
+        });
+
+        const photoshootSwiper = new Swiper('.photoshoot-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 16,
+            loop: true,
+            pagination: {
+                el: '.photoshoot-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.photoshoot-next',
+                prevEl: '.photoshoot-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 24,
+                },
+            },
+            autoplay: {
+                delay: 3500,
+                disableOnInteraction: false,
+            },
+        });
+
+        // Apply dynamic font sizes
+        adjustTestimonialFonts();
+        window.addEventListener('resize', adjustTestimonialFonts);
+    });
+
+    /**
+     * TWEAKING CONTROLS: DYNAMIC TESTIMONIAL FONT SIZES
+     * The logic automatically iterates through the arrays.
+     * You can add as many checkpoints as you like.
+     * Keep arrays sorted by word count descending.
+     */
+    function adjustTestimonialFonts() {
+        const WORD_COUNT_CHECKPOINTS = [70, 45, 25];
+        const FONT_SIZE_CHECKPOINTS = ['0.82rem', '0.92rem', '1.05rem'];
+        const DEFAULT_SIZE = '1.15rem';
+
+        if (window.innerWidth >= 768) {
+            document.querySelectorAll('.testimonial-text').forEach(p => p.style.fontSize = '');
+            return;
+        }
+
+        document.querySelectorAll('.testimonial-text').forEach(p => {
+            const wordCount = p.innerText.trim().split(/\s+/).length;
+            let targetSize = DEFAULT_SIZE;
+
+            // Automatically handles any number of checkpoints
+            for (let i = 0; i < WORD_COUNT_CHECKPOINTS.length; i++) {
+                if (wordCount >= WORD_COUNT_CHECKPOINTS[i]) {
+                    targetSize = FONT_SIZE_CHECKPOINTS[i];
+                    break;
+                }
+            }
+            p.style.fontSize = targetSize;
+            p.style.lineHeight = '1.4';
+        });
+    }
+</script>
+   
+
+    <!-- MODAL 1: BOOKING & INQUIRY MODAL -->
+    <div id="booking-modal" class="fixed inset-0 bg-teal-dark/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-cream-base max-w-lg w-full rounded-3xl border-2 border-gold-polished p-6 sm:p-8 shadow-2xl relative animate-in fade-in zoom-in duration-200 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('booking-modal')" class="absolute top-4 right-4 text-teal-deep hover:text-gold-dark text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-full border border-gold-polished bg-teal-deep text-gold-polished mx-auto flex items-center justify-center text-xl mb-2">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h3 class="font-serif-luxury text-2xl font-bold text-teal-deep">Book a CST Session</h3>
+                <p class="text-xs text-charcoal-muted mt-1">Take the first step towards feeling better and finding relief with Narayni.</p>
+            </div>
+
+            <form id="booking-form" onsubmit="event.preventDefault();" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-semibold text-teal-deep mb-1">Full Name</label>
+                    <input type="text" id="book-name" required="" placeholder="Your Name" class="w-full px-4 py-2.5 rounded-xl border border-gold-polished/40 bg-cream-light text-teal-deep focus:outline-none focus:ring-2 focus:ring-gold-polished">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-teal-deep mb-1">Email</label>
+                        <input type="email" id="book-email" required="" placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-gold-polished/40 bg-cream-light text-teal-deep focus:outline-none focus:ring-2 focus:ring-gold-polished">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-teal-deep mb-1">Phone Number</label>
+                        <input type="tel" id="book-phone" required="" placeholder="Your Phone Number" class="w-full px-4 py-2.5 rounded-xl border border-gold-polished/40 bg-cream-light text-teal-deep focus:outline-none focus:ring-2 focus:ring-gold-polished">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-teal-deep mb-1">Reason for Session</label>
+                    <select id="book-reason" required="" class="w-full px-4 py-2.5 rounded-xl border border-gold-polished/40 bg-cream-light text-teal-deep focus:outline-none focus:ring-2 focus:ring-gold-polished">
+                        <option value="">Select a reason...</option>
+                        <option>Pre-Consultation Call (₹499)</option>
+                        <option>Standard CST Session (₹2,500)</option>
+                        <option>Level 2 CST – Full Body Fascial Unwinding (₹3,500)</option>
+                        <option>Online Wellness Counselling</option>
+                        <option>Home Visit Request</option>
+                        <option>Migraines &amp; Chronic Headaches</option>
+                        <option>Pediatric / Infant Care</option>
+                        <option>Emotional Wellbeing</option>
+                        <option>Jaw / Neck Pain</option>
+                        <option>Stress &amp; Anxiety Relief</option>
+                        <option>General Well-being</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-semibold text-teal-deep mb-1">When would you like to take your CST session?</label>
+                    <textarea id="book-time" rows="2" required="" placeholder="e.g. Next Monday afternoon, or specific dates..." class="w-full px-4 py-2.5 rounded-xl border border-gold-polished/40 bg-cream-light text-teal-deep focus:outline-none focus:ring-2 focus:ring-gold-polished"></textarea>
+                </div>
+                <div>
+                    <label class="block font-semibold text-teal-deep mb-1">Remarks (Optional)</label>
+                    <textarea id="book-notes" rows="2" placeholder="Any special requests or details..." class="w-full px-4 py-2.5 rounded-xl border border-gold-polished/40 bg-cream-light text-teal-deep focus:outline-none focus:ring-2 focus:ring-gold-polished"></textarea>
+                </div>
+                
+                <div class="pt-2">
+                    <p class="text-[10px] text-charcoal-muted mb-3 font-medium text-center italic">Please fill all details above to choose a booking method:</p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="handleBooking('whatsapp')" id="btn-whatsapp" disabled class="booking-btn opacity-50 cursor-not-allowed bg-teal-deep text-cream-base py-3 rounded-xl flex items-center justify-center gap-2 text-[10px] font-bold uppercase transition-all border border-gold-polished/20">
+                            <i class="fa-brands fa-whatsapp text-lg text-gold-polished"></i> WhatsApp
+                        </button>
+                        <button type="button" onclick="handleBooking('email')" id="btn-email" disabled class="booking-btn opacity-50 cursor-not-allowed bg-teal-deep text-cream-base py-3 rounded-xl flex items-center justify-center gap-2 text-[10px] font-bold uppercase transition-all border border-gold-polished/20">
+                            <i class="fa-solid fa-envelope text-lg text-gold-polished"></i> Email
+                        </button>
+                        <button type="button" onclick="handleBooking('sms')" id="btn-sms" disabled class="booking-btn opacity-50 cursor-not-allowed bg-teal-deep text-cream-base py-3 rounded-xl flex items-center justify-center gap-2 text-[10px] font-bold uppercase transition-all border border-gold-polished/20">
+                            <i class="fa-solid fa-comment-sms text-lg text-gold-polished"></i> SMS
+                        </button>
+                        <button type="button" onclick="handleBooking('call')" id="btn-call" disabled class="booking-btn opacity-50 cursor-not-allowed bg-gold-polished text-teal-deep py-3 rounded-xl flex items-center justify-center gap-2 text-[10px] font-bold uppercase shadow-md transition-all border border-teal-deep/10">
+                            <i class="fa-solid fa-phone text-lg"></i> Call Now
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+<script>
+    // Module: Booking System
+    function validateBookingForm() {
+        const form = document.getElementById('booking-form');
+        const btns = form.querySelectorAll('.booking-btn');
+        const isValid = form.checkValidity();
+
+        btns.forEach(btn => {
+            if (isValid) {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                btn.classList.add('hover:bg-teal-dark', 'shadow-lg');
+            } else {
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                btn.classList.remove('hover:bg-teal-dark', 'shadow-lg');
+            }
+        });
+    }
+
+    function handleBooking(method) {
+        const name = document.getElementById('book-name').value;
+        const email = document.getElementById('book-email').value;
+        const phone = document.getElementById('book-phone').value;
+        const reason = document.getElementById('book-reason').value;
+        const time = document.getElementById('book-time').value;
+        const notes = document.getElementById('book-notes').value || "None";
+
+        const targetPhone = "919529618315";
+        const targetEmail = "support@cstwithnarayni.com";
+
+        // Google Form Submission (Headless)
+        const gFormUrl = `https://docs.google.com/forms/d/e/1FAIpQLScPyf0T0TN7SKygwPBR1x5_Jzn-Ouwn31VT1pTVzG5aHmYZ-Q/formResponse?entry.549175582=${encodeURIComponent(name)}&entry.2004588745=${encodeURIComponent(email)}&entry.455094008=${encodeURIComponent(phone)}&entry.648330557=${encodeURIComponent(reason)}&entry.2022303047=${encodeURIComponent(time)}&entry.1228988761=${encodeURIComponent(notes)}`;
+
+        fetch(gFormUrl, {
+            method: 'POST',
+            mode: 'no-cors'
+        });
+
+        const message = `Full Name: ${name}\nEmail: ${email}\nPhone Number: ${phone}\nReason: ${reason}\nPreferred Time: ${time}\nRemarks: ${notes}`;
+        const encodedMsg = encodeURIComponent(message);
+
+        if (method === 'whatsapp') {
+            window.open(`https://wa.me/${targetPhone}?text=${encodedMsg}`, '_blank');
+        } else if (method === 'email') {
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${targetEmail}&su=Booking Request: ${name}&body=${encodedMsg}`;
+            window.open(gmailUrl, '_blank');
+        } else if (method === 'sms') {
+            window.location.href = `sms:+${targetPhone}?body=${encodedMsg}`;
+        } else if (method === 'call') {
+            window.location.href = `tel:+${targetPhone}`;
+        }
+
+        closeModal('booking-modal');
+        
+        // Dynamic Toast Notification
+        const toast = document.createElement('div');
+        toast.className = 'fixed bottom-6 right-6 bg-teal-deep border-2 border-gold-polished text-cream-base px-6 py-4 rounded-2xl shadow-2xl z-50 flex items-center gap-3 animate-bounce';
+        toast.innerHTML = `<i class="fa-solid fa-circle-check text-gold-polished text-2xl"></i><div><p class="font-serif-luxury font-bold text-lg">Request Prepared!</p><p class="text-xs text-cream-base/80">Opening your ${method} app...</p></div>`;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.remove();
+        }, 4500);
+    }
+</script>
+
+    <!-- MODAL 2: BLOG READER MODAL -->
+    <div id="blog-modal" class="fixed inset-0 bg-teal-dark/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-cream-base max-w-2xl w-full rounded-3xl border-2 border-gold-polished p-6 sm:p-8 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="closeModal('blog-modal')" class="absolute top-4 right-4 text-teal-deep hover:text-gold-dark text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="space-y-2 md:space-y-4">
+                <div class="inline-block px-3 py-1 rounded-full bg-gold-polished/20 text-teal-deep text-[11px] font-semibold">CST Insights</div>
+                <h3 id="blog-modal-title" class="font-serif-luxury text-3xl font-bold text-teal-deep">Article Title</h3>
+                <div class="w-full h-px bg-gold-polished/30"></div>
+                <p id="blog-modal-content" class="text-charcoal-soft text-sm leading-relaxed space-y-3">Article content...</p>
+                <div class="pt-4 border-t border-gold-polished/30 flex justify-end">
+                    <button onclick="closeModal('blog-modal')" class="btn-gold px-6 py-2 rounded-xl text-xs">Close Article</button>
+                </div>
+            </div>
+        </div>
+    </div>
+      
+<script>
+    // Module: Blog Modal Handler
+    function readBlogModal(title, content) {
+        document.getElementById('blog-modal-title').innerText = title;
+        document.getElementById('blog-modal-content').innerText = content;
+        openModal('blog-modal');
+    }
+</script>
+
+    <!-- MODAL 3: YOUTUBE VIDEO PLAYER MODAL -->
+    <div id="video-modal" class="fixed inset-0 bg-teal-dark/95 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div id="video-modal-container" class="bg-cream-base max-w-3xl w-full rounded-3xl border-2 border-gold-polished p-4 sm:p-6 shadow-2xl relative transition-all duration-300">
+            <button onclick="closeModal('video-modal')" class="absolute -top-12 right-0 sm:-right-4 sm:-top-4 bg-gold-polished text-teal-deep w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-gold-light transition-colors z-50">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="video-modal-title" class="font-serif-luxury text-xl font-bold text-teal-deep mb-3 line-clamp-1 pr-10">Video Title</h3>
+            <div id="video-aspect-container" class="relative aspect-video rounded-xl overflow-hidden bg-black border border-gold-polished">
+                <iframe id="video-iframe" class="w-full h-full" src="" title="CST Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // Module: Video Modal Handler
+    function openVideoModal(title, embedUrl, isVertical = false) {
+        const modalContainer = document.getElementById('video-modal-container');
+        const aspectContainer = document.getElementById('video-aspect-container');
+        const closeBtn = modalContainer.querySelector('button');
+
+        document.getElementById('video-modal-title').innerText = title;
+        document.getElementById('video-iframe').src = embedUrl;
+
+        // Reset classes and styles
+        modalContainer.classList.remove('max-w-3xl', 'max-w-[400px]', 'max-h-[90vh]', 'max-h-[95vh]', 'h-auto', 'flex', 'flex-col', 'w-full', 'w-fit', 'mx-auto');
+        aspectContainer.classList.remove('aspect-video', 'aspect-[9/16]', 'flex-grow');
+        modalContainer.style.maxWidth = '';
+        aspectContainer.style.maxHeight = '';
+
+        // Reset close button
+        closeBtn.classList.remove('-top-12', 'right-0', 'sm:-right-4', 'sm:-top-4', 'top-4', 'right-4');
+
+        if (isVertical) {
+            // For vertical videos, dynamically calculate max-width to fit within 85% of viewport height
+            const maxH = window.innerHeight * 0.85 - 120;
+            const calculatedWidth = Math.min(450, maxH * (9/16));
+
+            modalContainer.classList.add('max-h-[95vh]', 'flex', 'flex-col', 'w-fit', 'mx-auto');
+            modalContainer.style.maxWidth = `${calculatedWidth + 48}px`; // Add back padding
+            aspectContainer.classList.add('aspect-[9/16]', 'w-full');
+
+            // Move close button inside for vertical videos to prevent overflow
+            closeBtn.classList.add('top-4', 'right-4');
+        } else {
+            modalContainer.classList.add('max-w-3xl', 'w-full');
+            aspectContainer.classList.add('aspect-video');
+            closeBtn.classList.add('-top-12', 'right-0', 'sm:-right-4', 'sm:-top-4');
+        }
+
+        openModal('video-modal');
+    }
+</script>
+
+<script>
+    // Module: Core Navigation (SPA Switcher)
+    function switchPage(pageId) {
+        const pages = document.querySelectorAll('.page-tab');
+        pages.forEach(p => p.classList.remove('active'));
+
+        const navBtns = document.querySelectorAll('.nav-btn');
+        navBtns.forEach(btn => {
+            btn.classList.remove('bg-cream-light', 'text-teal-deep', 'shadow-sm');
+            btn.classList.add('text-charcoal-soft');
+        });
+
+        const targetPage = document.getElementById('page-' + pageId);
+        if(targetPage) {
+            targetPage.classList.add('active');
+        }
+
+        const activeNav = document.getElementById('nav-' + pageId);
+        if(activeNav) {
+            activeNav.classList.add('bg-cream-light', 'text-teal-deep', 'shadow-sm');
+            activeNav.classList.remove('text-charcoal-soft');
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Module: Booking shortcut (pre-selects the reason)
+    function openBooking(reason) {
+        const select = document.getElementById('book-reason');
+        if (select && reason) select.value = reason;
+        openModal('booking-modal');
+        validateBookingForm();
+    }
+
+    // Module: Base Modal Framework
+    function openModal(id) {
+        document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+        if (id === 'video-modal') {
+            document.getElementById('video-iframe').src = '';
+        }
+    }
+
+    // Module: Booking Listener
+    document.addEventListener('DOMContentLoaded', () => {
+        const bookingForm = document.getElementById('booking-form');
+        if (bookingForm) {
+            bookingForm.addEventListener('input', validateBookingForm);
+        }
+    });
+</script>
+
+<script>
+    // Module: Language Translation Manager
+    (function() {
+        const fallbackTranslations = {
+            "en": {
+                        "subtitle": "Medicine-Free Treatment",
+                        "nav_home": "HOME",
+                        "nav_about": "ABOUT US",
+                        "nav_impact": "IMPACT & REVIEWS",
+                        "book_session": "Book Session",
+                        "badge_tagline": "Gentle Touch. Deeper Balance.",
+                        "hero_title_1": "Helping Your Body",
+                        "hero_title_2": "Restore its own Health",
+                        "hero_desc": "Craniosacral Therapy (CST) is a scientific, medicine-free way to release deep-seated tensions in the body. This helps you feel more comfortable and find relief naturally.",
+                        "learn_more_us": "Learn more about us",
+                        "read_client_stories": "Read Success Stories",
+                        "years_exp": "6+ Years",
+                        "years_exp_lbl": "Years of Experience",
+                        "successful_treatments": "1,650+",
+                        "successful_treatments_lbl": "Successful Treatments",
+                        "non_invasive": "100%",
+                        "non_invasive_lbl": "Non-Invasive Approach",
+                        "how_cst_helps": "How CST Helps You",
+                        "cst_helps_quote": "\"Non-invasive touch therapy that releases tension in the body brings relief across a variety of ailments and symptoms.\"",
+                        "our_specialties_badge": "How We Can Help You",
+                        "our_specialties_title": "Our Specialities",
+                        "our_specialties_desc": "CST is safe and effective for everyone. Kids, professionals, expecting mothers & senior citizens- all can obtain relief using CST. It has been found to help our clients with many different physical and emotional issues.",
+                        "spec_1_title": "Back & Joint Care",
+                        "spec_1_desc": "CST brings relief in cases of Back Pain, Sciatica, Arthritis, and general body stiffness or injuries.",
+                        "spec_2_title": "Headache, Neck & Jaw Pain",
+                        "spec_2_desc": "Relief from Headaches, Migraines, Neck pain, Jaw-related discomfort, and Sinus issues.",
+                        "spec_3_title": "Better Sleep & Calm Mind",
+                        "spec_3_desc": "Calms mind and body. Improves sleep, reduces tiredness, and gives deep rest.",
+                        "spec_4_title": "Stress & Emotional wellbeing",
+                        "spec_4_desc": "CST helps soothe anxiety and low moods. It releases long-term tension from the body.",
+                        "spec_5_title": "Women's Health",
+                        "spec_5_desc": "Gives supporting comfort for pregnancy, hormonal changes, and pelvic-related discomfort.",
+                        "spec_6_title": "Full Body Relief",
+                        "spec_6_desc": "Helps with chronic body pain, tiredness, and digestive issues like acidity or IBS.",
+                        "learn_more": "Learn More",
+                        "cst_badge": "What is CST?",
+                        "cst_title": "Understanding Craniosacral Therapy",
+                        "cst_desc_1": "Craniosacral Therapy (CST) is a gentle, non-invasive and medicine-free therapy. Using a very light touch, it helps the body let go of deep-seated stress and tension in a natural way, bringing relief and recovery across a broad range of ailments.",
+                        "cst_desc_2": "Its roots go back to 1929, when physician Dr. William Garner Sutherland first explored the subtle movements of the skull and spine. Building on nearly a century of this work, Narayni uses the same gentle techniques to guide your body back towards comfort and balance.",
+                        "cst_benefits_title": "How CST Benefits You",
+                        "benefit_1": "Reduces chronic pain & stiffness",
+                        "benefit_2": "Relieves stiffness in back and neck",
+                        "benefit_3": "Lifts mood and reduces anxiety",
+                        "benefit_4": "Speeds up recovery from injury or surgery",
+                        "how_it_happens": "How it happens",
+                        "session_duration": "45-60 Minute Session",
+                        "step_1_title": "Gentle Touch",
+                        "step_1_desc": "You gently lie down while Narayni uses light touch to check for discomfort.",
+                        "step_2_title": "Locating of tension",
+                        "step_2_desc": "Identifying and soothing out any affected or tensed regions in your body.",
+                        "step_3_title": "Tension Release",
+                        "step_3_desc": "CST helps body release tightness, bringing relief and balancing sleep & appetite.",
+                        "wte_badge": "Your Session Experience",
+                        "wte_title": "What to Expect",
+                        "wte_desc": "During your session, you simply lie down fully clothed in a peaceful, softly lit, and clean ambience. As gentle CST touch is applied, you relax and your body is able to release deep-seated tension.",
+                        "meet_therapist_badge": "Meet Your Therapist",
+                        "meet_therapist_title": "Helping You Find Relief & Healing",
+                        "therapist_bio": "My path into Craniosacral Therapy didn't start as a career move—it began with my own search for healing. Learning to listen to what my body was telling me changed everything. Today, I bring that same focus to my practice, giving you the time and attention needed to work through pain and restore your health.",
+                        "credentials_title": "Credentials & Experience",
+                        "cred_1": "Registered Advanced CST Therapist, currently training to become a CST Trainer",
+                        "cred_2": "Specialized in Pain Relief, Women's Health, and Fascial Techniques",
+                        "cred_3": "6+ years of hands-on experience",
+                        "cred_4": "1,650+ successful treatments",
+                        "therapist_quote": "\"Instead of waiting for the disease to go away, I believe in getting back to the health.\"",
+                        "cst_insights_badge": "CST Insights",
+                        "cst_insights_title": "Watch & Learn with Narayni",
+                        "cst_insights_desc": "Simple explanations, daily tips for relaxation, and a look at how CST works.",
+                        "blogs_badge": "Tangible Relief",
+                        "blogs_title": "CST Articles & Insights",
+                        "blogs_desc": "Articles on finding relief, managing stress, and understanding how your body works.",
+                        "impact_badge": "Proven Impact",
+                        "impact_book_title": "Ready to feel the difference yourself?",
+                        "impact_book_desc": "Book a gentle, non-invasive CST session in Pune, Satara or Sangli.",
+                        "impact_book_cta": "Book a Session",
+                        "impact_title": "The Results of CST with Narayni",
+                        "impact_desc": "Over 1,650 successful treatments have shown how CST can help with chronic pain, calming the mind, and helping you feel better.",
+                        "symptom_imp": "89%",
+                        "symptom_imp_lbl": "Symptom Improvement",
+                        "treatments_cond": "1,650+",
+                        "treatments_cond_lbl": "Treatments Conducted",
+                        "medicine_free": "100%",
+                        "medicine_free_lbl": "Medicine-Free Approach",
+                        "exp_years": "6+ Yrs",
+                        "exp_years_lbl": "Years of Experience",
+                        "client_stories_title": "Experience the Transformation",
+                        "client_stories_desc": "Authentic feedback from patients, mothers, and individuals who have found relief through CST with Narayni.",
+                        "footer_brand_desc": "Gentle, medicine-free treatment that guides your body in restoring its health.",
+                        "footer_quick_links": "Quick Links",
+                        "footer_link_home_spec": "Home & Specialties",
+                        "footer_link_about_blogs": "About Therapist & Blogs",
+                        "footer_link_impact": "Impact & Reviews",
+                        "footer_link_schedule": "Schedule Consultation",
+                        "footer_legal": "Legal & Policies",
+                        "footer_link_privacy": "Privacy Policy",
+                        "footer_link_terms": "Terms & Conditions",
+                        "footer_link_shipping": "Shipping Policy",
+                        "footer_link_cancellations": "Cancellations & Refunds",
+                        "footer_link_contact": "Contact Us",
+                        "footer_location_title": "Our Location",
+                        "footer_location_val": "Pune • Satara • Sangli",
+                        "benefits_more": "Clients Also Notice",
+                        "benefit_chip_1": "Deeper sleep",
+                        "benefit_chip_2": "Calmer mind",
+                        "benefit_chip_3": "Easier digestion",
+                        "benefit_chip_4": "More energy",
+                        "benefits_note": "Gentle enough for babies, expecting mothers and senior citizens — no medicines, no cracking, no pressure. You stay fully clothed throughout.",
+                        "cst_works_with": "What CST Works With",
+                        "sys_vagus_title": "Vagus Nerve",
+                        "sys_vagus_desc": "The body's main \"calm-down\" nerve. Slow, gentle touch helps switch the body out of stress mode and into rest & repair, which supports sleep, digestion and mood.",
+                        "sys_csf_title": "Cerebrospinal Fluid (CSF)",
+                        "sys_csf_desc": "The fluid that cushions and nourishes the brain and spinal cord. CST works with its natural rhythm, easing restrictions around the head, spine and sacrum.",
+                        "sys_fascia_title": "Fascia",
+                        "sys_fascia_desc": "A thin web of tissue that wraps every muscle and organ. Old injuries and stress get \"held\" here; CST gently releases these tight spots so the body can move freely again.",
+                        "hero_locations": "Pune • Satara • Sangli",
+                        "about_badge": "Registered Advanced CST Therapist",
+                        "cred_6": "Sessions available in Pune, Satara & Sangli",
+                        "swipe_hint": "Swipe to see more",
+                        "stories_pictures": "Stories in Pictures",
+                        "stories_words": "In Their Own Words",
+                        "nav_collab": "COLLABORATE",
+                        "footer_link_collab": "Collaborate With Us",
+                        "collab_badge": "Work With Us",
+                        "collab_title": "Let's Collaborate",
+                        "collab_desc": "Narayni partners with organisations, health professionals and communities to bring gentle, non-invasive Craniosacral Therapy to more people. If you share our belief in medicine-free healing, we would love to hear from you.",
+                        "collab_1_title": "Corporate Wellness",
+                        "collab_1_desc": "On-site or studio sessions and stress-relief workshops for teams dealing with desk-related pain, burnout and poor sleep.",
+                        "collab_2_title": "Clinics & Health Professionals",
+                        "collab_2_desc": "Referral partnerships with doctors, physiotherapists, chiropractors and dentists looking for a gentle, complementary therapy for their patients.",
+                        "collab_3_title": "Yoga Studios & Wellness Centres",
+                        "collab_3_desc": "Guest sessions, pop-up clinics and joint workshops that add hands-on CST to your existing classes and retreats.",
+                        "collab_4_title": "Mothers & Women's Groups",
+                        "collab_4_desc": "Prenatal and postnatal support sessions and talks for maternity centres, doulas, lactation consultants and women's communities.",
+                        "collab_5_title": "Talks & Workshops",
+                        "collab_5_desc": "Awareness talks and live demonstrations on CST, the nervous system and stress for societies, schools, colleges and clubs.",
+                        "collab_6_title": "Content & Media",
+                        "collab_6_desc": "Podcasts, interviews, reels and articles on gentle, medicine-free healing and body awareness.",
+                        "collab_steps_title": "Three Simple Steps",
+                        "collab_step_1_title": "Reach Out",
+                        "collab_step_1_desc": "Send a short note about your organisation and what you have in mind.",
+                        "collab_step_2_title": "Discovery Call",
+                        "collab_step_2_desc": "We talk through your audience, goals, dates and the format that suits you best.",
+                        "collab_step_3_title": "Tailored Plan",
+                        "collab_step_3_desc": "You receive a clear proposal — sessions, workshop outline or referral process — ready to begin.",
+                        "collab_cta_title": "Start a Conversation",
+                        "collab_cta_desc": "Tell us a little about your idea and we will get back to you within 2–3 working days.",
+                        "collab_locations": "Available in Pune, Satara & Sangli — online talks anywhere.",
+                        "collab_whatsapp": "WhatsApp Us",
+                        "collab_email": "Email a Proposal",
+                        "about_badge_sub": "Former Executive Committee Member, Pacific Association of Craniosacral Therapy (2023–2025)",
+                        "cred_7": "Trauma-informed practice",
+                        "cred_8": "Online counsellor, offering wellness counselling sessions",
+                        "couns_badge": "Online • One-to-One",
+                        "couns_title": "Online Wellness Counselling",
+                        "couns_desc_1": "Healing is not only physical. Alongside CST, Narayni is an online counsellor and offers one-to-one wellness counselling sessions from the comfort of your home.",
+                        "couns_desc_2": "Sessions give you a calm, private space to talk things through, understand what your mind and body are telling you, and build simple, practical habits for everyday wellbeing.",
+                        "couns_cta": "Book a Counselling Session",
+                        "couns_helps_title": "Counselling Can Help With",
+                        "couns_h1": "Stress & burnout",
+                        "couns_h2": "Anxiety & overthinking",
+                        "couns_h3": "Sleep & lifestyle balance",
+                        "couns_h4": "Life changes & transitions",
+                        "couns_f1": "Online video or phone sessions — join from anywhere",
+                        "couns_f2": "Private, confidential and non-judgemental",
+                        "couns_f3": "Can be taken on its own or alongside CST sessions",
+                        "price_badge": "Simple, Transparent Pricing",
+                        "price_title": "Pricing & Packages",
+                        "price_desc": "In-person CST sessions in Pune. The session location will be as per venue availability.",
+                        "price_1_title": "Pre-Consultation Call",
+                        "price_1_desc": "A short call to understand your concerns and health history, and whether CST is the right fit for you.",
+                        "price_2_title": "Standard CST Session",
+                        "price_2_desc": "A complete, gentle Craniosacral Therapy session to release deep-seated tension and bring relief.",
+                        "price_3_tag": "In-Depth",
+                        "price_3_title": "Level 2 CST Session",
+                        "price_3_sub": "Full Body Fascial Unwinding",
+                        "price_3_desc": "A deeper session that works through the fascia of the whole body, gently unwinding long-held tension and restrictions.",
+                        "price_book_call": "Book a Call",
+                        "price_book_session": "Book Session",
+                        "home_visit_title": "Home Visits (On Request)",
+                        "home_visit_desc": "If you have genuine difficulty travelling, you can request a home visit.",
+                        "home_visit_1": "Your location must be within Pune and meet venue requirements.",
+                        "home_visit_2": "You will need to either arrange travel or cover the travel fare. Travel time is compensated in both cases.",
+                        "home_visit_3": "Home visits are subject to therapist availability.",
+                        "home_visit_cta": "Request a Home Visit",
+                        "couns_review_badge": "What Clients Say",
+                        "couns_review_who": "— Entrepreneur, Bombay (Name hidden for privacy)"
+            },
+            "mr": {
+                        "subtitle": "औषध-मुक्त उपचार",
+                        "nav_home": "मुख्यपृष्ठ",
+                        "nav_about": "आमच्याबद्दल",
+                        "nav_impact": "प्रभाव आणि पुनरावलोकने",
+                        "book_session": "सत्र बुक करा",
+                        "badge_tagline": "सौम्य स्पर्श. सखोल संतुलन.",
+                        "hero_title_1": "तुमच्या शरीराला",
+                        "hero_title_2": "स्वतःचे आरोग्य पुनर्संचयित करण्यात मदत करणे",
+                        "hero_desc": "क्रॅनिओसॅक्रल थेरपी (CST) हा शरीरातील खोलवर रुजलेला तणाव दूर करण्याचा एक शास्त्रीय, औषधमुक्त मार्ग आहे. हे तुम्हाला अधिक आरामदायक वाटण्यास आणि नैसर्गिकरित्या आराम मिळविण्यास मदत करते.",
+                        "learn_more_us": "आमच्याबद्दल अधिक जाणून घ्या",
+                        "read_client_stories": "यशोगाथा वाचा",
+                        "years_exp": "६+ वर्षे",
+                        "years_exp_lbl": "अनुभवाची वर्षे",
+                        "successful_treatments": "१,६५०+",
+                        "successful_treatments_lbl": "यशस्वी उपचार",
+                        "non_invasive": "१००%",
+                        "non_invasive_lbl": "विना-शस्त्रक्रिया पद्धत",
+                        "how_cst_helps": "CST तुम्हाला कशी मदत करते",
+                        "cst_helps_quote": "\"शरीरातील तणाव मुक्त करणारा सौम्य, विना-शस्त्रक्रिया स्पर्श-उपचार विविध आजार आणि लक्षणांपासून आराम देतो.\"",
+                        "our_specialties_badge": "आम्ही तुम्हाला कशी मदत करू शकतो",
+                        "our_specialties_title": "आमची वैशिष्ट्ये",
+                        "our_specialties_desc": "CST प्रत्येकासाठी सुरक्षित आणि प्रभावी आहे. मुले, व्यावसायिक, गरोदर माता आणि ज्येष्ठ नागरिक- सर्वजण CST वापरून आराम मिळवू शकतात. हे आमच्या ग्राहकांना विविध शारीरिक आणि भावनिक समस्यांमध्ये मदत करत असल्याचे दिसून आले आहे.",
+                        "spec_1_title": "पाठीचे आणि सांध्यांचे आरोग्य",
+                        "spec_1_desc": "CST पाठीचे दुखणे, सायाटिका, संधिवात आणि शरीराची जकडण किंवा दुखापतींमध्ये आराम देते.",
+                        "spec_2_title": "डोकेदुखी, मान आणि जबड्याचे दुखणे",
+                        "spec_2_desc": "डोकेदुखी, मायग्रेन, मानदुखी, जबड्याची अस्वस्थता आणि सायनसच्या त्रासापासून आराम.",
+                        "spec_3_title": "शांत झोप आणि शांत मन",
+                        "spec_3_desc": "मन आणि शरीर शांत करते. झोप सुधारते, थकवा कमी करते आणि खोल विश्रांती देते.",
+                        "spec_4_title": "तणाव आणि भावनिक आरोग्य",
+                        "spec_4_desc": "CST चिंता आणि निराशा शांत करण्यास मदत करते. हे शरीरातून दीर्घकालीन तणाव मुक्त करते.",
+                        "spec_5_title": "महिलांचे आरोग्य",
+                        "spec_5_desc": "गर्भावस्थेतील त्रास, संप्रेरकांमधील (हार्मोनल) बदल आणि कंबर/पेल्विक वेदनांमध्ये आराम देते.",
+                        "spec_6_title": "संपूर्ण शरीरास आराम",
+                        "spec_6_desc": "दीर्घकालीन शारीरिक वेदना, थकवा आणि ॲसिडिटी किंवा आयबीएस सारख्या पचनाच्या समस्यांमध्ये मदत करते.",
+                        "learn_more": "अधिक जाणून घ्या",
+                        "cst_badge": "CST म्हणजे काय?",
+                        "cst_title": "क्रॅनिओसॅक्रल थेरपी समजून घ्या",
+                        "cst_desc_1": "क्रॅनिओसॅक्रल थेरपी (CST) ही एक सौम्य, विना-शस्त्रक्रिया आणि औषधमुक्त थेरपी आहे. अतिशय हलक्या स्पर्शाने ती शरीराला खोलवर रुजलेला ताण आणि तणाव नैसर्गिकरित्या सोडण्यास मदत करते आणि विविध आजारांमधून आराम व पुनर्प्राप्ती देते.",
+                        "cst_desc_2": "या थेरपीची मुळे १९२९ पर्यंत जातात, जेव्हा डॉ. विल्यम गार्नर सदरलँड यांनी कवटी आणि मणक्याच्या सूक्ष्म हालचालींचा प्रथम अभ्यास केला. जवळपास शंभर वर्षांच्या या परंपरेवर आधारित, नारायणी त्याच सौम्य तंत्रांनी तुमच्या शरीराला पुन्हा आराम आणि संतुलनाकडे नेतात.",
+                        "cst_benefits_title": "CST चे फायदे",
+                        "benefit_1": "दीर्घकालीन वेदना आणि जकडण कमी करते",
+                        "benefit_2": "पाठ आणि मानेतील जकडण दूर करते",
+                        "benefit_3": "मन प्रसन्न करते आणि चिंता कमी करते",
+                        "benefit_4": "दुखापत किंवा शस्त्रक्रियेनंतर जलद उपचारास मदत करते",
+                        "how_it_happens": "हे कसे होते",
+                        "session_duration": "४५-६० मिनिटांचे सत्र",
+                        "step_1_title": "सौम्य स्पर्श",
+                        "step_1_desc": "नारायणी हलक्या स्पर्शाने तपासणी करत असताना तुम्ही आरामात शांतपणे पडून राहता.",
+                        "step_2_title": "तणावाचे स्थान शोधणे",
+                        "step_2_desc": "तुमच्या शरीरातील प्रभावित किंवा तणावग्रस्त भाग शोधून शांत करणे.",
+                        "step_3_title": "तणाव मुक्ती",
+                        "step_3_desc": "CST शरीरातील जकडण सोडवण्यास, आराम देण्यास आणि झोप व भूक संतुलित करण्यास मदत करते.",
+                        "wte_badge": "तुमचा सत्राचा अनुभव",
+                        "wte_title": "काय अपेक्षा करावी",
+                        "wte_desc": "सत्रादरम्यान, तुम्ही एका शांत, मंद प्रकाशाच्या आणि स्वच्छ वातावरणात पूर्ण कपड्यांसहित शांतपणे पडून राहता. सौम्य CST स्पर्श मिळताच, तुम्ही शिथिल होता आणि तुमचे शरीर खोलवर रुजलेला तणाव मुक्त करू शकते.",
+                        "meet_therapist_badge": "तुमच्या थेरपिस्टला भेटा",
+                        "meet_therapist_title": "तुम्हाला आराम आणि आरोग्य मिळवून देत आहोत",
+                        "therapist_bio": "क्रॅनिओसॅक्रल थेरपीमधील माझा प्रवास करिअर म्हणून सुरू झाला नाही—तो माझ्या स्वतःच्या उपचारांच्या शोधाने सुरू झाला. माझे शरीर मला काय सांगत आहे हे ऐकायला शिकल्याने सर्व काही बदलले. आज, वेदनांवर मात करण्यासाठी आणि तुमचे आरोग्य पुनर्संचयित करण्यासाठी आवश्यक तो वेळ आणि लक्ष देऊन मी माझ्या सरावात तेच लक्ष केंद्रित करते.",
+                        "credentials_title": "प्रमाणपत्रे आणि अनुभव",
+                        "cred_1": "नोंदणीकृत प्रगत CST थेरपिस्ट, सध्या CST प्रशिक्षक होण्यासाठी प्रशिक्षण घेत आहेत",
+                        "cred_2": "वेदना निवारण, महिलांचे आरोग्य आणि फॅशियल तंत्रज्ञानामध्ये तज्ज्ञ",
+                        "cred_3": "६+ वर्षांचा प्रत्यक्ष अनुभव",
+                        "cred_4": "१,६५०+ यशस्वी उपचार",
+                        "therapist_quote": "\"आजार बरा होण्याची वाट पाहण्याऐवजी, आरोग्याकडे परत जाण्यावर माझा विश्वास आहे.\"",
+                        "cst_insights_badge": "CST माहिती",
+                        "cst_insights_title": "नारायणींसोबत पहा आणि शिका",
+                        "cst_insights_desc": "सोपे स्पष्टीकरण, विश्रांतीसाठी दैनंदिन टिप्स आणि CST कसे कार्य करते याची माहिती.",
+                        "blogs_badge": "प्रत्यक्ष आराम",
+                        "blogs_title": "CST लेख आणि माहिती",
+                        "blogs_desc": "आराम मिळवणे, तणाव व्यवस्थापन आणि तुमचे शरीर कसे कार्य करते यावरील लेख.",
+                        "impact_badge": "सिद्ध झालेला प्रभाव",
+                        "impact_book_title": "हा फरक स्वतः अनुभवायला तयार आहात?",
+                        "impact_book_desc": "पुणे, सातारा किंवा सांगली येथे सौम्य, नॉन-इनव्हेसिव्ह CST सत्र बुक करा.",
+                        "impact_book_cta": "सत्र बुक करा",
+                        "impact_title": "नारायणींसोबतच्या CST चे निकाल",
+                        "impact_desc": "१,६५० हून अधिक यशस्वी उपचारांनी हे दाखवून दिले आहे की CST दीर्घकालीन वेदना, मन शांत करणे आणि बरे वाटण्यास कशी मदत करू शकते.",
+                        "symptom_imp": "८९%",
+                        "symptom_imp_lbl": "लक्षणांमध्ये सुधारणा",
+                        "treatments_cond": "१,६५०+",
+                        "treatments_cond_lbl": "पूर्ण झालेले उपचार",
+                        "medicine_free": "१००%",
+                        "medicine_free_lbl": "औषध-मुक्त मार्ग",
+                        "exp_years": "६+ वर्षे",
+                        "exp_years_lbl": "अनुभवाची वर्षे",
+                        "client_stories_title": "बदलाचा अनुभव घ्या",
+                        "client_stories_desc": "नारायणींसोबतच्या CST द्वारे आराम मिळालेल्या रुग्ण, माता आणि व्यक्तींचे खरे अनुभव.",
+                        "footer_brand_desc": "तुमच्या शरीराला स्वतःचे आरोग्य पुनर्संचयित करण्यात मदत करणारे सौम्य, औषधमुक्त उपचार.",
+                        "footer_quick_links": "द्रुत लिंक्स",
+                        "footer_link_home_spec": "मुख्यपृष्ठ आणि वैशिष्ट्ये",
+                        "footer_link_about_blogs": "थेरपिस्ट आणि लेख",
+                        "footer_link_impact": "प्रभाव आणि पुनरावलोकने",
+                        "footer_link_schedule": "सल्लामसलत निश्चित करा",
+                        "footer_legal": "कायदेशीर आणि धोरणे",
+                        "footer_link_privacy": "गोपनीयता धोरण",
+                        "footer_link_terms": "नियम आणि अटी",
+                        "footer_link_shipping": "शिपिंग धोरण",
+                        "footer_link_cancellations": "रद्दीकरण आणि परतावा",
+                        "footer_link_contact": "आमच्याशी संपर्क साधा",
+                        "footer_location_title": "आमचे ठिकाण",
+                        "footer_location_val": "पुणे • सातारा • सांगली",
+                        "benefits_more": "ग्राहकांना हेही जाणवते",
+                        "benefit_chip_1": "गाढ झोप",
+                        "benefit_chip_2": "शांत मन",
+                        "benefit_chip_3": "सुधारलेले पचन",
+                        "benefit_chip_4": "अधिक ऊर्जा",
+                        "benefits_note": "बाळे, गरोदर माता आणि ज्येष्ठ नागरिकांसाठीही पुरेशी सौम्य — औषधे नाहीत, हाडे मोडणे नाही, दाब नाही. संपूर्ण सत्रात तुम्ही पूर्ण कपड्यांत असता.",
+                        "cst_works_with": "CST कशावर कार्य करते",
+                        "sys_vagus_title": "व्हेगस नर्व्ह",
+                        "sys_vagus_desc": "शरीराला शांत करणारी मुख्य नस. सौम्य, संथ स्पर्शामुळे शरीर तणावाच्या स्थितीतून विश्रांती व दुरुस्तीच्या स्थितीत जाते, ज्यामुळे झोप, पचन आणि मनःस्थिती सुधारते.",
+                        "sys_csf_title": "सेरेब्रोस्पायनल फ्लुइड (CSF)",
+                        "sys_csf_desc": "मेंदू आणि मज्जारज्जूचे संरक्षण व पोषण करणारा द्रव. CST त्याच्या नैसर्गिक लयीसोबत कार्य करून डोके, मणका आणि सॅक्रम भोवतालचे अडथळे सैल करते.",
+                        "sys_fascia_title": "फॅशिया",
+                        "sys_fascia_desc": "प्रत्येक स्नायू आणि अवयवाभोवती असलेले ऊतींचे पातळ जाळे. जुन्या दुखापती आणि तणाव येथे साठून राहतात; CST हे घट्ट भाग हळुवारपणे सैल करते जेणेकरून शरीर पुन्हा मोकळेपणाने हालचाल करू शकेल.",
+                        "hero_locations": "पुणे • सातारा • सांगली",
+                        "about_badge": "नोंदणीकृत प्रगत CST थेरपिस्ट",
+                        "cred_6": "पुणे, सातारा आणि सांगली येथे सत्रे उपलब्ध",
+                        "swipe_hint": "अधिक पाहण्यासाठी स्वाइप करा",
+                        "stories_pictures": "चित्रांमधील कथा",
+                        "stories_words": "त्यांच्याच शब्दांत",
+                        "nav_collab": "सहयोग",
+                        "footer_link_collab": "आमच्यासोबत सहयोग करा",
+                        "collab_badge": "आमच्यासोबत काम करा",
+                        "collab_title": "चला, एकत्र काम करूया",
+                        "collab_desc": "सौम्य, विना-शस्त्रक्रिया क्रॅनिओसॅक्रल थेरपी अधिकाधिक लोकांपर्यंत पोहोचवण्यासाठी नारायणी संस्था, आरोग्य व्यावसायिक आणि समुदायांसोबत भागीदारी करतात. औषधमुक्त उपचारांवर तुमचाही विश्वास असल्यास, आम्हाला तुमच्याकडून ऐकायला आवडेल.",
+                        "collab_1_title": "कॉर्पोरेट वेलनेस",
+                        "collab_1_desc": "डेस्कवरील कामामुळे होणारे दुखणे, थकवा आणि अपुरी झोप यांचा सामना करणाऱ्या टीम्ससाठी ऑफिसमध्ये किंवा स्टुडिओत सत्रे आणि तणावमुक्ती कार्यशाळा.",
+                        "collab_2_title": "क्लिनिक आणि आरोग्य व्यावसायिक",
+                        "collab_2_desc": "आपल्या रुग्णांसाठी सौम्य, पूरक थेरपी शोधणाऱ्या डॉक्टर, फिजिओथेरपिस्ट, कायरोप्रॅक्टर आणि दंतवैद्यांसोबत रेफरल भागीदारी.",
+                        "collab_3_title": "योग स्टुडिओ आणि वेलनेस सेंटर",
+                        "collab_3_desc": "तुमच्या सध्याच्या वर्गांमध्ये आणि रिट्रीट्समध्ये CST जोडणारी अतिथी सत्रे, पॉप-अप क्लिनिक आणि संयुक्त कार्यशाळा.",
+                        "collab_4_title": "माता आणि महिला गट",
+                        "collab_4_desc": "मातृत्व केंद्रे, डूला, स्तनपान सल्लागार आणि महिला समुदायांसाठी प्रसूतीपूर्व व प्रसूतीनंतरची सहाय्य सत्रे आणि व्याख्याने.",
+                        "collab_5_title": "व्याख्याने आणि कार्यशाळा",
+                        "collab_5_desc": "सोसायट्या, शाळा, महाविद्यालये आणि क्लबसाठी CST, मज्जासंस्था आणि तणाव यावर जनजागृती व्याख्याने व प्रात्यक्षिके.",
+                        "collab_6_title": "कंटेंट आणि मीडिया",
+                        "collab_6_desc": "सौम्य, औषधमुक्त उपचार आणि शरीर-जागरूकतेवर पॉडकास्ट, मुलाखती, रील्स आणि लेख.",
+                        "collab_steps_title": "तीन सोप्या पायऱ्या",
+                        "collab_step_1_title": "संपर्क साधा",
+                        "collab_step_1_desc": "तुमची संस्था आणि तुमच्या कल्पनेबद्दल थोडक्यात कळवा.",
+                        "collab_step_2_title": "प्राथमिक चर्चा",
+                        "collab_step_2_desc": "तुमचे प्रेक्षक, उद्दिष्टे, तारखा आणि योग्य स्वरूप याबद्दल आपण चर्चा करू.",
+                        "collab_step_3_title": "तुमच्यासाठी खास योजना",
+                        "collab_step_3_desc": "सत्रे, कार्यशाळेची रूपरेषा किंवा रेफरल प्रक्रिया — सुरू करण्यास तयार असा स्पष्ट प्रस्ताव तुम्हाला मिळेल.",
+                        "collab_cta_title": "संवाद सुरू करा",
+                        "collab_cta_desc": "तुमच्या कल्पनेबद्दल थोडक्यात सांगा, आम्ही २-३ कामकाजाच्या दिवसांत तुमच्याशी संपर्क साधू.",
+                        "collab_locations": "पुणे, सातारा आणि सांगली येथे उपलब्ध — ऑनलाइन व्याख्याने कुठेही.",
+                        "collab_whatsapp": "व्हॉट्सॲप करा",
+                        "collab_email": "प्रस्ताव ईमेल करा",
+                        "about_badge_sub": "माजी कार्यकारी समिती सदस्य, पॅसिफिक असोसिएशन ऑफ क्रॅनिओसॅक्रल थेरपी (२०२३-२०२५)",
+                        "cred_7": "ट्रॉमा-इन्फॉर्म्ड प्रॅक्टिस",
+                        "cred_8": "ऑनलाइन समुपदेशक, वेलनेस समुपदेशन सत्रे उपलब्ध",
+                        "couns_badge": "ऑनलाइन • वैयक्तिक",
+                        "couns_title": "ऑनलाइन वेलनेस समुपदेशन",
+                        "couns_desc_1": "उपचार फक्त शारीरिक नसतात. CST सोबतच नारायणी ऑनलाइन समुपदेशक आहेत आणि तुमच्या घरबसल्या वैयक्तिक वेलनेस समुपदेशन सत्रे देतात.",
+                        "couns_desc_2": "ही सत्रे तुम्हाला मनमोकळे बोलण्यासाठी शांत, खासगी जागा देतात, तुमचे मन आणि शरीर काय सांगत आहे ते समजून घेण्यास मदत करतात आणि रोजच्या आरोग्यासाठी सोप्या, व्यावहारिक सवयी तयार करण्यास मदत करतात.",
+                        "couns_cta": "समुपदेशन सत्र बुक करा",
+                        "couns_helps_title": "समुपदेशन यामध्ये मदत करू शकते",
+                        "couns_h1": "तणाव आणि थकवा",
+                        "couns_h2": "चिंता आणि अतिविचार",
+                        "couns_h3": "झोप आणि जीवनशैलीचा समतोल",
+                        "couns_h4": "आयुष्यातील बदल",
+                        "couns_f1": "ऑनलाइन व्हिडिओ किंवा फोन सत्रे — कुठूनही सहभागी व्हा",
+                        "couns_f2": "खासगी, गोपनीय आणि कोणताही न्यायनिवाडा न करता",
+                        "couns_f3": "स्वतंत्रपणे किंवा CST सत्रांसोबत घेता येते",
+                        "price_badge": "सोपी, पारदर्शक किंमत",
+                        "price_title": "शुल्क आणि पॅकेजेस",
+                        "price_desc": "पुण्यात प्रत्यक्ष CST सत्रे. सत्राचे ठिकाण जागेच्या उपलब्धतेनुसार ठरेल.",
+                        "price_1_title": "पूर्व-सल्ला कॉल",
+                        "price_1_desc": "तुमच्या तक्रारी, आरोग्याचा इतिहास आणि CST तुमच्यासाठी योग्य आहे का हे समजून घेण्यासाठी एक छोटा कॉल.",
+                        "price_2_title": "स्टँडर्ड CST सत्र",
+                        "price_2_desc": "खोलवर रुजलेला तणाव मुक्त करून आराम देणारे संपूर्ण, सौम्य क्रॅनिओसॅक्रल थेरपी सत्र.",
+                        "price_3_tag": "सखोल",
+                        "price_3_title": "लेव्हल २ CST सत्र",
+                        "price_3_sub": "फुल बॉडी फॅशियल अनवाइंडिंग",
+                        "price_3_desc": "संपूर्ण शरीरातील फॅशियावर काम करणारे सखोल सत्र, जे दीर्घकाळ साठलेला तणाव आणि अडथळे हळुवारपणे सैल करते.",
+                        "price_book_call": "कॉल बुक करा",
+                        "price_book_session": "सत्र बुक करा",
+                        "home_visit_title": "घरभेट (विनंतीनुसार)",
+                        "home_visit_desc": "प्रवास करण्यात खरोखर अडचण असल्यास, तुम्ही घरभेटीची विनंती करू शकता.",
+                        "home_visit_1": "तुमचे ठिकाण पुण्यातच असावे आणि सत्रासाठीच्या जागेच्या आवश्यकता पूर्ण करणारे असावे.",
+                        "home_visit_2": "तुम्हाला प्रवासाची व्यवस्था करावी लागेल किंवा प्रवास भाडे द्यावे लागेल. दोन्ही परिस्थितीत प्रवासाच्या वेळेची भरपाई द्यावी लागेल.",
+                        "home_visit_3": "घरभेटी थेरपिस्टच्या उपलब्धतेवर अवलंबून आहेत.",
+                        "home_visit_cta": "घरभेटीची विनंती करा",
+                        "couns_review_badge": "ग्राहकांचे अनुभव",
+                        "couns_review_who": "— उद्योजक, मुंबई (गोपनीयतेसाठी नाव लपवले आहे)"
+            }
+};;;;;
+
+        let i18nData = fallbackTranslations;
+        let currentLang = localStorage.getItem('cst_lang') || 'en';
+
+        async function initI18n() {
+            try {
+                const res = await fetch('translations.json');
+                if (res.ok) {
+                    const fetchedData = await res.json();
+                    if (fetchedData && fetchedData.en && fetchedData.mr) {
+                        i18nData = fetchedData;
+                    }
+                }
+            } catch (e) {
+                console.warn("Could not fetch translations.json, using built-in fallback.", e);
+            }
+            window.applyLanguage(currentLang);
+        }
+
+        window.applyLanguage = function(lang) {
+            currentLang = lang;
+            localStorage.setItem('cst_lang', lang);
+
+            const btnText = document.getElementById('lang-btn-text');
+            if (btnText) {
+                btnText.innerText = lang === 'en' ? 'मराठी' : 'English';
+            }
+
+            if (!i18nData || !i18nData[lang]) return;
+            const dict = i18nData[lang];
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerText = dict[key];
+                }
+            });
+        };
+
+        window.toggleLanguage = function() {
+            const nextLang = currentLang === 'en' ? 'mr' : 'en';
+            window.applyLanguage(nextLang);
+        };
+
+        document.addEventListener('DOMContentLoaded', initI18n);
+    })();
+</script>
+      
+
+<script>
+    // Module: Deep links, e.g. cstwithnarayni.com/#reviews (used by the business card QR code)
+    (function () {
+        const HASH_TO_PAGE = { 'reviews': 'impact', 'impact': 'impact', 'page-impact': 'impact', 'book': 'impact', 'about': 'about', 'collab': 'collab', 'home': 'home' };
+        function routeFromHash() {
+            const key = (window.location.hash || '').replace('#', '').toLowerCase();
+            const page = HASH_TO_PAGE[key];
+            if (page && typeof switchPage === 'function') {
+                switchPage(page);
+                if (key === 'book' && typeof openBooking === 'function') openBooking('');
+            }
+        }
+        window.addEventListener('hashchange', routeFromHash);
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', routeFromHash);
+        else routeFromHash();
+    })();
+</script>
+</body>
+</html>

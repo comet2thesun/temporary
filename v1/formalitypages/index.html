@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover gentle, medicine-free treatment with Craniosacral Therapy by Narayani Mhetre in Pune. Find relief from chronic pain, stress, and more.">
+    <title>CSTwithNarayani</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+	<link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="output.css">
+    <link rel="stylesheet" href="swiper-bundle.min.css" />
+
+</head>
+
+<body class="antialiased">
+
+    <header id="header" class="bg-[#F8F6F4] backdrop-blur-sm sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-3">
+                <span class="text-base text-[var(--primary-color)] font-bold font-sans-serif">CSTwithNarayani</span>
+            </a>
+
+            <div class="flex items-center space-x-2 md:space-x-4">
+                <div class="hidden md:flex space-x-8">
+                    <a href="#benefits" class="nav-link text-lg text-[var(--primary-color)]" data-key="navSpecialities">Specialities</a>
+                    <a href="#therapy" class="nav-link text-lg text-[var(--primary-color)]" data-key="navTherapy">The Therapy</a>
+                    <a href="#about" class="nav-link text-lg text-[var(--primary-color)]" data-key="navAbout">About</a>
+                    <a href="#impact" class="nav-link text-lg text-[var(--primary-color)]" data-key="navImpact">Impact</a>
+                    <a href="#footer" class="nav-link text-lg text-[var(--primary-color)]" data-key="navContact">Contact</a>
+                </div>
+
+                <button id="language-switcher" aria-label="Switch language"></button>
+
+                <button id="mobile-menu-button" aria-label="Open navigation menu" class="md:hidden focus:outline-none text-[var(--primary-color)]">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-4 6h4" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-[var(--light-bg)] text-center shadow-md">
+            <a href="#benefits" class="block py-3 px-4 text-lg nav-link text-[var(--primary-color)]" data-key="navSpecialitiesMobile">Specialities</a>
+            <a href="#therapy" class="block py-3 px-4 text-lg nav-link text-[var(--primary-color)]" data-key="navTherapyMobile">The Therapy</a>
+            <a href="#about" class="block py-3 px-4 text-lg nav-link text-[var(--primary-color)]" data-key="navAboutMobile">About</a>
+            <a href="#impact" class="block py-3 px-4 text-lg nav-link text-[var(--primary-color)]" data-key="navImpactMobile">Impact</a>
+            <a href="#footer" class="block py-3 px-4 text-lg nav-link text-[var(--primary-color)]" data-key="navContactMobile">Contact</a>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="home"
+            class="relative min-h-[85vh] flex items-center justify-center text-center py-20 bg-center bg-cover"
+            style="background-image: url('heroBG.webp');">
+            <div class="absolute inset-0 bg-[var(--light-bg)] opacity-80"></div>
+            <div class="container mx-auto px-6 relative z-10">
+                <h1 data-key="heroTitle" class="text-5xl md:text-7xl font-bold text-[#295870] leading-tight mb-4 animate-fade-in-up">Cranio Sacral Therapy</h1>
+                <p data-key="heroSubtitle" class="text-lg md:text-xl text-[var(--secondary-color)] max-w-4xl mx-auto mb-8 animate-fade-in-up delay-100">It's a <strong>scientific</strong> and <strong>medicine-free</strong>, <strong>100-year old</strong>, non-invasive therapy.<br>Crafted by <strong>Dr. William Garner Sutherland</strong>, CST guides your body towards its own balance and restoration.</p>
+                <a href="https://wa.me/+919529618315?text=Hello%20Narayani%20mam.%20I%20want%20CST%20session.%20%28Referred%20from%20website%29" target="_blank" rel="noopener noreferrer"
+                    class="cta-button mt-8 inline-block bg-[#295870] text-[#FFFFFF] text-lg font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl" data-key="heroCta">
+                    Book a Session
+                </a>
+            </div>
+        </section>
+
+
+        <section id="benefits" class="py-20 bg-[var(--light-bg)]">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl font-bold mb-4 text-[var(--primary-color)] underline" data-key="benefitsTitle">Specialities</h2>
+                <p class="text-lg max-w-3xl mx-auto mb-12 text-[var(--secondary-color)]" data-key="benefitsSubtitle">CST is beneficial for people of all ages, offering relief and support for a wide spectrum of physical and emotional challenges.</p>
+
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper items-stretch">
+                        
+                        <div class="swiper-slide p-6 md:p-0">
+                            <div class="bg-[var(--dark-bg)] p-8 rounded-xl shadow-lg card text-left h-full flex flex-col">
+                                <h3 class="text-2xl font-bold mb-4 text-center underline" style="color: #295870;" data-key="cat1Title">Children (5-18 years)</h3>
+                                <ul class="space-y-3 text-lg flex-grow">
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat1li1">Attention Deficit Hyperactivity Disorder (ADHD)</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat1li2">Autism</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat1li3">Cerebral Palsy</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat1li4">Learning Disabilities & Behavioral Issues</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat1li5">Anxiety and Depression</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat1li6">Low Immunity</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat1li7">Bed Wetting</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat1li8">Concentration Issues</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide p-6 md:p-0">
+                            <div class="bg-[var(--dark-bg)] p-8 rounded-xl shadow-lg card text-left h-full flex flex-col">
+                                <h3 class="text-2xl font-bold mb-4 text-center underline" style="color: #295870;" data-key="cat2Title">Women</h3>
+                                <ul class="space-y-3 text-lg flex-grow">
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat2li1">Pre, During, and Post Pregnancy Care</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat2li2">Menstrual and Hormonal Imbalances</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat2li3">PCOD/PCOS</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat2li4">Fertility Issues</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat2li5">Menopause</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat2li6">Emotional and Mental Wellbeing</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat2li7">Stress Reduction</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat2li8">Postpartum Depression</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide p-6 md:p-0">
+                            <div class="bg-[var(--dark-bg)] p-8 rounded-xl shadow-lg card text-left h-full flex flex-col">
+                                <h3 class="text-2xl font-bold mb-4 text-center underline" style="color: #295870;" data-key="cat3Title">General Wellbeing</h3>
+                                <ul class="space-y-3 text-lg flex-grow">
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat3li1">Migraines and Headaches</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat3li2">Chronic Neck and Back Pain</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat3li3">Stress and Tension-Related Disorders</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat3li4">Motor-Coordination Impairments</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat3li5">Fibromyalgia</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat3li6">TMJ Syndrome</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat3li7">Post-Surgical Recovery</span></li>
+                                    <li class="flex items-center space-x-3"><span><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="color:#295870" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></span><span data-key="cat3li8">Vertigo</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="swiper-pagination mt-8"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="stories" class="py-20 bg-[var(--dark-bg)]">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4 text-[#295870] inline-flex"><span class="pb-[1px] border-b-[2px] border-current" data-key="storiesTitle">Success Stories</span></h2>
+                    <p class="text-lg max-w-3xl mx-auto text-[var(--secondary-color)]" data-key="storiesSubtitle">Real stories from people who have experienced the gentle, yet profound, effects of Craniosacral Therapy.</p>
+                    <p class="text-sm mt-4 italic max-w-2xl mx-auto" data-key="storiesDisclaimer">(Names have been changed to protect privacy)</p>
+                </div>
+                
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper items-stretch">
+                        <div class="swiper-slide p-6 md:p-0">
+                            <div class="bg-[var(--light-bg)] p-8 rounded-xl shadow-lg border-l-4 border-[#295870] card h-full">
+                                <p class="italic mb-4" data-key="t1Quote1">"After just a few sessions, my daughter's concentration improved dramatically. Her teachers are amazed at her progress. It feels like we have our happy, focused child back."</p>
+                                <p class="font-semibold text-[#295870]" data-key="t1Name1">- Anjali, Mother of a 9-year-old</p>
+                                <br>
+                                <p class="italic mb-4" data-key="t1Quote2">"I suffered from debilitating migraines for years. CST with Narayani has been a life-changer. My headaches are less frequent and far less severe. I feel like I've regained control of my life."</p>
+                                <p class="font-semibold text-[#295870]" data-key="t1Name2">- Sameer, 42</p>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide p-6 md:p-0">
+                            <div class="bg-[var(--light-bg)] p-8 rounded-xl shadow-lg border-l-4 border-[#295870] card h-full">
+                                <p class="italic mb-4" data-key="t2Quote1">"My son, who is on the autism spectrum, has become so much calmer and more communicative since starting CST. He's making eye contact and even initiating hugs. It's been an emotional and beautiful journey."</p>
+                                <p class="font-semibold text-[#295870]" data-key="t2Name1">- Priya, Mother of a 7-year-old</p>
+                                <br>
+                                <p class="italic mb-4" data-key="t2Quote2">"The pregnancy sessions were incredibly relaxing, and I believe they contributed to my smooth delivery. Postpartum, CST helped me cope with the stress and anxiety of new motherhood."</p>
+                                <p class="font-semibold text-[#295870]" data-key="t2Name2">- Fatima, 31</p>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide p-6 md:p-0">
+                            <div class="bg-[var(--light-bg)] p-8 rounded-xl shadow-lg border-l-4 border-[#295870] card h-full">
+                                <p class="italic mb-4" data-key="t3Quote1">"For years, I lived with chronic back pain that no amount of physiotherapy could fix completely. CST addressed the root cause. I'm now mostly pain-free and have a much better range of motion."</p>
+                                <p class="font-semibold text-[#295870]" data-key="t3Name1">- Rajesh, 55</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination mt-8"></div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <a href="CSG.html" class="cta-button inline-block bg-[#295870] text-[#FFFFFF] text-lg font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl" data-key="storiesCta">Read More Stories</a>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="about" class="py-20 bg-[var(--light-bg)]">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/4 text-center max-w-xs mx-auto">
+                        <div class="flex flex-col items-center">
+                            <img src="Narayani.webp" alt="Craniosacral Therapist Ms. Narayani Mhetre" class="w-full h-auto rounded-xl shadow-md">
+                            <p class="text-xl text-[var(--primary-color)] mt-4" data-key="aboutName">Ms. Narayani Mhetre</p>
+                        </div>
+                    </div>
+                    <div class="md:w-3/4 text-left">
+                        <h2 class="text-4xl font-bold mb-4 text-[#295870] inline-flex"><span class="pb-[1px] border-b-[2px] border-current" data-key="aboutTitle">Meet Your Therapist</span></h2>
+                        <p class="text-lg mb-4 text-[var(--secondary-color)]" data-key="aboutIntro">Narayani is a compassionate and certified Craniosacral Therapist dedicated to facilitating healing and well-being. With a deep understanding of the body's innate ability to repair, she creates a safe, supportive space for every client, guiding them on their unique journey to health.</p>
+                        <br>
+                        <h4 class="text-2xl font-semibold mb-2 text-[#295870] underline" data-key="aboutCredTitle">Credentials & Expertise</h4>
+                        <ul class="list-disc list-outside ml-5 mb-4 space-y-1">
+                            <li data-key="aboutCred1">Registered Advanced CST Therapist and CST Trainer-in-training</li>
+                            <li data-key="aboutCred2">Specialization in Pain Relief and Women's Health</li>
+                            <li data-key="aboutCred3">Former Executive Member, Pacific Association of Craniosacral Therapy (2023-2025)</li>
+                            <li data-key="aboutCred4">Over <strong>5 years</strong> of hands-on CST experience, with <em>1200+ successful treatments</em></li>
+                            <li data-key="aboutCred5">Continuous learning and advanced training in CST techniques (Fascia)</li>
+                            <li data-key="aboutCred6">Trauma-Informed Practice with over 810 successful treatments</li>
+                        </ul>
+                        <p class="italic" data-key="aboutQuote">"My mission is to empower your body's own healing wisdom. Together, we can unlock a path to profound and lasting wellness."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="impact" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4 text-[#295870] inline-flex"><span class="pb-[2px] border-b-[2px] border-current" data-key="impactTitle">Proven Impact</span></h2>
+                    <p class="text-lg max-w-3xl mx-auto text-[var(--secondary-color)]" data-key="impactSubtitle">The results speak for themselves. We track progress to ensure effective, tangible outcomes for our clients.</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-16">
+                    <div class="w-full md:w-1/2 lg:w-1/3">
+                        <div class="chart-container relative w-full max-w-sm mx-auto h-80 md:h-96">
+                            <svg class="w-full h-full" viewBox="0 0 100 100">
+                                <circle class="text-gray-200 stroke-current" stroke-width="10" cx="50" cy="50" r="40" fill="transparent"></circle>
+                                <circle class="text-[#335F7F] stroke-current" stroke-width="10" cx="50" cy="50" r="40" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="45.216" transform="rotate(-90 50 50)"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <p class="text-6xl font-bold text-[var(--primary-color)]">82%</p>
+                                <p class="text-xl text-[var(--secondary-color)] text-center" data-key="impactStat1">Reported Significant Symptom Improvement</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center md:text-left">
+                        <div class="mb-8">
+                            <p class="text-6xl font-bold text-[var(--primary-color)]">1200+</p>
+                            <p class="text-xl text-[var(--secondary-color)] underline" data-key="impactStat2Title">Clients Helped</p>
+                            <p class="mt-1 max-w-xs" data-key="impactStat2Desc">and counting, from Pune and beyond.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-12">
+                    <a href="LOC.html" class="cta-button inline-block bg-[#295870] text-[#FFFFFF] text-lg font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl" data-key="impactCta">Explore Case Studies</a>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="therapy" class="py-20 bg-[var(--dark-bg)]">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4 text-[var(--primary-color)]" data-key="demystifyTitle">Demystifying Craniosacral Therapy</h2>
+                    <p class="text-lg max-w-3xl mx-auto text-[var(--secondary-color)]" data-key="demystifySubtitle">Your questions, answered. Understand the science and soul behind this gentle therapy.</p>
+                </div>
+                <div class="max-w-4xl mx-auto">
+                    <div class="space-y-4">
+                        <div class="bg-[var(--light-bg)] rounded-xl shadow-lg">
+                            <button class="accordion-button w-full flex justify-between items-center text-left p-6 focus:outline-none">
+                                <h4 class="text-xl font-bold text-[#295870]" data-key="acc1Title">What happens in a session?</h4><span class="accordion-arrow text-3xl font-thin text-[var(--primary-color)]">↓</span>
+                            </button>
+                            <div class="accordion-content px-6"><p class="py-4 text-base leading-relaxed" data-key="acc1Content">During a session, you'll lie comfortably and fully clothed on a treatment table. Using a very light touch—often no heavier than the weight of a coin—the therapist will place their hands on various parts of your body to listen to the subtle rhythms of your craniosacral system. The goal is to release restrictions and improve the flow of cerebrospinal fluid, allowing your body to self-correct and heal. It is a deeply relaxing and non-invasive experience.</p></div>
+                        </div>
+						<div class="bg-[var(--light-bg)] rounded-xl shadow-lg">
+							<button class="accordion-button w-full flex justify-between items-center text-left p-6 focus:outline-none">
+								<h4 class="text-xl font-bold text-[#295870]" data-key="acc2Title">Is it scientific?</h4><span class="accordion-arrow text-3xl font-thin text-[var(--primary-color)]">↓</span>
+							</button>
+							<div class="accordion-content px-6">
+								<div class="flex flex-col md:flex-row items-start gap-8 py-4">
+									<div class="md:w-1/4 text-center">
+										<div class="flex flex-col items-center">
+											<img src="Sutherland.webp" alt="Dr. William Garner Sutherland" class="w-full h-auto rounded-xl shadow-md">
+											<p class="text-lg text-[var(--primary-color)] font-bold mt-2" data-key="acc2imgcaption">Dr. William Sutherland</p>
+										</div>
+									</div>
+									<div class="md:w-3/4 text-left"><p class="text-base leading-relaxed" data-key="acc2Content">Yes. CST was developed by osteopathic physician Dr. William Garner Sutherland in the early 1900s. His extensive research into the anatomy of the skull led him to discover the subtle, rhythmic movement of the cranial bones, which he called the 'Breath of Life'. Modern research, led by figures like Dr. John Upledger, has further validated these principles. The therapy is grounded in anatomy, physiology, and the understanding of the body's interconnected systems.</p></div>
+								</div>
+							</div>
+						</div>
+                        <div class="bg-[var(--light-bg)] rounded-xl shadow-lg">
+                            <button class="accordion-button w-full flex justify-between items-center text-left p-6 focus:outline-none">
+                                <h4 class="text-xl font-bold text-[#295870]" data-key="acc3Title">How many sessions will I need?</h4><span class="accordion-arrow text-3xl font-thin text-[var(--primary-color)]">↓</span>
+                            </button>
+                            <div class="accordion-content px-6"><p class="py-4 text-base leading-relaxed" data-key="acc3Content">The number of sessions varies greatly depending on the individual and the condition being addressed. Some people experience significant relief after just one or two sessions, while those with chronic or complex conditions may benefit from a longer series of treatments. We will discuss a personalized treatment plan with you after your initial consultation.</p></div>
+                        </div>
+                        <div class="bg-[var(--light-bg)] rounded-xl shadow-lg">
+                            <button class="accordion-button w-full flex justify-between items-center text-left p-6 focus:outline-none">
+                                <h4 class="text-xl font-bold text-[#295870]" data-key="acc4Title">Who can benefit from CST?</h4><span class="accordion-arrow text-3xl font-thin text-[var(--primary-color)]">↓</span>
+                            </button>
+                            <div class="accordion-content px-6"><ul class="py-4 list-disc list-inside text-base leading-relaxed space-y-2" data-key="acc4Content">
+                                <li>Newborns and infants</li>
+                                <li>Children with developmental or behavioral challenges</li>
+                                <li>Pregnant women and new mothers</li>
+                                <li>Adults with chronic pain, stress, or injuries</li>
+                                <li>Anyone seeking deep relaxation and improved overall wellness</li>
+                            </ul></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="contact" class="pt-8 bg-[var(--light-bg)]">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl font-bold mb-4 text-[#000000] inline-flex"><span class="pb-[1px] border-b-[2px] border-current" data-key="contactTitle">Start Your Healing Journey</span></h2>
+                <div class="mb-12 flex flex-col items-center">
+                    <p class="text-lg max-w-2xl mx-auto mb-4 text-[var(--secondary-color)]" data-key="contactVideoText">Watch Narayani explain the essence of Craniosacral Therapy in this short video.</p>
+                    <iframe width="315" height="560" src="https://www.youtube.com/embed/TZ9_uTvqqJM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <br>
+                    <p class="text-lg max-w-2xl mx-auto mb-8 text-[var(--secondary-color)]" data-key="contactConsultText">Ready to take the first step? Contact us for a consultation and discover how CST can help you.</p>
+                    <a href="https://wa.me/+919529618315?text=Hello%20Narayani%20mam.%20I%20want%20CST%20session.%20%28Referred%20from%20website%29" class="cta-button inline-block bg-[#295870] text-[#FFFFFF] text-xl font-bold py-4 px-10 rounded-full shadow-lg hover:shadow-xl" data-key="contactCta">Book a Consultation</a>
+                </div>
+            </div>
+        </section>
+
+
+		<section id="blog" class="py-20 bg-[var(--dark-bg)]">
+			<div class="container mx-auto px-6">
+				<h2 class="text-4xl font-bold text-center mb-12" data-key="blogTitle">Our Latest Insights</h2>
+				
+				<style>
+					.line-clamp-3 {
+						overflow: hidden;
+						display: -webkit-box;
+						-webkit-box-orient: vertical;
+						-webkit-line-clamp: 3;
+					}
+				</style>
+				
+				<div class="swiper mySwiper">
+					<div class="swiper-wrapper items-stretch">
+						
+						<div class="swiper-slide p-6 md:p-0">
+							<article class="bg-[var(--light-bg)] rounded-xl shadow-lg overflow-hidden card h-full">
+								<img src="blogImage1.webp" alt="Description of blog post 1" class="w-full h-48 object-cover rounded-xl shadow-lg">
+								<div class="p-6">
+									<h3 class="text-2xl font-bold mb-2 truncate underline" data-key="blog1Title">The Quiet Conversations of the Body</h3>
+									<p class="text-sm text-[var(--secondary-color)] mb-4">Published on September 21, 2025</p>
+									<p class="text-[var(--primary-color)] mb-4 line-clamp-3" data-key="blog1Desc">
+										 Learn how our bodies gets stuck due to stress, and how stillness can help alleviate us from it.
+									</p>
+									<a href="https://medium.com/@narayanimhetre/the-quiet-conversations-of-the-body-6dd6fa95b7fb" class="text-[#295870] hover:underline font-semibold" data-key="blogReadMore">Read More &rarr;</a>
+								</div>
+							</article>
+						</div>
+
+						<div class="swiper-slide p-6 md:p-0">
+							<article class="bg-[var(--light-bg)] rounded-xl shadow-lg overflow-hidden card h-full">
+								<img src="blogImage2.webp" alt="Description of blog post 2" class="w-full h-48 object-cover rounded-xl shadow-lg">
+								<div class="p-6">
+									<h3 class="text-2xl font-bold mb-2 truncate underline" data-key="blog2Title">Coming Home to Your Breath</h3>
+									<p class="text-sm text-[var(--secondary-color)] mb-4">Published on September 21, 2025</p>
+									<p class="text-[var(--primary-color)] mb-4 line-clamp-3" data-key="blog2Desc">
+										Many of us live with subtle anxiety, unaware that our breath has power to free us from stress.
+									</p>
+									<a href="https://medium.com/@narayanimhetre/coming-home-to-your-breath-bf8ff32e5267" class="text-[#295870] hover:underline font-semibold" data-key="blogReadMore">Read More &rarr;</a>
+								</div>
+							</article>
+						</div>
+
+						<div class="swiper-slide p-6 md:p-0">
+							<article class="bg-[var(--light-bg)] rounded-xl shadow-lg card h-full">
+								<img src="blogImage3.webp" alt="My-Mountain-Trip" class="w-full h-48 object-cover rounded-xl shadow-lg">
+								<div class="p-6">
+									<h3 class="text-2xl font-bold mb-2 truncate underline" data-key="blog3Title">The Circle of Wellness: Breath, Touch & Sound</h3>
+									<p class="text-sm text-[var(--secondary-color)] mb-4">Published on September 21, 2025</p>
+									<p class="text-[var(--primary-color)] mb-4 line-clamp-3" data-key="blog3Desc">
+										Read how touch, breath & sound help your body, emotions, and improve overall health.
+									</p>
+									<a href="https://medium.com/@narayanimhetre/the-circle-of-wellness-breath-touch-sound-4c593af7db30" class="text-[#295870] hover:underline font-semibold" data-key="blogReadMore">Read More &rarr;</a>
+								</div>
+							</article>
+						</div>
+
+					</div>
+					<div class="swiper-pagination mt-8"></div>
+				</div>
+				
+				<div class="flex justify-center mt-12">
+					<a href="https://medium.com/@narayanimhetre/list/cst-blogs-baab00c6cddb" target="_blank" rel="noopener noreferrer"
+					   class="cta-button inline-block bg-[#295870] text-[#FFFFFF] text-lg font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl" data-key="blogCta">
+						Read Our Blogs
+					</a>
+				</div>
+			</div>
+		</section>
+
+
+    </main>
+
+    <footer id="footer" class="bg-[var(--primary-color)] text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="max-w-lg mx-auto text-center">
+                <div class="mb-8">
+                    <a href="#" class="text-base font-bold text-white font-serif">CSTwithNarayani</a>
+                    <p class="text-sm text-gray-300 mt-1" data-key="footerSlogan">Restoring True Health.</p>
+                </div>
+                <div class="flex justify-center space-x-6 mt-6 mb-10">
+                    <a href="https://www.instagram.com/cstwithnarayani" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="instagram.svg" alt="Instagram" class="w-8 h-8 transition-transform transform hover:scale-110"></a>
+                    <a href="https://www.youtube.com/@cstwithnarayani" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="youtube.svg" alt="YouTube" class="w-8 h-8 transition-transform transform hover:scale-110"></a>
+                    <a href="https://www.linkedin.com/in/narayanimhetre" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="linkedin.svg" alt="LinkedIn" class="w-8 h-8 transition-transform transform hover:scale-110"></a>
+                </div>
+                <div class="space-y-2 text-gray-300">
+                    <div class="flex flex-col md:flex-row items-center justify-center md:space-x-4">
+                        <span class="font-bold text-sm" data-key="footerEmailLabel">Email:</span>
+                        <a href="mailto:connect@cstwithnarayani.com" class="footer-link hover:text-[var(--accent-color)] transition-colors text-sm">connect@cstwithnarayani.com</a>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-center justify-center md:space-x-4">
+						<span class="font-bold text-sm" data-key="footerPhoneLabel">Phone:</span>
+						<a href="tel:+919529618315" class="footer-link hover:text-[var(--accent-color)] transition-colors text-sm">+91 9529618315</a>
+					</div>
+                    <hr class="border-gray-600 my-4">
+                    <div class="flex flex-col md:flex-row items-center justify-center md:space-x-4">
+                        <span class="font-bold text-sm" data-key="footerInstaLabel">Instagram:</span>
+                        <a href="https://www.instagram.com/cstwithnarayani" target="_blank" rel="noopener noreferrer" class="footer-link hover:text-[var(--accent-color)] transition-colors text-sm">@cstwithnarayani</a>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-center justify-center md:space-x-4">
+                        <span class="font-bold text-sm" data-key="footerYtLabel">YouTube:</span>
+                        <a href="https://www.youtube.com/@cstwithnarayani" target="_blank" rel="noopener noreferrer" class="footer-link hover:text-[var(--accent-color)] transition-colors text-sm">@cstwithnarayani</a>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-center justify-center md:space-x-4">
+                        <span class="font-bold text-sm" data-key="footerLiLabel">LinkedIn:</span>
+                        <a href="https://www.linkedin.com/in/narayanimhetre" target="_blank" rel="noopener noreferrer" class="footer-link hover:text-[var(--accent-color)] transition-colors text-sm" data-key="footerLiName">Narayani Mhetre</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-gray-600 my-8">
+            
+			
+			
+			
+<div class="text-center text-gray-300 text-sm mb-8">
+  
+  
+  <div class="flex flex-col justify-center items-center gap-y-4">
+      
+    <a href="cancellations.html" class="footer-link hover:text-[var(--accent-color)] transition-colors" data-key="footerLinkCancellations">Cancellations & Refunds</a>
+    <br>
+    <a href="terms.html" class="footer-link hover:text-[var(--accent-color)] transition-colors" data-key="footerLinkTerms">Terms & Conditions</a>
+<br>    
+    <a href="shipping.html" class="footer-link hover:text-[var(--accent-color)] transition-colors" data-key="footerLinkShipping">Shipping Policy</a>
+    <br>
+    <a href="privacy.html" class="footer-link hover:text-[var(--accent-row)] transition-colors" data-key="footerLinkPrivacy">Privacy Policy</a>
+    <br>
+    <a href="contact.html" class="footer-link hover:text-[var(--accent-color)] transition-colors" data-key="footerLinkContact">Contact Us</a>
+
+  </div>
+</div>
+			
+<div class="text-center text-gray-400 text-sm">
+  <p data-key="footerCopyright">© 2025 CSTwithNarayani. All Rights Reserved.</p>
+  <br>
+
+								<p>Website credits: Jayant Nema / 91-9067808333</p>
+            </div>
+        </div>
+		
+		
+    </footer>
+
+    <script src="swiper-bundle.min.js"></script>
+	<script src="main.js"></script>
+</body>
+</html>
