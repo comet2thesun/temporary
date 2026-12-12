@@ -326,10 +326,13 @@
             .nav-links { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
             .nav-links a { min-width: 0; height: 40px; padding: 0 4px; font-size: 0.7rem; letter-spacing: 0.5px; }
         }
+        .step-num { text-align: center; }
         @media (max-width: 600px) {
-            .card { padding: 22px !important; box-shadow: 6px 6px 0px #111 !important; }
-            section { padding: 50px 4%; }
-            .grid-2 { grid-template-columns: 1fr !important; }
+            .card, .step-card, .promise-card { padding: 22px !important; box-shadow: 6px 6px 0px #111 !important; }
+            .card:hover, .step-card:hover, .promise-card:hover { box-shadow: 6px 6px 0px #0078d4 !important; }
+            section { padding: 50px calc(4% + 6px) 50px 4%; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr !important; gap: 24px !important; }
+            h2 { font-size: 1.7rem; margin-bottom: 28px; }
         }
     </style>
 </head>
