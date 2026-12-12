@@ -279,7 +279,7 @@ window.STYLES[10] = {
     var nav = [['s10-story', 'Story'], ['s10-cst', 'CST'], ['s10-spec', 'Specialities'], ['s10-session', 'Session'], ['s10-prices', 'Prices'], ['s10-visit', 'Visit']];
     var archSvg = '<svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 17V7a6 6 0 0 1 12 0v10"/><path d="M4 17V8a3 3 0 0 1 6 0v9"/></svg>';
     var ornSvg = '<svg width="34" height="22" viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 21V12a12 12 0 0 1 24 0v9"/><path d="M11 21v-8a6 6 0 0 1 12 0v8"/><circle cx="17" cy="13" r="1.6" fill="currentColor" stroke="none"/></svg>';
-    var hero = C.photos[3], sess = C.photos[1];
+    var hero = C.photos[2], sess = C.photos[0];
     var hot = function (p) { return p.tag ? ' hot' : ''; };
     return `<div class="s10">
 <header class="hd"><div class="wrap">
@@ -303,7 +303,7 @@ window.STYLES[10] = {
   <div class="arch-wrap">
     <span class="sun" aria-hidden="true"></span>
     <span class="arch-line" aria-hidden="true"></span>
-    <figure class="arch"><img src="${hero.src}" alt="${hero.alt}" loading="lazy" width="683" height="1024" style="object-position:${hero.pos}"></figure>
+    <figure class="arch"><img src="${hero.src}" alt="${hero.alt}" loading="lazy" width="683" height="1024" style="object-position:62% 10%"></figure>
     <div class="sill" aria-hidden="true"></div>
     <img class="coin" src="${C.logo}" alt="" width="600" height="600" loading="lazy">
   </div>

@@ -324,7 +324,7 @@ window.STYLES[14] = {
       <div class="stats">${C.stats.map(function (s) { return '<div class="stat"><b>' + s.v + '</b><span>' + s.l + '</span></div>'; }).join('')}</div>
     </div>
     <div class="orb">
-      <img src="${p[4].src}" alt="${p[4].alt}" width="${p[4].w}" height="${p[4].h}" style="object-position:${p[4].pos}">
+      <img src="${p[5].src}" alt="${p[5].alt}" width="${p[5].w}" height="${p[5].h}" style="object-position:${p[5].pos}">
       <span class="hand">${handSvg}</span>
       <span class="badge b1"><i>${I('leaf', 20)}</i>${C.subtitle}</span>
       <span class="badge b2"><i>${I('clock', 20)}</i>${C.session.duration}</span>
@@ -364,7 +364,7 @@ window.STYLES[14] = {
 
 <section class="sec session" id="s14-session">
   <div class="wrap ses-grid">
-    <div class="ring-photo"><img src="${p[2].src}" alt="${p[2].alt}" width="${p[2].w}" height="${p[2].h}" style="object-position:${p[2].pos}" loading="lazy"><span class="pill">${I('clock', 18)}${C.session.duration}</span></div>
+    <div class="ring-photo"><span style="display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;isolation:isolate;border:6px solid #3E5644"><img src="${p[4].src}" alt="${p[4].alt}" width="${p[4].w}" height="${p[4].h}" style="object-position:50% 100%;border:0;border-radius:0;transform:translate(30%,-21%) scale(1.6)" loading="lazy"></span><span class="pill">${I('clock', 18)}${C.session.duration}</span></div>
     <div>
       <span class="lbl">Your session</span>
       <h2>Three gentle steps</h2>
@@ -414,7 +414,7 @@ window.STYLES[14] = {
 <section class="sec faq" id="s14-faq">
   <div class="wrap faq-grid">
     <div class="faq-side">
-      <figure class="faq-photo"><img src="${p[5].src}" alt="${p[5].alt}" width="${p[5].w}" height="${p[5].h}" style="object-position:${p[5].pos}" loading="lazy"></figure>
+      <figure class="faq-photo" style="isolation:isolate"><img src="${p[2].src}" alt="${p[2].alt}" width="${p[2].w}" height="${p[2].h}" style="object-position:62% 0%;transform:translate(-22.5%,17.5%) scale(1.5)" loading="lazy"></figure>
       <span class="lbl">Questions</span>
       <h2>Gentle answers to common questions</h2>
       <p>Still unsure? A short Pre-Consultation Call is a calm way to begin.</p>

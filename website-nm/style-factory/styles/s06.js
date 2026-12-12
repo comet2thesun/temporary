@@ -352,7 +352,7 @@ window.STYLES[6] = {
         '<div class="btns"><a class="btn btn-forest" ' + wa + '>' + I('whatsapp', 18) + 'Book a session</a><a class="btn btn-line" href="#s6-cst">What is CST?</a></div>' +
         '<div class="sig"><img src="' + C.logo + '" alt="" loading="lazy" width="600" height="600"><div><b>' + C.name + '</b><span>' + C.title + '</span></div></div>' +
       '</div>' +
-      '<div class="archbox"><div class="arch"><img src="' + P[3].src + '" alt="' + P[3].alt + '" loading="lazy" width="683" height="1024" style="object-position:' + P[3].pos + '"></div>' + tall('tall') +
+      '<div class="archbox"><div class="arch"><img src="' + P[2].src + '" alt="' + P[2].alt + '" loading="lazy" width="683" height="1024" style="object-position:62% 10%"></div>' + tall('tall') +
         '<div class="floatc">' + I('clock', 26, 1.5) + '<div><b>' + C.session.duration + '</b><span>' + C.subtitle + '</span></div></div></div>' +
     '</div></section>' +
 
@@ -375,7 +375,7 @@ window.STYLES[6] = {
 
     '<section class="sec understand" id="s6-cst"><div class="wrap">' +
       '<div class="ugrid">' +
-        '<div class="archsm"><img src="' + P[4].src + '" alt="' + P[4].alt + '" loading="lazy" width="683" height="1024" style="object-position:' + P[4].pos + '"></div>' +
+        '<div class="archsm"><img src="' + P[5].src + '" alt="' + P[5].alt + '" loading="lazy" width="683" height="1024" style="object-position:' + P[5].pos + '"></div>' +
         '<div><p class="label">' + I('leaf', 16, 1.6) + 'The Therapy</p><h2>' + C.cst.title + '</h2><span class="bar"></span><p class="lede">' + C.cst.p1 + '</p><p>' + C.cst.p2 + '</p></div>' +
       '</div>' +
       '<div class="roots">' +

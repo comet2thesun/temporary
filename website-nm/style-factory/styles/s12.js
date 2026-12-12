@@ -304,7 +304,7 @@ window.STYLES[12] = {
     var women = C.specialties.items.filter(function (s) { return s.icon === 'woman'; })[0];
     var others = C.specialties.items;
     var wWork = C.services.groups[1].items.filter(function (x) { return /Women/.test(x.t); })[0];
-    var wPh = C.photos[4], sPh = C.photos[1], aPh = C.photos[3];
+    var wPh = C.photos[2], sPh = C.photos[0], aPh = C.photos[5];
     var sysIc = ['nerve', 'drop', 'web'];
     var feIc = ['video', 'shield', 'heart'];
     return `<div class="s12">

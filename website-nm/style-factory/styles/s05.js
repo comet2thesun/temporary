@@ -414,7 +414,7 @@ window.STYLES[5] = {
       '<div class="two">' +
         '<div><p class="label">The Therapy</p><h2>' + C.cst.title + '</h2>' + fanrule.replace('class="fanrule"', 'class="fanrule left"') +
           '<p class="initial">' + C.cst.p1 + '</p><p>' + C.cst.p2 + '</p></div>' +
-        '<div class="arch-sm"><img src="' + P[4].src + '" alt="' + P[4].alt + '" loading="lazy" width="683" height="1024" style="object-position:' + P[4].pos + '"></div>' +
+        '<div class="arch-sm"><img src="' + P[2].src + '" alt="' + P[2].alt + '" loading="lazy" width="683" height="1024" style="object-position:' + P[2].pos + '"></div>' +
       '</div>' +
       '<div class="pillars">' + C.cst.systems.map(function (s, i) {
         return '<article class="pillar"><span class="med">' + I(['nerve', 'drop', 'web'][i], 30, 1.4) + '</span><h3>' + s.t + '</h3><p>' + s.d + '</p></article>';

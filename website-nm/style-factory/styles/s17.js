@@ -452,7 +452,7 @@ window.STYLES[17] = {
       /* ---------- ABOUT ---------- */
       '<section class="sec about" id="s17-about">' +
         '<div class="wrap ab">' +
-          '<figure class="ab-photo" style="margin:0"><img src="' + C.photos[3].src + '" alt="' + C.photos[3].alt + '" loading="lazy" width="' + C.photos[3].w + '" height="' + C.photos[3].h + '" style="object-position:' + C.photos[3].pos + '">' +
+          '<figure class="ab-photo" style="margin:0"><img src="' + C.photos[5].src + '" alt="' + C.photos[5].alt + '" loading="lazy" width="' + C.photos[5].w + '" height="' + C.photos[5].h + '" style="object-position:' + C.photos[5].pos + '">' +
             '<figcaption class="tag"><b>' + C.name + '</b>' + C.title + '</figcaption></figure>' +
           '<div>' +
             '<span class="kick">Meet Narayni</span><h2 style="margin-top:14px">' + C.about.title.replace('Relief & Healing', '<em>Relief &amp; Healing</em>') + '</h2>' +

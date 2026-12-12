@@ -100,14 +100,17 @@ window.STYLES[16] = {
 .s16 .stats i{width:8px;height:8px;background:#F2A93B;transform:rotate(45deg);flex:none}
 .s16 .hero-grid>div:first-child,.s16 .cst-grid>div:first-child,.s16 .care>.wrap,.s16 .voices>.wrap,.s16 .panel>div{position:relative;z-index:1}
 .s16 .defs{position:absolute;width:0;height:0;overflow:hidden}
-.s16 .stage{position:relative;width:min(440px,100%);margin-inline:auto;padding:30px 0}
-.s16 .stage .mandala{position:absolute;left:50%;top:50%;width:150%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);opacity:.38;color:#F2A93B;pointer-events:none}
-.s16 .arch{position:relative;padding:14px}
-.s16 .arch img{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:3/4.1;object-fit:cover;clip-path:polygon(0% 100%,0% 34%,1.1% 28.1%,4% 23%,8.3% 18.8%,13.8% 15.2%,19.8% 12.3%,26.2% 9.9%,32.3% 8%,38% 6.5%,40.5% 5.7%,42.6% 5%,44.5% 4.2%,46.1% 3.4%,47.4% 2.6%,48.5% 1.8%,49.3% .9%,50% 0%,50.7% .9%,51.5% 1.8%,52.6% 2.6%,53.9% 3.4%,55.5% 4.2%,57.4% 5%,59.5% 5.7%,62% 6.5%,67.7% 8%,73.8% 9.9%,80.2% 12.3%,86.2% 15.2%,91.7% 18.8%,96% 23%,98.9% 28.1%,100% 34%,100% 100%)}
-.s16 .arch .line{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible;pointer-events:none}
-.s16 .arch .line polygon{fill:none;stroke:#F2A93B;stroke-width:1.5}
-.s16 .arch .line polygon+polygon{stroke:rgba(251,239,217,.55);stroke-width:1}
-.s16 .arch .fin{position:absolute;z-index:3;left:50%;top:-6px;width:14px;height:14px;background:#F2A93B;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 0 4px #5A1A22}
+.s16 .stage{position:relative;width:min(440px,100%);margin-inline:auto;padding:44px 26px 64px;isolation:isolate}
+.s16 .stage::before{content:"";position:absolute;inset:-12% -30%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(242,169,59,.22),rgba(242,169,59,.06) 60%,transparent),repeating-linear-gradient(45deg,rgba(242,169,59,.09) 0 1px,transparent 1px 18px),repeating-linear-gradient(-45deg,rgba(242,169,59,.09) 0 1px,transparent 1px 18px);-webkit-mask:radial-gradient(closest-side,#000 35%,transparent);mask:radial-gradient(closest-side,#000 35%,transparent)}
+.s16 .stage::after{content:"";position:absolute;left:50%;top:14px;width:min(220px,60%);height:10px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#F2A93B 30%,#F2A93B 70%,transparent) 0 50%/100% 1px no-repeat,radial-gradient(circle,#F2A93B 3px,transparent 3.5px) 50% 50%/10px 10px no-repeat}
+.s16 .gilt{position:relative;padding:10px;border-radius:32px;background:linear-gradient(150deg,#FBD58C 0%,#E3962C 38%,#B86A18 62%,#F2B456 100%);box-shadow:0 0 0 1px rgba(251,239,217,.35),0 0 70px -12px rgba(242,169,59,.45),0 44px 70px -36px rgba(0,0,0,.75)}
+.s16 .gilt::before{content:"";position:absolute;inset:4px;border-radius:28px;border:1px solid rgba(255,244,222,.75);pointer-events:none;z-index:2}
+.s16 .gilt img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:23px;border:3px solid #4A1219}
+.s16 .gilt .gc{position:absolute;width:34px;height:34px;color:#F2A93B;line-height:0;pointer-events:none}
+.s16 .gilt .gc svg{width:100%;height:100%}
+.s16 .gilt .gc.a{left:-24px;top:-24px}.s16 .gilt .gc.b{right:-24px;top:-24px;transform:scaleX(-1)}.s16 .gilt .gc.c{left:-24px;bottom:-24px;transform:scaleY(-1)}.s16 .gilt .gc.d{right:-24px;bottom:-24px;transform:scale(-1)}
+.s16 .gilt .tag{position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 18px;border-radius:999px;background:#4A1219;color:#FBEFD9;font-size:14px;letter-spacing:.04em;box-shadow:0 0 0 1px #F2A93B,0 0 0 4px #4A1219,0 0 0 5px rgba(242,169,59,.45),0 14px 24px -14px rgba(0,0,0,.7)}
+.s16 .gilt .tag svg{color:#F2A93B;flex:none}
 
 .s16 .places{position:relative;padding:64px 0;background:linear-gradient(120deg,#F6C26B 0%,#F2A93B 50%,#E9962A 100%);color:#3B1418}
 .s16 .places::before,.s16 .places::after{content:"";position:absolute;left:0;right:0;height:10px;background:conic-gradient(from -45deg at 50% 100%,#5A1A22 90deg,transparent 0) 0 0/20px 10px repeat-x}
@@ -167,8 +170,7 @@ window.STYLES[16] = {
 .s16 .bens li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;background:#F2A93B;transform:rotate(45deg)}
 .s16 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .s16 .chips span{border:1px solid rgba(242,169,59,.7);color:#F2A93B;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:500}
-.s16 .cst .stage{width:min(360px,100%);padding:20px 0}
-.s16 .cst .stage .mandala{opacity:.28;width:160%}
+.s16 .cst .stage{width:min(380px,100%);padding:40px 24px 60px}
 .s16 .sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:72px}
 .s16 .dome{position:relative;text-align:center;padding:64px 28px 32px;border-radius:50% 50% 16px 16px/110px 110px 16px 16px;background:linear-gradient(180deg,#6E2430 0%,#5A1A22 100%);box-shadow:inset 0 0 0 1px rgba(242,169,59,.55),inset 0 0 0 7px #5A1A22,inset 0 0 0 8px rgba(242,169,59,.25),0 30px 60px -36px rgba(0,0,0,.8)}
 .s16 .dome::before{content:"";position:absolute;left:50%;top:-7px;width:14px;height:14px;background:#F2A93B;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 0 4px #4A161D}
@@ -343,9 +345,8 @@ window.STYLES[16] = {
     };
     var dvd = '<svg class="dvd" width="120" height="10" viewBox="0 0 120 10" aria-hidden="true"><path d="M0 5h50M70 5h50" stroke="currentColor" stroke-width="1"/><path d="M60 0l5 5-5 5-5-5z" fill="currentColor"/><circle cx="50" cy="5" r="1.6" fill="currentColor"/><circle cx="70" cy="5" r="1.6" fill="currentColor"/></svg>';
     var corner = '<svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 44V14A12 12 0 0 1 14 2h30"/><path d="M8 44V18a10 10 0 0 1 10-10h26"/><circle cx="19" cy="19" r="4"/><path d="M19 9v-2M19 31v-2M9 19H7M31 19h-2"/></svg>';
-    var archPts = '0,100 0,34 1.06,28.08 3.97,23.02 8.33,18.75 13.75,15.19 19.82,12.26 26.16,9.88 32.35,7.99 38,6.5 40.46,5.75 42.62,4.99 44.48,4.22 46.06,3.44 47.39,2.63 48.48,1.79 49.34,.92 50,0 50.66,.92 51.52,1.79 52.61,2.63 53.94,3.44 55.52,4.22 57.38,4.99 59.54,5.75 62,6.5 67.65,7.99 73.84,9.88 80.18,12.26 86.25,15.19 91.67,18.75 96.03,23.02 98.94,28.08 100,34 100,100';
-    var arch = function (ph, eager) {
-      return '<div class="arch"><img src="' + ph.src + '" alt="' + ph.alt + '" width="' + ph.w + '" height="' + ph.h + '" style="object-position:' + ph.pos + '"' + (eager ? '' : ' loading="lazy"') + '><svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="' + archPts + '" vector-effect="non-scaling-stroke"/><polygon points="' + archPts + '" transform="translate(4 3) scale(.92 .96)" vector-effect="non-scaling-stroke"/></svg><span class="fin"></span></div>';
+    var gilt = function (ph, eager, pos, tag) {
+      return '<figure class="gilt" style="margin:0"><span class="gc a">' + corner + '</span><span class="gc b">' + corner + '</span><span class="gc c">' + corner + '</span><span class="gc d">' + corner + '</span><img src="' + ph.src + '" alt="' + ph.alt + '" width="' + ph.w + '" height="' + ph.h + '" style="object-position:' + (pos || ph.pos) + '"' + (eager ? '' : ' loading="lazy"') + '><figcaption class="tag">' + I('leaf', 16, 1.6) + tag + '</figcaption></figure>';
     };
     var nav = [['s16-places', 'Locations'], ['s16-camps', 'Camps'], ['s16-care', 'Specialities'], ['s16-cst', 'About CST'], ['s16-fees', 'Fees'], ['s16-about', 'Narayni']];
     var link = function (n) { return '<a href="#' + n[0] + '">' + n[1] + '</a>'; };
@@ -375,7 +376,7 @@ window.STYLES[16] = {
       <div class="acts"><a class="btn sf" ${wa}>${I('whatsapp', 19)}Book a session</a><a class="btn ol" href="${C.tel}">${I('phone', 18)}${C.phone}</a></div>
       <div class="stats">${C.stats.map(function (s, i) { return (i ? '<i aria-hidden="true"></i>' : '') + '<div><b>' + s.v + '</b><span>' + s.l + '</span></div>'; }).join('')}</div>
     </div>
-    <div class="stage">${mandala()}${arch(p[3], true)}</div>
+    <div class="stage">${gilt(p[3], true, '50% 8%', 'Medicine-free · Non-invasive')}</div>
   </div>
 </section>
 
@@ -419,7 +420,7 @@ window.STYLES[16] = {
         <ul class="bens">${C.cst.benefits.map(function (b) { return '<li>' + b + '</li>'; }).join('')}</ul>
         <div class="chips">${C.cst.chips.map(function (c) { return '<span>' + c + '</span>'; }).join('')}</div>
       </div>
-      <div class="stage">${mandala()}${arch(p[4])}</div>
+      <div class="stage">${gilt(p[4], false, '', C.session.duration)}</div>
     </div>
     <div class="sys">${C.cst.systems.map(function (s, i) { return '<article class="dome"><span class="md">' + I(sysIc[i], 28, 1.5) + '</span><h3>' + s.t + '</h3><p>' + s.d + '</p></article>'; }).join('')}</div>
   </div>

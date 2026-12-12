@@ -324,7 +324,7 @@ window.STYLES[8] = {
       '<div><p class="label">The Experience</p><h2>A session with Narayni</h2><div class="orn left" aria-hidden="true"><i></i></div>' +
         '<p class="mt"><span class="dur">' + I('clock', 18) + C.session.duration + '</span></p>' +
         '<p>' + C.session.expect + '</p>' +
-        '<div class="tphoto"><img src="' + P[4].src + '" alt="' + P[4].alt + '" loading="lazy" width="683" height="1024" style="object-position:' + P[4].pos + '"></div></div>' +
+        '<div class="tphoto"><img src="' + P[2].src + '" alt="' + P[2].alt + '" loading="lazy" width="683" height="1024" style="object-position:62% 10%"></div></div>' +
       '<ol class="tl">' + tl.map(function (s, i) {
         return '<li><span class="nd">' + roman[i] + '</span><div><span class="k">' + s.k + '</span><h3>' + s.t + '</h3><p>' + s.d + '</p>' + (s.pr ? '<span class="pr">' + s.pr + '</span>' : '') + '</div></li>';
       }).join('') + '</ol>' +

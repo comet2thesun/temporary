@@ -489,7 +489,7 @@ window.STYLES[1] = {
     '</div></section>' +
 
         '<section class="sec about" id="s1-about"><div class="wrap ab-g">' +
-      '<div class="cap"><div class="ring"><div><img src="' + P[3].src + '" alt="' + P[3].alt + '" width="683" height="1024" style="object-position:' + P[3].pos + '" loading="lazy"></div></div></div>' +
+      '<div class="cap"><div class="ring"><div><img src="' + P[5].src + '" alt="' + P[5].alt + '" width="683" height="1024" style="object-position:' + P[5].pos + '" loading="lazy"></div></div></div>' +
       '<div><span class="kick">Meet Narayni</span><h2 class="h2">' + C.about.title + '</h2>' + dv('l') +
         '<p>' + C.about.bio + '</p>' +
         '<blockquote class="quote">' + C.about.quote + '</blockquote>' +
