@@ -36,7 +36,7 @@
                         gold: {
                             polished: '#D4AF37', /* Primary Metallic Gold */
                             light: '#F3E5AB',    /* Soft Gold Glow */
-                            dark: '#AA820A',     /* Deep Gold Accent */
+                            dark: '#7A5C0A',     /* Deep Gold Ink - readable on cream */
                             bronze: '#C59B27'
                         },
                         charcoal: {
@@ -68,7 +68,7 @@
 
         /* Gold Gradient Text */
         .text-gold-gradient {
-            background: linear-gradient(135deg, #D4AF37 0%, #AA820A 50%, #8A6508 100%);
+            background: linear-gradient(135deg, #9A7414 0%, #7A5C0A 50%, #5E4706 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -146,7 +146,8 @@
         }
         .diamond-divider span {
             padding: 0 12px;
-            color: #D4AF37;
+            color: #7A5C0A;
+            font-weight: 600;
             font-size: 0.75rem;
         }
 
@@ -231,6 +232,11 @@
             width: 100%;
             height: 100%;
         }
+        /* Readability: gold on light backgrounds uses a deep gold ink; gold on deep green uses a brighter gold */
+        .bg-cream-base .text-gold-polished, .bg-cream-light .text-gold-polished, .bg-cream-dark .text-gold-polished, .bg-white .text-gold-polished { color: #7A5C0A; }
+        .bg-teal-deep.text-gold-polished, .bg-teal-dark.text-gold-polished, .bg-teal-medium.text-gold-polished, .bg-teal-light.text-gold-polished,
+        .bg-teal-deep .text-gold-polished, .bg-teal-dark .text-gold-polished, .bg-teal-medium .text-gold-polished, .bg-teal-light .text-gold-polished { color: #F2D27A; }
+        .bg-teal-deep .text-gold-dark, .bg-teal-dark .text-gold-dark, .bg-teal-medium .text-gold-dark { color: #F2D27A; }
     </style>
 
 </head>
@@ -1233,7 +1239,7 @@
         </div>
         <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col">
             <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
-                <i class="fa-solid fa-person-dress"></i>
+                <i class="fa-solid fa-venus"></i>
             </div>
             <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="svc_women_work_title">Wellbeing for Women at the Workplace</h3>
             <p class="text-charcoal-soft text-xs leading-relaxed mt-2 flex-1" data-i18n="svc_women_work_desc">Sessions on health topics women at work often manage quietly, such as menstrual and hormonal health, pregnancy, returning to work and burnout.</p>
@@ -1272,7 +1278,7 @@
         </div>
         <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col">
             <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
-                <i class="fa-solid fa-person-praying"></i>
+                <i class="fa-solid fa-spa"></i>
             </div>
             <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="svc_yoga_title">Open-Ground Yoga Events</h3>
             <p class="text-charcoal-soft text-xs leading-relaxed mt-2 flex-1" data-i18n="svc_yoga_desc">Large outdoor yoga and wellbeing events for societies, organisations and public gatherings, planned with your team.</p>
@@ -1664,14 +1670,14 @@
         </div>
         <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300">
             <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
-                <i class="fa-solid fa-person-praying"></i>
+                <i class="fa-solid fa-spa"></i>
             </div>
             <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="collab_3_title">Yoga Studios & Wellness Centres</h3>
             <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="collab_3_desc">Guest sessions, pop-up clinics and joint workshops that add hands-on CST to your existing classes and retreats.</p>
         </div>
         <div class="bg-cream-light p-6 rounded-2xl border border-gold-polished/30 luxury-card-shadow hover:-translate-y-1 transition-all duration-300">
             <div class="w-12 h-12 rounded-xl bg-teal-deep text-gold-polished flex items-center justify-center text-xl mb-4 shadow-md">
-                <i class="fa-solid fa-person-pregnant"></i>
+                <i class="fa-solid fa-hand-holding-heart"></i>
             </div>
             <h3 class="font-serif-luxury text-xl font-bold text-teal-deep" data-i18n="collab_4_title">Mothers & Women's Groups</h3>
             <p class="text-charcoal-soft text-xs leading-relaxed mt-2" data-i18n="collab_4_desc">Prenatal and postnatal support sessions and talks for maternity centres, doulas, lactation consultants and women's communities.</p>
