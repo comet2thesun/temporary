@@ -226,7 +226,10 @@ a { color: inherit; }
 /* Responsive */
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 3rem; }
-  .hero-visual { height: 380px; }
+  /* Cards sit in a tidy grid instead of floating, so they never overlap */
+  .hero-visual { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .card-float { position: static; width: auto !important; animation: none; min-width: 0; }
+  .card-float p { overflow-wrap: anywhere; }
   .bento { grid-template-columns: 1fr 1fr; }
   .tile-lg { grid-row: auto; grid-column: span 2; }
   .plans, .flow { grid-template-columns: 1fr; }
@@ -253,8 +256,8 @@ a { color: inherit; }
   .row { grid-template-columns: 1fr; }
   .quick { flex-direction: column; border-radius: 18px; }
   .quick input { padding: 0.8rem 1rem; }
-  .hero-visual { height: 340px; }
-  .c1 { width: 170px; } .c2 { width: 190px; } .c3 { width: 210px; left: 0; } .c4 { width: 180px; right: 0; }
+  .card-float { padding: 0.9rem 1rem; }
+  .cf-text { font-size: 0.88rem; }
   .cf-big { font-size: 2rem; }
   .foot-cols { gap: 2.5rem; }
 }
