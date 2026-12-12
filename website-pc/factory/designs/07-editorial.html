@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 Editorial Magazine &middot; Pawan Computers</title>
+<meta name="description" content="Pawan Computers: on-site computer repair, AMC and computer parts installed and tested by a technician in Pune.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo-sm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+:root{--paper:#faf7f1;--ink:#151311;--mu:#5e574e;--red:#a4161a;--rule:#1513111f}
+body{font-family:"Newsreader",Georgia,serif;background:var(--paper);color:var(--ink);font-size:19px;line-height:1.6}
+.brand,h1,.sh,.pull p,.promises h3,.why h4{font-family:"Fraunces",Georgia,serif}
+.kicker,.dateline,.topbar,.sections,.byline,.pf-lbl,.small,.qr-tabs,.qr-foot,.qr-price,.ft{font-family:"Inter",system-ui,sans-serif}
+.wrap{width:min(100% - 32px,1080px);margin-inline:auto}
+.hd{border-bottom:3px double var(--ink);background:var(--paper)}
+.topbar{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:8px 0;border-bottom:1px solid var(--rule);text-transform:uppercase;letter-spacing:.06em}
+.topbar a{display:inline-flex;gap:6px;align-items:center;text-decoration:none;font-weight:700;white-space:nowrap}
+.mast{text-align:center;padding:18px 0 10px}
+.brand{display:block;text-decoration:none;font-weight:900;font-size:clamp(2rem,9.2vw,4.6rem);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.dateline{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-top:8px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}
+.sections{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:13px;font-weight:600;padding:10px 0}
+.sections a{text-decoration:none}.sections a:hover{color:var(--red)}
+.lead-story{padding:34px 0 10px;border-bottom:1px solid var(--rule)}
+.kicker{color:var(--red);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+h1{font-size:clamp(2rem,8.2vw,4rem);line-height:1.06;font-weight:800;letter-spacing:-.02em;margin-top:8px;max-width:22ch}
+.deck{font-size:1.18rem;color:var(--mu);font-style:italic;margin-top:12px;max-width:60ch}
+.byline{font-size:13px;color:var(--mu);margin:16px 0;padding-top:10px;border-top:1px solid var(--rule)}
+.byline a{color:var(--red);font-weight:700;text-decoration:none;white-space:nowrap}
+.cols p+p{margin-top:12px}
+@media(min-width:760px){.cols{column-count:2;column-gap:40px;column-rule:1px solid var(--rule)}.cols p+p{margin-top:0;text-indent:1.5em}}
+.dropcap::first-letter{float:left;font-family:"Fraunces",serif;font-weight:900;font-size:4.2em;line-height:.82;padding:6px 8px 0 0;color:var(--red)}
+.pull{margin:34px 0;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);padding:20px 0;text-align:center}
+.pull p{font-size:clamp(1.6rem,7vw,2.8rem);font-style:italic;font-weight:600;line-height:1.15}
+.sh{font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:14px}
+.promises ol{display:grid;gap:18px;counter-reset:p}
+.promises li{counter-increment:p;border-top:1px solid var(--rule);padding-top:12px}
+.promises li::before{content:"No. " counter(p);font-family:"Inter",sans-serif;font-size:12px;font-weight:700;color:var(--red);letter-spacing:.08em}
+.promises h3{font-size:1.35rem;line-height:1.2}.promises p{color:var(--mu)}
+@media(min-width:760px){.promises ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.spread{display:grid;gap:34px;margin-top:40px}@media(min-width:860px){.spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.desk{background:#fff;border:1px solid var(--ink);padding:18px}
+.small{font-size:14px;color:var(--mu)}.small a{color:var(--red);font-weight:600}
+.qr{margin:14px 0}
+.qr-tabs{border-bottom:1px solid var(--ink);gap:0}
+.qr-tabs button{border:0;background:transparent;padding:8px 0;font-weight:700;font-size:14px;letter-spacing:.06em;border-bottom:3px solid transparent;margin-bottom:-1px}
+.qr-tabs button[aria-pressed=true]{border-bottom-color:var(--red);color:var(--red)}
+.qr-item{padding:12px 0;border-bottom:1px solid var(--rule)}
+.qr-name{font-family:"Fraunces",serif;font-weight:700;font-size:1.1rem}.qr-spec{font-size:15px;color:var(--mu);font-style:italic}.qr-price{font-size:13px;font-weight:700}
+.qr-add{border:1px solid var(--ink);background:var(--paper);padding:6px 12px;font-family:"Inter",sans-serif;font-size:13px;font-weight:700}
+.qr-item.is-added .qr-add{background:var(--ink);color:var(--paper)}
+.qr-foot{padding-top:10px;font-size:13px}.qr-book{color:var(--red);font-weight:700}
+.svc ul{display:grid;gap:10px;margin-bottom:22px}.svc li{color:var(--mu)}.svc strong{color:var(--ink)}
+.why{margin-top:40px}.why ul{display:grid;gap:18px}@media(min-width:760px){.why ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.why h4{font-size:1.3rem;line-height:1.2}.why p{color:var(--mu)}
+.letters{margin:44px 0}
+.contact{font-weight:600;margin:14px 0;overflow-wrap:anywhere}.contact a{color:var(--red)}
+.letters .small{display:flex;flex-wrap:wrap;gap:4px 12px}
+.pf-lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.pf input,.pf select,.pf textarea{border:0;border-bottom:1px solid var(--ink);background:transparent;padding:8px 0;font-family:"Newsreader",serif;font-size:1.05rem;border-radius:0}
+.pf-submit{justify-self:start;border:0;background:var(--ink);color:var(--paper);padding:12px 22px;font-family:"Inter",sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+.ft{border-top:3px double var(--ink);padding:30px 0 20px;font-size:14px;color:var(--mu)}
+.ft-in{width:min(100% - 32px,1080px);margin:auto;display:grid;gap:18px}@media(min-width:800px){.ft-in{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ft-col{display:grid;gap:4px;align-content:start}.ft-name{font-family:"Fraunces",serif;font-weight:800;font-size:1.3rem;color:var(--ink)}.ft-h{text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--ink);font-size:12px}
+.ft-links{display:flex;flex-wrap:wrap;gap:4px 14px}.ft a{text-decoration:none}.ft a:hover{color:var(--red)}
+.ft-copy{width:min(100% - 32px,1080px);margin:22px auto 0;border-top:1px solid var(--rule);padding-top:12px}
+</style>
+</head>
+<body class="d07">
+
+<header class="hd">
+  <div class="topbar wrap"><span>Pune &middot; Mon-Sat 8-7</span><a href="tel:+917068504796"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> +91 70685 04796</a></div>
+  <div class="mast wrap"><a href="#top" class="brand">Pawan Computers</a><p class="dateline">The on-site computer service of Pune &middot; Est. 13+ years</p></div>
+  <nav class="sections wrap" aria-label="Sections"><a href="#lead">Front page</a><a href="#parts">Parts desk</a><a href="#services">Services</a><a href="#contact">Letters</a></nav>
+</header>
+<main id="top" class="wrap">
+  <article class="lead-story" id="lead">
+    <p class="kicker">Cover story</p>
+    <h1>The technician who brings the part, fits it and stays until it works.</h1>
+    <p class="deck">On-site computer repair, AMC for small businesses, and computer parts that a technician brings, installs and tests for you in Pune.</p>
+    <p class="byline">By the Pawan Computers desk &middot; <a data-book-parts href="../../v3/parts.html">Book Parts &rarr;</a></p>
+    <div class="cols">
+      <p class="dropcap">Most online orders end at your doorstep: a box, a rider and a return form if anything is wrong. Here the part comes with a technician. It is installed at your home or office, tested in your own system before anyone leaves, and if it turns out to be defective it is replaced free, with no return pickup and no refund wait.</p>
+      <p>For homes, that means repairs and upgrades without packing up a computer. For small businesses, an Annual Maintenance Contract (AMC) brings scheduled health checks, priority support and one predictable budget instead of a full-time IT department.</p>
+    </div>
+  </article>
+  <aside class="pull"><p>&ldquo;Not just delivery. Done for you.&rdquo;</p></aside>
+  <section class="promises"><h2 class="sh">Four promises</h2><ol><li><h3>A technician comes to you</h3><p>Your part arrives with a technician, not a delivery rider.</p></li><li><h3>Installed on-site</h3><p>Fitted and configured at your home or office.</p></li><li><h3>Tested before we leave</h3><p>Checked in your system so you know it works.</p></li><li><h3>Free replacement if defective</h3><p>No return pickups, no refund wait.</p></li></ol></section>
+  <div class="spread">
+    <section class="desk" id="parts"><h2 class="sh">The Parts Desk</h2><p class="small">Today&rsquo;s RAM. Add to your queue; a technician installs and tests it.</p><div class="qr " data-qr>
+  <div class="qr-tabs" data-qr-tabs role="group" aria-label="RAM type"><button type="button" data-gen="DDR3" aria-pressed="false">DDR3</button><button type="button" data-gen="DDR4" aria-pressed="true">DDR4</button><button type="button" data-gen="DDR5" aria-pressed="false">DDR5</button></div>
+  <ul class="qr-list" data-qr-list aria-live="polite"><li class="qr-item"><div class="qr-info"><span class="qr-name">RAM list</span><span class="qr-spec">Turn on JavaScript to add RAM here, or open Book Parts.</span></div></li></ul>
+  <div class="qr-foot"><span class="qr-q"><b data-qr-count>0</b> in your queue</span><a class="qr-book" data-book-parts href="../../v3/parts.html">Explore all parts <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+</div><p class="small">More on the full Book Parts page: SSD, HDD, UPS, monitors. <a href="../../v3/bulk.html">Bulk orders</a>.</p></section>
+    <section class="svc" id="services"><h2 class="sh">At home</h2><ul><li><strong>On-site convenience</strong> No need to pack up or unplug your computer. Troubleshooting is done right in your home or home office.</li><li><strong>Hardware repairs &amp; upgrades</strong> Fast diagnosis and replacement for slow hard drives (SSDs), laptop screens, faulty power supplies and RAM upgrades.</li><li><strong>Software &amp; security</strong> Virus and malware cleaning, clean OS installs (Windows/Mac), secure data recovery and Wi-Fi optimization.</li></ul><h2 class="sh">At the office</h2><ul><li><strong>Proactive IT management</strong> Scheduled monthly health checks to catch and fix problems before they cause downtime.</li><li><strong>Priority emergency support</strong> Contract-guaranteed fast response times for AMC clients.</li><li><strong>Network &amp; infrastructure</strong> Router/switch management, automated local/cloud backups, firewall rules and multi-system maintenance.</li><li><strong>Predictable budgeting</strong> Save the overhead of a full-time, in-house IT department.</li></ul></section>
+  </div>
+  <section class="why"><h2 class="sh">Why readers choose us</h2><ul><li><h4>13 years of expertise</h4><p>Over a decade of hands-on experience solving complex hardware failures, networking tangles and severe software crashes.</p></li><li><h4>Zero-hassle home visits</h4><p>Skip the trip to a repair shop. The technician brings the diagnostic tools and parts directly to you.</p></li><li><h4>Tailored for small firms</h4><p>AMCs aren&#x27;t just for big corporations. Streamlined IT packages for small business workflows and tight budgets.</p></li></ul></section>
+  <section class="letters" id="contact"><h2 class="sh">Letters to the desk</h2>
+    <div class="spread"><div><p class="deck">Write in with your problem. We reply on the number you leave, Mon - Sat, 8:00 AM - 7:00 PM.</p>
+      <p class="contact"><a href="tel:+917068504796">+91 70685 04796</a> &middot; <a href="https://wa.me/917068504796" target="_blank" rel="noopener">WhatsApp</a> &middot; <a href="mailto:info@pawancomputers.in">info@pawancomputers.in</a></p>
+      <p class="small">Classifieds &mdash; pay online: <a class="" href="https://rzp.io/rzp/pawancomputers-ent-cosnult" target="_blank" rel="noopener">Consultation (Enterprise)</a><a class="" href="https://rzp.io/rzp/pawancomputers-ind-consult" target="_blank" rel="noopener">Consultation (Individual)</a><a class="" href="https://rzp.io/rzp/pawancomputers-ITservices" target="_blank" rel="noopener">IT Services</a><a class="" href="https://razorpay.me/@pawancomputers3389" target="_blank" rel="noopener">Custom quote</a></p></div>
+      <form class="pf " action="https://docs.google.com/forms/d/e/1FAIpQLSeZJe6-HQXAj4sgO3qElsQk3kM-wOeH8IscqRSC6Ui_9nfHoA/formResponse" method="POST" onsubmit="return pcSubmit(event, this);">
+  <textarea id="entry_1054989882" name="entry.1054989882" style="display:none;" aria-hidden="true" tabindex="-1"></textarea>
+  <label class="pf-field"><span class="pf-lbl">Your name</span><input data-f="name" type="text" autocomplete="name" required></label>
+  <label class="pf-field"><span class="pf-lbl">Phone or email</span><input data-f="contact" type="text" inputmode="tel" autocomplete="tel" required></label>
+  <label class="pf-field"><span class="pf-lbl">What do you need?</span><select data-f="req" required>
+    <option value="" selected disabled>Choose one</option>
+    <option value="home">Home repair or support</option>
+    <option value="amc">AMC for my business</option>
+    <option value="other">Something else</option>
+  </select></label>
+  <label class="pf-field pf-wide"><span class="pf-lbl">Tell us the problem</span><textarea data-f="desc" rows="3" required></textarea></label>
+  <button type="submit" class="pf-submit">Post my letter</button>
+</form></div>
+  </section>
+</main>
+<footer class="ft">
+  <div class="ft-in">
+    <div class="ft-col"><p class="ft-name">Pawan Computers</p><p>On-site computer and IT support in Pune.</p><p>Mon - Sat, 8:00 AM - 7:00 PM</p></div>
+    <div class="ft-col"><p class="ft-h">Contact</p><p><a href="tel:+917068504796">+91 70685 04796</a></p><p><a href="https://wa.me/917068504796" target="_blank" rel="noopener">WhatsApp</a></p><p><a href="mailto:info@pawancomputers.in">info@pawancomputers.in</a></p></div>
+    <div class="ft-col"><p class="ft-h">Areas</p><p>PCMC, Loni Kalbhor, Hadapsar, Akurdi, Viman Nagar</p></div>
+    <div class="ft-col"><p class="ft-h">Follow</p><p class="ft-links"><a href="https://www.instagram.com/pawancomputerspune" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1PxbjmmfRo/" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@pawancomputerspune" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/pawan-computers-700138413" target="_blank" rel="noopener">LinkedIn</a></p><p class="ft-links"><a href="../../v3/shipping.html">Shipping</a><a href="../../v3/cancellations.html">Cancellations</a><a href="../../v3/privacy.html">Privacy</a><a href="../../v3/tnc.html">Terms</a></p></div>
+  </div>
+  <p class="ft-copy">&copy; <span data-year>2026</span> Pawan Computers. All rights reserved.</p>
+</footer>
+<script src="shared.js"></script>
+</body>
+</html>

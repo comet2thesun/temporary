@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Style Factory &middot; Pawan Computers</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="designs/logo-sm.png">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2a2a2e;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;display:flex;flex-direction:column}
+.rib{flex:none;height:44px;display:flex;align-items:stretch;background:#111;border-bottom:1px solid #333;user-select:none;-webkit-user-select:none;touch-action:pan-y;padding-top:env(safe-area-inset-top)}
+.rib button,.rib a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;display:grid;place-items:center;text-decoration:none}
+.arrow{flex:none;width:48px;font-size:22px;line-height:1}
+.arrow:hover,.tool:hover{background:#222}
+.arrow:active{background:#333}
+.pick{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;border-inline:1px solid #2a2a2a}
+.pick .num{font-variant-numeric:tabular-nums;font-weight:700;background:#fff;color:#111;border-radius:4px;padding:1px 6px;font-size:12px}
+.pick .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pick .of{color:#9a9aa0;font-size:12px;white-space:nowrap}
+.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.pick:focus-within{outline:2px solid #4c9aff;outline-offset:-2px}
+.tool{display:none!important;flex:none;width:44px;border-left:1px solid #2a2a2a}
+.tool svg{width:18px;height:18px}
+.tool[aria-pressed=true]{background:#2b4a7a}
+@media(min-width:720px){.tool{display:grid!important}}
+.stage{flex:1 1 auto;min-height:0;display:flex;justify-content:center}
+iframe{border:0;width:100%;height:100%;background:#fff;display:block}
+.stage.phone{padding:16px 0;overflow:auto}
+.stage.phone iframe{width:390px;height:844px;max-height:100%;border-radius:28px;box-shadow:0 0 0 10px #000,0 20px 50px rgba(0,0,0,.5)}
+.hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(17,17,17,.9);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap}
+.hint.show{opacity:1}
+</style>
+</head>
+<body>
+<header class="rib" id="rib">
+  <button class="arrow" id="prev" type="button" aria-label="Previous style">&#8249;</button>
+  <label class="pick" title="Choose a style">
+    <span class="num" id="num">01</span><span class="nm" id="nm">Style</span><span class="of" id="of">/ 12 &#9662;</span>
+    <select id="sel" aria-label="Choose a style">
+        <option value="01-brutalist">01 &middot; Flat Brutalist</option>
+        <option value="02-swiss-minimal">02 &middot; Swiss Minimal</option>
+        <option value="03-dark-neon">03 &middot; Dark Neon Tech</option>
+        <option value="04-product-showcase">04 &middot; Product Showcase</option>
+        <option value="05-local-shop">05 &middot; Local Shop Warm</option>
+        <option value="06-bento-grid">06 &middot; Bento Grid</option>
+        <option value="07-editorial">07 &middot; Editorial Magazine</option>
+        <option value="08-retro-terminal">08 &middot; Retro Terminal</option>
+        <option value="09-glass">09 &middot; Glass Frosted</option>
+        <option value="10-big-type-poster">10 &middot; Big-Type Poster</option>
+        <option value="11-ecommerce">11 &middot; E-commerce Listing</option>
+        <option value="12-corporate">12 &middot; Corporate B2B</option>
+    </select>
+  </label>
+  <button class="tool" id="width" type="button" aria-pressed="false" aria-label="Preview at phone width" title="Phone width"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></button>
+  <a class="tool" id="open" href="designs/01-brutalist.html" target="_blank" rel="noopener" aria-label="Open this style on its own" title="Open on its own"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></svg></a>
+  <button class="arrow" id="next" type="button" aria-label="Next style">&#8250;</button>
+</header>
+<div class="stage" id="stage"><iframe id="view" title="Style preview" src="designs/01-brutalist.html"></iframe></div>
+<div class="hint" id="hint">Swipe the bar or use &larr; &rarr; keys</div>
+<script>
+(function () {
+  'use strict';
+  var D = [{"n": "01", "name": "Flat Brutalist", "file": "01-brutalist.html", "slug": "brutalist"}, {"n": "02", "name": "Swiss Minimal", "file": "02-swiss-minimal.html", "slug": "swiss-minimal"}, {"n": "03", "name": "Dark Neon Tech", "file": "03-dark-neon.html", "slug": "dark-neon"}, {"n": "04", "name": "Product Showcase", "file": "04-product-showcase.html", "slug": "product-showcase"}, {"n": "05", "name": "Local Shop Warm", "file": "05-local-shop.html", "slug": "local-shop"}, {"n": "06", "name": "Bento Grid", "file": "06-bento-grid.html", "slug": "bento-grid"}, {"n": "07", "name": "Editorial Magazine", "file": "07-editorial.html", "slug": "editorial"}, {"n": "08", "name": "Retro Terminal", "file": "08-retro-terminal.html", "slug": "retro-terminal"}, {"n": "09", "name": "Glass Frosted", "file": "09-glass.html", "slug": "glass"}, {"n": "10", "name": "Big-Type Poster", "file": "10-big-type-poster.html", "slug": "big-type-poster"}, {"n": "11", "name": "E-commerce Listing", "file": "11-ecommerce.html", "slug": "ecommerce"}, {"n": "12", "name": "Corporate B2B", "file": "12-corporate.html", "slug": "corporate"}];
+  var i = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var view = $('view'), sel = $('sel');
+
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (!h) return 0;
+    for (var k = 0; k < D.length; k++) {
+      if (h === D[k].n + '-' + D[k].slug || h === D[k].n || h === D[k].slug) return k;
+    }
+    return 0;
+  }
+  function show(k, push) {
+    i = (k + D.length) % D.length;
+    var d = D[i];
+    $('num').textContent = d.n;
+    $('nm').textContent = d.name;
+    $('of').textContent = '/ ' + D.length + ' ▾';
+    sel.value = d.n + '-' + d.slug;
+    $('open').href = 'designs/' + d.file;
+    var src = 'designs/' + d.file;
+    if (view.getAttribute('src') !== src) view.setAttribute('src', src);
+    document.title = d.n + ' ' + d.name + ' · Style Factory';
+    var h = '#' + d.n + '-' + d.slug;
+    if (location.hash !== h) {
+      if (push) history.pushState(null, '', h); else history.replaceState(null, '', h);
+    }
+    try { localStorage.setItem('pc-factory-last', h); } catch (e) {}
+  }
+  $('prev').addEventListener('click', function () { show(i - 1, true); });
+  $('next').addEventListener('click', function () { show(i + 1, true); });
+  sel.addEventListener('change', function () {
+    for (var k = 0; k < D.length; k++) if (D[k].n + '-' + D[k].slug === sel.value) show(k, true);
+  });
+  window.addEventListener('popstate', function () { show(fromHash(), false); });
+  window.addEventListener('hashchange', function () { show(fromHash(), false); });
+
+  $('width').addEventListener('click', function () {
+    var on = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', String(on));
+    $('stage').classList.toggle('phone', on);
+  });
+
+  /* Arrow keys, on this page and inside the preview */
+  function onKey(e) {
+    var t = e.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1, true); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1, true); }
+  }
+  document.addEventListener('keydown', onKey);
+  view.addEventListener('load', function () {
+    try { view.contentWindow.document.addEventListener('keydown', onKey); } catch (e) { /* not same origin */ }
+  });
+
+  /* Swipe left or right on the ribbon */
+  var sx = null, sy = null;
+  $('rib').addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  $('rib').addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(dx < 0 ? i + 1 : i - 1, true);
+  });
+
+  var start = location.hash ? fromHash() : (function () {
+    try { var h = localStorage.getItem('pc-factory-last'); if (h) { location.hash = h; return fromHash(); } } catch (e) {}
+    return 0;
+  })();
+  show(start, false);
+
+  var hint = $('hint');
+  try { if (!localStorage.getItem('pc-factory-hint')) { hint.classList.add('show'); setTimeout(function () { hint.classList.remove('show'); }, 3200); localStorage.setItem('pc-factory-hint', '1'); } } catch (e) {}
+})();
+</script>
+</body>
+</html>
