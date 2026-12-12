@@ -34,10 +34,10 @@
                             dark: '#EDE4D1'      /* Cream Shadow/Border */
                         },
                         gold: {
-                            polished: '#D3A169', /* Primary Metallic Gold */
-                            light: '#E6B57D',    /* Soft Gold Glow */
-                            dark: '#956537',     /* Deep Gold Accent */
-                            bronze: '#B8854F'
+                            polished: '#D4AF37', /* Primary Metallic Gold */
+                            light: '#F3E5AB',    /* Soft Gold Glow */
+                            dark: '#AA820A',     /* Deep Gold Accent */
+                            bronze: '#C59B27'
                         },
                         charcoal: {
                             soft: '#203B32',     /* Softened Charcoal for Body Text */
@@ -54,6 +54,8 @@
     </script>
 
     <style>
+        /* Slightly larger base text for readability */
+        html { font-size: 110%; }
         /* Custom Luxury Styling & Texture Effects derived from Reference Design */
         body {
             background-color: #16362D;
@@ -68,33 +70,33 @@
 
         /* Gold Gradient Text */
         .text-gold-gradient {
-            background: linear-gradient(135deg, #D3A169 0%, #956537 50%, #7A5230 100%);
+            background: linear-gradient(135deg, #D4AF37 0%, #AA820A 50%, #8A6508 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         /* Gold Metallic Border Gradient */
         .border-gold-gradient {
-            border-image: linear-gradient(135deg, #E6B57D, #D3A169, #956537) 1;
+            border-image: linear-gradient(135deg, #F3E5AB, #D4AF37, #AA820A) 1;
         }
 
         /* Gold Metallic Button Styling */
         .btn-gold {
-            background: linear-gradient(135deg, #D3A169 0%, #B8854F 50%, #956537 100%);
+            background: linear-gradient(135deg, #D4AF37 0%, #C59B27 50%, #AA820A 100%);
             color: #16362D;
             font-weight: 600;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 15px rgba(211, 161, 105, 0.25);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
         }
         .btn-gold:hover {
-            background: linear-gradient(135deg, #E6B57D 0%, #D3A169 50%, #B8854F 100%);
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #C59B27 100%);
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(211, 161, 105, 0.4);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
         }
 
         /* Vintage Champagne Organic Card Shadow */
         .luxury-card-shadow {
-            box-shadow: 0 10px 30px -5px rgba(22, 54, 45, 0.08), 0 0 0 1px rgba(211, 161, 105, 0.25);
+            box-shadow: 0 10px 30px -5px rgba(22, 54, 45, 0.08), 0 0 0 1px rgba(212, 175, 55, 0.25);
         }
 
         .testimonial-badge {
@@ -109,7 +111,7 @@
 
         /* Gold Leaf Dotted Pattern Background simulation */
         .bg-dots-pattern {
-            background-image: radial-gradient(#D3A169 1px, transparent 1px);
+            background-image: radial-gradient(#D4AF37 1px, transparent 1px);
             background-size: 18px 18px;
             opacity: 0.12;
         }
@@ -142,22 +144,22 @@
             content: '';
             flex: 1;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(211, 161, 105, 0.6), transparent);
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6), transparent);
         }
         .diamond-divider span {
             padding: 0 12px;
-            color: #D3A169;
+            color: #D4AF37;
             font-size: 0.75rem;
         }
 
         /* Gold Frame Trim Glow */
         .gold-glow-border {
-            box-shadow: inset 0 0 0 1px rgba(211, 161, 105, 0.4), 0 0 25px rgba(211, 161, 105, 0.15);
+            box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.4), 0 0 25px rgba(212, 175, 55, 0.15);
         }
 
         /* Swiper Custom Pagination & Navigation */
         .swiper-pagination-bullet {
-            background: #D3A169 !important;
+            background: #D4AF37 !important;
             opacity: 0.5;
         }
         .swiper-pagination-bullet-active {
@@ -168,18 +170,18 @@
         .swiper-button-next, .swiper-button-prev {
             position: static !important;
             margin-top: 0 !important;
-            color: #D3A169 !important;
+            color: #D4AF37 !important;
             background: rgba(22, 54, 45, 0.8);
             width: 44px;
             height: 44px;
             flex: 0 0 44px;
             border-radius: 50%;
-            border: 1px solid rgba(211, 161, 105, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.4);
             backdrop-blur: 4px;
             transition: all 0.3s ease;
         }
         .swiper-button-next:hover, .swiper-button-prev:hover {
-            background: #D3A169;
+            background: #D4AF37;
             color: #16362D !important;
         }
         .swiper-button-next:after, .swiper-button-prev:after {
@@ -242,8 +244,8 @@
     <div class="fixed top-0 left-0 w-48 sm:w-80 h-48 sm:h-80 pointer-events-none z-10 opacity-90">
         <svg viewBox="0 0 200 200" class="w-full h-full text-teal-deep">
             <path fill="currentColor" d="M0,0 L120,0 C80,40 100,100 0,140 Z" />
-            <path fill="none" stroke="#D3A169" stroke-width="2.5" d="M120,0 C80,40 100,100 0,140" />
-            <path fill="none" stroke="#E6B57D" stroke-width="0.8" opacity="0.6" d="M122,0 C82,40 102,100 0,142" />
+            <path fill="none" stroke="#D4AF37" stroke-width="2.5" d="M120,0 C80,40 100,100 0,140" />
+            <path fill="none" stroke="#F3E5AB" stroke-width="0.8" opacity="0.6" d="M122,0 C82,40 102,100 0,142" />
         </svg>
     </div>
 
@@ -343,8 +345,8 @@
             <!-- CTA Buttons -->
             <div class="flex flex-wrap items-center gap-4 pt-2">
                 <button onclick="switchPage('about')" class="btn-gold px-7 py-3.5 rounded-xl text-sm font-semibold tracking-wider flex items-center gap-3">
-                    <span style="color: #ffffff;" data-i18n="learn_more_us">Learn more about us</span>
-                    <i class="fa-solid fa-arrow-right text-xs" style="color: #ffffff;"></i>
+                    <span style="color: #16362D;" data-i18n="learn_more_us">Learn more about us</span>
+                    <i class="fa-solid fa-arrow-right text-xs" style="color: #16362D;"></i>
                 </button>
                 <button onclick="switchPage('impact')" class="px-6 py-3.5 rounded-xl bg-teal-deep text-cream-base hover:bg-teal-dark transition-all text-sm font-medium border border-gold-polished/30 flex items-center gap-2">
                     <i class="fa-solid fa-comments text-gold-polished"></i>
@@ -383,12 +385,12 @@
                             <defs>
                                 <radialGradient id="handsGlowGrad" cx="50%" cy="50%" r="50%">
                                     <stop offset="0%" stop-color="#FFF8DC" stop-opacity="0.45"/>
-                                    <stop offset="35%" stop-color="#E6B57D" stop-opacity="0.18"/>
-                                    <stop offset="100%" stop-color="#D3A169" stop-opacity="0"/>
+                                    <stop offset="35%" stop-color="#F3E5AB" stop-opacity="0.18"/>
+                                    <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
                                 </radialGradient>
                             </defs>
                             <circle cx="20" cy="20" r="14" fill="url(#handsGlowGrad)"/>
-                            <path d="M20 11 L21.5 18.5 L29 20 L21.5 21.5 L20 29 L18.5 21.5 L11 20 L18.5 18.5 Z" fill="#E6B57D" fill-opacity="0.8"/>
+                            <path d="M20 11 L21.5 18.5 L29 20 L21.5 21.5 L20 29 L18.5 21.5 L11 20 L18.5 18.5 Z" fill="#F3E5AB" fill-opacity="0.8"/>
                             <circle cx="20" cy="20" r="1.3" fill="#FFF8DC" fill-opacity="0.85"/>
                         </svg>
                         <i class="fa-solid fa-hands-holding text-4xl relative mt-4"></i>
