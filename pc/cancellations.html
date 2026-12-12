@@ -292,21 +292,30 @@
         }
     
         /* --- NAV MENU (added) --- */
-        nav { flex-wrap: wrap; gap: 12px; }
+        nav { flex-wrap: wrap; gap: 12px 20px; }
         .nav-home { text-decoration: none; color: inherit; }
-        .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+        .nav-links { display: flex; gap: 8px; align-items: stretch; }
         .nav-links a {
-            color: #fff; text-decoration: none; font-weight: bold; font-size: 0.85rem;
-            text-transform: uppercase; letter-spacing: 1px; padding: 6px 12px;
-            border: 2px solid transparent; transition: all 0.2s ease;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            min-width: 120px; height: 42px; padding: 0 14px;
+            color: #fff; text-decoration: none; font-weight: bold; font-size: 0.82rem;
+            text-transform: uppercase; letter-spacing: 1px; line-height: 1.1;
+            border: 2px solid #444; background: #111; transition: all 0.2s ease;
         }
         .nav-links a:hover { border-color: #ffaa00; color: #ffaa00; }
-        .nav-links a.active { background: #0078d4; border-color: #0078d4; color: #fff; }
-        .nav-links a.nav-cta { background: #ffaa00; color: #111; box-shadow: 3px 3px 0px #0078d4; }
-        .nav-links a.nav-cta:hover { background: #fff; color: #111; border-color: #fff; }
+        .nav-links a.nav-cta { background: #ffaa00; border-color: #ffaa00; color: #111; }
+        .nav-links a.nav-cta:hover { background: #fff; border-color: #fff; color: #111; }
+        .nav-links a.active, .nav-links a.active:hover { background: #0078d4; border-color: #0078d4; color: #fff; }
         @media (max-width: 900px) {
-            .nav-links { order: 3; width: 100%; }
-            .nav-badge { font-size: 0.75rem; }
+            nav { padding: 1rem 4%; }
+            .nav-badge { display: none; }
+            .nav-links { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+            .nav-links a { min-width: 0; height: 40px; padding: 0 4px; font-size: 0.7rem; letter-spacing: 0.5px; }
+        }
+        @media (max-width: 600px) {
+            .card { padding: 22px !important; box-shadow: 6px 6px 0px #111 !important; }
+            section { padding: 50px 4%; }
+            .grid-2 { grid-template-columns: 1fr !important; }
         }
     </style>
 </head>
