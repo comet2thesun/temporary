@@ -146,7 +146,7 @@
             height: 1px;
             background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6), transparent);
         }
-        .diamond-divider span {
+        .diamond-divider > span {
             padding: 0 12px;
             color: #D4AF37;
             font-size: 0.75rem;
@@ -311,7 +311,7 @@
             
             <!-- Top Elegant Gold Ornament Accent -->
             <div class="diamond-divider max-w-md mx-auto my-0 mb-6 px-2">
-                <span class="text-[10px] sm:text-xs">◆ &nbsp; 100-YEAR OLD • SCIENTIFIC • NON-INVASIVE &nbsp; ◆</span>
+                <span class="text-[10px] sm:text-xs inline-flex items-center justify-center gap-2 text-center"><span aria-hidden="true" class="shrink-0">◆</span><span>100-YEAR OLD • SCIENTIFIC • NON-INVASIVE</span><span aria-hidden="true" class="shrink-0">◆</span></span>
             </div>
 
             <!-- PAGE 1: HOME PAGE -->
@@ -555,11 +555,11 @@
                             </div>
                             <div class="pt-3 border-t border-gold-polished/30 space-y-3">
                                 <p class="text-[11px] font-semibold text-gold-light uppercase tracking-widest" data-i18n="benefits_more">Clients Also Notice</p>
-                                <div class="flex flex-wrap gap-2 text-[11px]">
-                                    <span class="px-3 py-1 rounded-full border border-gold-polished/40 text-gold-light"><i class="fa-solid fa-moon mr-1"></i><span data-i18n="benefit_chip_1">Deeper sleep</span></span>
-                                    <span class="px-3 py-1 rounded-full border border-gold-polished/40 text-gold-light"><i class="fa-solid fa-leaf mr-1"></i><span data-i18n="benefit_chip_2">Calmer mind</span></span>
-                                    <span class="px-3 py-1 rounded-full border border-gold-polished/40 text-gold-light"><i class="fa-solid fa-seedling mr-1"></i><span data-i18n="benefit_chip_3">Easier digestion</span></span>
-                                    <span class="px-3 py-1 rounded-full border border-gold-polished/40 text-gold-light"><i class="fa-solid fa-battery-full mr-1"></i><span data-i18n="benefit_chip_4">More energy</span></span>
+                                <div class="grid grid-cols-2 gap-2 text-[11px]">
+                                    <span class="flex items-center justify-center whitespace-nowrap px-2 py-1.5 rounded-full border border-gold-polished/40 text-gold-light"><i class="fa-solid fa-moon mr-1"></i><span data-i18n="benefit_chip_1">Deeper sleep</span></span>
+                                    <span class="flex items-center justify-center whitespace-nowrap px-2 py-1.5 rounded-full border border-gold-polished/40 text-gold-light"><i class="fa-solid fa-leaf mr-1"></i><span data-i18n="benefit_chip_2">Calmer mind</span></span>
+                                    <span class="flex items-center justify-center whitespace-nowrap px-2 py-1.5 rounded-full border border-gold-polished/40 text-gold-light"><i class="fa-solid fa-seedling mr-1"></i><span data-i18n="benefit_chip_3">Easier digestion</span></span>
+                                    <span class="flex items-center justify-center whitespace-nowrap px-2 py-1.5 rounded-full border border-gold-polished/40 text-gold-light"><i class="fa-solid fa-battery-full mr-1"></i><span data-i18n="benefit_chip_4">More energy</span></span>
                                 </div>
                             </div>
                             <div class="bg-gold-polished/15 rounded-xl p-4 border border-gold-polished/30">
