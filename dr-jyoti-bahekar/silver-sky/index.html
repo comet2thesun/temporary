@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Jyoti Bahekar silver sky</title>
+<meta name="claude:search" content="Homepage prototype for a small Ayurveda practice offering consultations, Meru Chikitsa and Panchakarma. Visitors switch between light and dark themes, read about each therapy, ask a question, request a booking with session type, date and time, and partners send a collaboration enquiry; forms show an on-page confirmation. Light silver and white design with pastel sky blue and fine gold accents, showing a white lotus on a still lake at sunrise.">
+<script>{var t='light';try{if(localStorage.getItem('jb-theme')==='dark')t='dark'}catch(e){}document.documentElement.dataset.theme=t}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap">
+<style>
+/* VOICE serene, light and refined; calm clarity rather than tradition
+   IDEA a silver-framed morning mirror: a round window onto a still lake at sunrise
+   PICTURE a white lotus on silver water under a pale sky blue dawn, gold only in the small sun and the lotus heart
+   COLOUR about 80% white and silver greys, 15% pastel sky blue for actions and the booking band, 5% gold for fine accents
+   TYPE Marcellus display + Mulish text
+   LAYOUT laptop: title left, round picture right on a soft sky glow; phone: title, picture, actions */
+:root{color-scheme:light dark;
+--display:"Marcellus",Georgia,serif;--body:"Mulish",system-ui,sans-serif;--dw:400;--h1max:3.8rem;--h2max:2.7rem;--h3:1.45rem;
+--r:22px;--ri:12px;--rb:999px;
+--bg:light-dark(#f7f8fa,#13171c);--ink:light-dark(#1f2630,#e8ecf1);--muted:light-dark(#596371,#a4aebb);
+--brand:light-dark(#a9d4f1,#9fcdee);--brand2:light-dark(#92c7ec,#b7dcf5);--on-brand:light-dark(#0f2a40,#0c1d2b);
+--accent:light-dark(#c39a3e,#d6b462);--soft:light-dark(#eceff3,#1c2229);--card:light-dark(#ffffff,#191e24);
+--field:light-dark(#ffffff,#13171c);--fline:light-dark(#cdd4dc,#3a434e);--line:light-dark(#e1e5ea,#262d35);
+--pick:light-dark(#e4f2fc,#1e3142);--ring:light-dark(#a9d4f166,#9fcdee40);--focus:light-dark(#4f93c4,#9fcdee);--link:light-dark(#2c6c99,#a9d6f5);
+--navbg:light-dark(#f7f8faeb,#13171ceb);--sky:light-dark(#e3f1fb,#172633);
+--fbg:light-dark(#e7ebf0,#0e1115);--fink:light-dark(#1f2630,#e8ecf1);--fmuted:light-dark(#596371,#98a2ae);--fline2:light-dark(#d2d8df,#252c34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.08;letter-spacing:-.01em;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,4.8vw,var(--h1max))}
+h2{font-size:clamp(1.85rem,3.2vw,var(--h2max))}
+h3{font-size:var(--h3)}
+p{margin:0 0 1em}
+a{color:inherit}
+svg{display:block;max-width:100%}
+.nw{white-space:nowrap}
+.band{padding-block:clamp(52px,7vw,100px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:20;background:var(--card);padding:10px 14px;border-radius:8px}
+.skip:focus{left:16px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.nav{position:sticky;top:0;z-index:10;background:var(--navbg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.nav-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:var(--dw);font-size:1.35rem;line-height:1.05}
+.brand small{display:block;font:400 .8rem/1.3 var(--body);color:var(--muted);letter-spacing:0}
+.logo{width:40px;height:40px;flex:none}
+.lg-bg{fill:var(--brand)}
+.lg-lf{fill:var(--on-brand);stroke:var(--on-brand);stroke-width:1.6;stroke-linecap:round}
+.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:10px 13px;border-radius:999px;font-size:.96rem}
+.links a:hover{background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:var(--rb);font:600 1rem/1.1 var(--body);text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--brand);color:var(--on-brand)}
+.btn-main:hover{background:var(--brand2)}
+.btn-ghost{background:transparent;border-color:currentColor;color:inherit}
+.btn-ghost:hover{background:var(--soft)}
+.mode{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--fline);background:transparent;color:inherit;cursor:pointer;padding:0}
+.mode:hover{background:var(--soft)}
+.mode svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mode .i-sun{display:none}
+.nav-cta .short{display:none}
+.links.fade{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+.mode[data-now=dark] .i-sun{display:block}
+.mode[data-now=dark] .i-moon{display:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center}
+.lead{font-size:1.18rem;color:var(--muted);max-width:33em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 28px}
+.facts{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:.95rem}
+.facts li{display:flex;align-items:center;gap:9px}
+.facts li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 48px;margin-bottom:40px}
+.sec-head h2{margin:0}
+.sec-head p{margin:0;max-width:30em;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:24px}
+.th{display:flex;flex-direction:column}
+.th>p{flex:1}
+.ic{width:60px;height:60px;display:grid;place-items:center;margin-bottom:20px}
+.ic svg{width:34px;height:34px}
+.th dl{margin:0 0 20px;display:grid;gap:12px;font-size:.95rem}
+.th dt{font-weight:700;font-size:.85rem;color:var(--muted)}
+.th dd{margin:0}
+.more{font-weight:700;color:var(--link);text-underline-offset:4px;align-self:start;padding:6px 0}
+.about-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,6vw,88px);align-items:center}
+.portrait svg{width:100%;max-width:340px;margin-inline:auto}
+.pt-t{font:var(--dw) 76px var(--display);fill:var(--on-brand)}
+.values{list-style:none;padding:0;margin:24px 0;display:grid;gap:14px}
+.values li{padding-left:28px;position:relative}
+.values li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:8px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.small{font-size:.9rem;color:var(--muted);margin:0}
+.book-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.book-aside{position:sticky;top:100px}
+.next{list-style:none;padding:0;margin:28px 0;display:grid;gap:16px}
+.next li{padding-left:22px;border-left:2px solid var(--accent)}
+.next strong{display:block}
+.panel{background:var(--card);color:var(--ink);border-radius:var(--r);padding:clamp(22px,3.6vw,44px);border:1px solid var(--line)}
+.panel h2{font-size:clamp(1.7rem,2.6vw,2.1rem)}
+.intro{color:var(--muted)}
+form{display:grid;gap:20px}
+form[hidden],.conf[hidden]{display:none}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend,.f>span{display:block;font-weight:600;font-size:.96rem;margin-bottom:8px;padding:0}
+.f em,legend em{font-style:normal;font-weight:400;color:var(--muted)}
+.f{display:block}
+input,select,textarea{width:100%;font:16px/1.4 var(--body);color:var(--ink);background:var(--field);border:1.5px solid var(--fline);border-radius:var(--ri);padding:12px 14px;min-height:50px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+textarea{resize:vertical;min-height:96px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--ring)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:20px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:10px}
+.opt,.pills label{position:relative;cursor:pointer}
+.opt input,.pills input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;min-height:0;cursor:pointer}
+.opt span{display:block;height:100%;border:1.5px solid var(--fline);border-radius:var(--ri);padding:12px 14px;background:var(--field);transition:border-color .15s,background .15s}
+.opt b{display:block;font-weight:600}
+.opt i{font-style:normal;color:var(--muted);font-size:.9rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1.5px solid var(--fline);border-radius:999px;background:var(--field);white-space:nowrap;transition:border-color .15s,background .15s}
+.opt input:checked+span,.pills input:checked+span{border-color:var(--brand);background:var(--pick);box-shadow:inset 0 0 0 1px var(--brand)}
+.pills input:disabled+span{opacity:.45;text-decoration:line-through}
+.pills input:disabled{cursor:not-allowed}
+.opt input:focus-visible+span,.pills input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.hint{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
+.check{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--brand);flex:none}
+.submit{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.conf{padding:8px 0}
+.conf:focus{outline:none}
+.tick svg{width:56px;height:56px;margin-bottom:16px}
+.tick circle{fill:var(--pick);stroke:var(--brand);stroke-width:2}
+.tick path{fill:none;stroke:var(--brand);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.conf p[data-msg]{font-size:1.08rem}
+.conf .btn{margin-top:20px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.ways{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px}
+.ways li{background:var(--soft);border-radius:999px;padding:6px 14px;font-size:.9rem}
+.foot{background:var(--fbg);color:var(--fink);padding-block:56px 28px}
+.foot .brand small,.foot .fine,.foot .note{color:var(--fmuted)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+.foot h3{font-size:1.15rem}
+.foot p{margin:0 0 .7em}
+.fine{margin-top:16px!important;font-size:.92rem;max-width:30em}
+.note{font-size:.85rem;margin-top:36px!important;padding-top:18px;border-top:1px solid var(--fline2)}
+@media(max-width:900px){.book-grid,.about-grid,.duo{grid-template-columns:minmax(0,1fr)}.book-aside{position:static}.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot-grid>div:first-child{grid-column:1/-1}.portrait svg{max-width:260px}}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){html{scroll-padding-top:112px}.nav-in{gap:4px 8px;padding-block:8px 2px;min-height:0}.brand{font-size:1.1rem;gap:8px;white-space:nowrap}.logo{width:34px;height:34px}.brand small{display:none}.mode{margin-left:auto;width:42px;height:42px}.nav-cta{min-height:42px;padding:0 16px;font-size:.95rem}.nav-cta .long{display:none}.nav-cta .short{display:inline}.links{order:3;width:calc(100% + 16px);margin:0 -8px;justify-content:space-between}.links a{padding:9px 8px;font-size:.93rem}}
+@media(max-width:360px){.logo{display:none}.brand{font-size:1.02rem}.nav-cta{padding:0 12px}}
+@media(max-width:560px){body{font-size:16px}.foot-grid{grid-template-columns:minmax(0,1fr)}.actions .btn{flex:1 1 auto}.lead{font-size:1.08rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+
+h1,h2,h3{letter-spacing:0}
+.lg-bg{fill:light-dark(#dfe4ea,#2a323b)}.lg-lf{fill:var(--accent);stroke:var(--accent)}
+.btn-main{border-color:light-dark(#8cc2e8,#9fcdee)}
+.hero{background:radial-gradient(circle at 82% 30%,var(--sky),transparent 58%),linear-gradient(180deg,var(--bg),light-dark(#eef1f4,#161b21))}
+.hero-art{justify-self:end;width:min(100%,440px)}
+.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 22px 40px light-dark(#5c708a30,#00000070))}
+.ring-s{fill:light-dark(#e6eaef,#232a32);stroke:light-dark(#cfd6de,#39424c);stroke-width:1.5}
+.ring-g{fill:none;stroke:var(--accent);stroke-width:1.6}
+.k1{stop-color:light-dark(#b9ddf5,#2a4a66)}.k2{stop-color:light-dark(#f2f8fc,#8aa4bb)}
+.w1{stop-color:light-dark(#dcebf6,#4a6378)}.w2{stop-color:light-dark(#c3d6e5,#22323f)}
+.sun4{fill:light-dark(#e1bd63,#ecc96e)}.glow4{fill:light-dark(#f6e6b8,#ecc96e);opacity:.45}
+.m1{fill:light-dark(#d7dde4,#55687a)}.m2{fill:light-dark(#bfc8d2,#3d4f60)}.m2l{fill:none;stroke:light-dark(#f4f6f8,#7d93a6);stroke-width:1.5}
+.refl{stroke:light-dark(#e1bd63,#ecc96e);stroke-width:2.5;stroke-linecap:round;opacity:.8}
+.rp{stroke:light-dark(#ffffff,#8ea5b8);stroke-width:2;stroke-linecap:round;opacity:.8}
+.pad{fill:light-dark(#b2c3d1,#3d5163)}
+.shd4{fill:light-dark(#8fa5b833,#00000055)}
+.rip{fill:none;stroke:light-dark(#ffffff,#9db3c6);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:rip 6s ease-out infinite}
+@keyframes rip{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.q1{stop-color:light-dark(#cfd7e0,#9aabbb)}.q2{stop-color:light-dark(#ffffff,#f1f5f9)}
+.pb{fill:light-dark(#dde3ea,#b6c3d0);stroke:light-dark(#b7c1cc,#7f90a0);stroke-width:1.2}
+.pf{fill:url(#pet4);stroke:light-dark(#b7c1cc,#8c9caa);stroke-width:1.2}
+.core{fill:light-dark(#e1bd63,#ecc96e)}
+.therapies .th{background:var(--card);border-radius:var(--r);padding:32px 28px;border:1px solid var(--line);box-shadow:0 1px 0 light-dark(#ffffff,#ffffff08) inset,0 10px 24px light-dark(#4a5a6c14,#00000040)}
+.ic{background:var(--pick);color:light-dark(#2c6c99,#a9d6f5);border-radius:50%;box-shadow:0 0 0 1px light-dark(#c39a3e55,#d6b46255)}
+.about{background:var(--soft)}
+.about .values li::before{border-color:var(--accent)}
+.pt-bg{fill:light-dark(#dfe4ea,#232a32);stroke:var(--accent);stroke-width:1.5}.pt-c{fill:var(--brand)}.pt-t{fill:var(--on-brand)}.pt-l{fill:light-dark(#c3ccd6,#55687a)}.pt-l2{fill:light-dark(#a9d4f1,#5f87a6)}.pt-s{stroke:var(--accent);stroke-width:2.4}
+.book{background:linear-gradient(180deg,var(--sky),var(--bg))}
+.book .next li{border-color:light-dark(#8cc2e8,#5f87a6)}
+.book .panel{border-color:var(--line);box-shadow:0 20px 44px light-dark(#4a6a8a1f,#00000050)}
+.duo .panel{border-color:var(--line)}
+.ways li{background:var(--soft);border:1px solid var(--line)}
+.tick circle{fill:var(--pick);stroke:var(--accent)}.tick path{stroke:light-dark(#2c6c99,#a9d6f5)}
+.foot .note{border-top-color:var(--accent)}
+@media(max-width:860px){.hero-art{justify-self:center;width:min(100%,340px)}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#book">Skip to booking</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" class="lg-bg"/><path class="lg-lf" d="M20 32V12M20 19c-5 0-8-3-8-8 5 0 8 3 8 8zM20 25c5 0 8-3 8-8-5 0-8 3-8 8z"/></svg><span>Dr. Jyoti Bahekar<small>Ayurveda and therapies</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#therapies">Therapies</a><a href="#about">About</a><a href="#ask">Ask a question</a><a href="#partners">Work with us</a>
+    </nav>
+    <button type="button" class="mode" id="modeBtn" aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+    <a class="btn btn-main nav-cta" href="#book"><span class="long">Book a session</span><span class="short">Book</span></a>
+  </div>
+</header>
+<main id="top">
+<section class="hero band">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Ayurveda, Meru Chikitsa and Panchakarma, with time to listen</h1>
+      <p class="lead">Dr. Jyoti Bahekar offers unhurried consultations and traditional therapies, shaped around your body, your routine and your pace.</p>
+      <div class="actions"><a class="btn btn-main" href="#book" data-pick="consult">Book a consultation</a><a class="btn btn-ghost" href="#ask">Ask a question</a></div>
+      <ul class="facts"><li>In person and online consultations</li><li>Monday to Saturday, by appointment</li><li>English and Hindi</li></ul>
+    </div>
+    <div class="hero-art"><svg viewBox="0 0 440 440" role="img" aria-label="A white lotus on a still lake at sunrise, under a pale blue sky with silver hills, inside a round frame">
+<defs>
+<clipPath id="disc"><circle cx="220" cy="220" r="198"/></clipPath>
+<linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="k1"/><stop offset="1" class="k2"/></linearGradient>
+<linearGradient id="wat4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="w1"/><stop offset="1" class="w2"/></linearGradient>
+<linearGradient id="pet4" x1="0" y1="1" x2="0" y2="0"><stop offset="0" class="q1"/><stop offset="1" class="q2"/></linearGradient>
+<path id="pt" d="M0 0C-16-22-14-56 0-78 14-56 16-22 0 0z"/>
+</defs>
+<circle cx="220" cy="220" r="214" class="ring-s"/>
+<g clip-path="url(#disc)">
+<rect width="440" height="440" fill="url(#sky4)"/>
+<circle cx="300" cy="222" r="46" class="glow4"/>
+<circle cx="300" cy="226" r="24" class="sun4"/>
+<path class="m1" d="M0 250C60 214 110 222 160 238S260 206 330 222 420 236 440 230V290H0z"/>
+<path class="m2" d="M0 268C70 250 140 262 210 268S340 252 440 262V290H0z"/>
+<path class="m2l" d="M0 268C70 250 140 262 210 268S340 252 440 262"/>
+<rect y="282" width="440" height="160" fill="url(#wat4)"/>
+<path class="refl" d="M284 296h32M288 308h24M292 320h16"/>
+<path class="rp" d="M60 300h70"/><path class="rp" d="M150 312h40"/><path class="rp" d="M290 296h90"/><path class="rp" d="M320 318h50"/><path class="rp" d="M70 372h60"/><path class="rp" d="M300 384h80"/><path class="rp" d="M120 404h50"/><path class="rp" d="M250 412h70"/>
+<ellipse cx="118" cy="358" rx="46" ry="11" class="pad"/><ellipse cx="316" cy="350" rx="34" ry="8" class="pad"/>
+<ellipse cx="206" cy="338" rx="70" ry="9" class="shd4"/>
+<ellipse cx="206" cy="336" rx="64" ry="14" class="rip"/>
+<use href="#pt" class="pb" transform="translate(206 334) rotate(-78) scale(0.78)"/><use href="#pt" class="pb" transform="translate(206 334) rotate(78) scale(0.78)"/><use href="#pt" class="pb" transform="translate(206 334) rotate(-50) scale(0.92)"/><use href="#pt" class="pb" transform="translate(206 334) rotate(50) scale(0.92)"/><use href="#pt" class="pf" transform="translate(206 334) rotate(-26) scale(0.98)"/><use href="#pt" class="pf" transform="translate(206 334) rotate(26) scale(0.98)"/><use href="#pt" class="pf" transform="translate(206 334) rotate(0) scale(1.05)"/>
+<circle cx="206" cy="300" r="6" class="core"/>
+</g>
+<circle cx="220" cy="220" r="203" class="ring-g"/>
+</svg></div>
+  </div>
+</section>
+
+<section class="band therapies" id="therapies">
+  <div class="wrap">
+    <div class="sec-head"><h2>Three ways to begin</h2><p>Not sure which is right for you? Start with a consultation, or <a href="#ask">ask a question</a> first.</p></div>
+    <div class="grid3">
+      <article class="th">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38C10 20 22 10 38 10c0 16-10 28-28 28z"/><path d="M10 38 30 18"/><path d="M19 29h7M23 25v-7"/></svg></div>
+        <h3>Ayurveda consultation</h3>
+        <p>A relaxed conversation about your health history, digestion, sleep, routine and the season of life you're in. Together you build a picture of your constitution, or prakriti, and what feels out of balance.</p>
+        <dl><div><dt>Session</dt><dd>60 min first visit, 30 min follow-ups</dd></div><div><dt>You leave with</dt><dd>Simple suggestions for food, daily rhythm and, where suitable, herbal support</dd></div></dl>
+        <a class="more" href="#book" data-pick="consult">Book a consultation</a>
+      </article>
+      <article class="th">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="4" width="12" height="6" rx="3"/><rect x="17" y="13" width="14" height="6" rx="3"/><rect x="16" y="22" width="16" height="6" rx="3"/><rect x="17" y="31" width="14" height="6" rx="3"/><rect x="19" y="40" width="10" height="5" rx="2.5"/><path d="M8 14c3 4 3 8 0 12M40 14c-3 4-3 8 0 12"/></svg></div>
+        <h3>Meru Chikitsa</h3>
+        <p>A gentle, hands-on therapy that works with the spine and the body's alignment. In this tradition the spine is seen as central to how the whole body feels, so the touch is light, slow and attentive.</p>
+        <dl><div><dt>Session</dt><dd>45 min, at the clinic</dd></div><div><dt>Good to know</dt><dd>Wear comfortable clothes. Each step is explained before it begins.</dd></div></dl>
+        <a class="more" href="#book" data-pick="meru">Book a Meru Chikitsa session</a>
+      </article>
+      <article class="th">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5c6 8 9 12 9 16a9 9 0 0 1-18 0c0-4 3-8 9-16z"/><path d="M7 34h34c-1 6-7 9-17 9S8 40 7 34z"/><path d="M20 20a4 4 0 0 0 4 4"/></svg></div>
+        <h3>Panchakarma</h3>
+        <p>Ayurveda's classical programme of cleansing and renewal. It is always planned after a consultation, and may include preparation days, oil therapies, steam and a carefully guided diet.</p>
+        <dl><div><dt>Programme</dt><dd>Planned with you over several days</dd></div><div><dt>Start with</dt><dd>A Panchakarma consultation to see if it suits you now</dd></div></dl>
+        <a class="more" href="#book" data-pick="pk">Book a Panchakarma consultation</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap about-grid">
+    <div class="portrait"><svg viewBox="0 0 320 380" role="img" aria-label="Monogram standing in for the practitioner's photo">
+<path class="pt-bg" d="M10 375V160C10 77 77 10 160 10s150 67 150 150v215z"/>
+<circle class="pt-c" cx="160" cy="170" r="92"/>
+<text class="pt-t" x="160" y="196" text-anchor="middle">JB</text>
+<path class="pt-l" d="M160 330C130 298 98 292 74 304c20 22 54 32 86 26z"/><path class="pt-l2" d="M160 330c30-32 62-38 86-26-20 22-54 32-86 26z"/><path class="pt-s" d="M160 352v-60"/>
+</svg></div>
+    <div class="about-text">
+      <h2>Meet Dr. Jyoti Bahekar</h2>
+      <p>Dr. Bahekar's way of working is simple: listen first, explain clearly, and suggest only what fits your life. Some people come with a specific concern. Others simply want to feel more settled in their body and their days.</p>
+      <ul class="values">
+        <li><strong>Unhurried visits.</strong> First consultations run a full hour.</li>
+        <li><strong>Plain explanations.</strong> You'll know what each step is for.</li>
+        <li><strong>Alongside your doctor.</strong> This care complements medical treatment and never replaces it.</li>
+      </ul>
+      <p class="small">Sample profile. Replace with the practitioner's own story, training and registration details.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band book" id="book">
+  <div class="wrap book-grid">
+    <div class="book-aside">
+      <h2>Book a consultation or session</h2>
+      <p>Choose what you'd like and a time that suits you. Every request is confirmed personally, usually within a day.</p>
+      <ul class="next">
+        <li><strong>You send a request</strong> with your preferred day and time.</li>
+        <li><strong>The practice confirms</strong> by phone or email, or suggests another slot.</li>
+        <li><strong>Before a first visit</strong> you'll get a short form about your health and routine.</li>
+      </ul>
+      <p class="small">Need help choosing? Call <span class="nw">9876543210</span>.</p>
+    </div>
+    <div class="panel">
+      <form id="bookForm">
+        <fieldset><legend>What would you like to book?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="type" id="tConsult" value="Ayurveda consultation" data-k="consult" data-n="an Ayurveda consultation" required><span><b>Ayurveda consultation</b><i>60 min, in person or online</i></span></label>
+            <label class="opt"><input type="radio" name="type" id="tFollow" value="Follow-up consultation" data-k="follow" data-n="a follow-up consultation"><span><b>Follow-up consultation</b><i>30 min, in person or online</i></span></label>
+            <label class="opt"><input type="radio" name="type" id="tMeru" value="Meru Chikitsa session" data-k="meru" data-n="a Meru Chikitsa session"><span><b>Meru Chikitsa session</b><i>45 min, at the clinic</i></span></label>
+            <label class="opt"><input type="radio" name="type" id="tPk" value="Panchakarma consultation" data-k="pk" data-n="a Panchakarma consultation"><span><b>Panchakarma consultation</b><i>45 min, to plan a programme</i></span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Where</legend>
+          <div class="pills">
+            <label><input type="radio" name="mode" id="mClinic" value="clinic" checked><span>At the clinic</span></label>
+            <label><input type="radio" name="mode" id="mOnline" value="online"><span>Online video call</span></label>
+          </div>
+          <p class="hint" id="modeHint" hidden>Meru Chikitsa is hands-on, so it happens at the clinic.</p>
+        </fieldset>
+        <label class="f"><span>Preferred date <em>(Monday to Saturday)</em></span><input type="date" id="bDate" name="date" required></label>
+        <fieldset><legend>Preferred time</legend>
+          <div class="pills">
+            <label><input type="radio" name="time" id="s1" value="9:30 am" required><span>9:30 am</span></label>
+            <label><input type="radio" name="time" id="s2" value="11:00 am"><span>11:00 am</span></label>
+            <label><input type="radio" name="time" id="s3" value="12:30 pm"><span>12:30 pm</span></label>
+            <label><input type="radio" name="time" id="s4" value="3:00 pm"><span>3:00 pm</span></label>
+            <label><input type="radio" name="time" id="s5" value="4:30 pm"><span>4:30 pm</span></label>
+            <label><input type="radio" name="time" id="s6" value="6:00 pm"><span>6:00 pm</span></label>
+          </div>
+        </fieldset>
+        <div class="row2">
+          <label class="f"><span>Full name</span><input id="bName" name="name" autocomplete="name" required></label>
+          <label class="f"><span>Phone</span><input type="tel" id="bPhone" name="phone" autocomplete="tel" required></label>
+        </div>
+        <label class="f"><span>Email <em>(optional)</em></span><input type="email" id="bEmail" name="email" autocomplete="email"></label>
+        <label class="check"><input type="checkbox" id="bFirst" name="first"> This is my first visit</label>
+        <label class="f"><span>Anything you'd like the practitioner to know? <em>(optional)</em></span><textarea id="bNotes" name="notes" rows="3"></textarea></label>
+        <div class="submit"><button class="btn btn-main" type="submit">Request booking</button><p class="small">Prototype: nothing is sent.</p></div>
+      </form>
+      <div class="conf" id="bookConf" hidden tabindex="-1">
+        <div class="tick" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg></div>
+        <h3>Request received</h3><p data-msg></p>
+        <p class="small">This is a prototype, so nothing was actually sent.</p>
+        <button type="button" class="btn btn-ghost" data-reset="bookForm">Make another request</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band duo-band">
+  <div class="wrap duo">
+    <div class="panel" id="ask">
+      <h2>Have a question?</h2>
+      <p class="intro">Ask about a therapy, fees or what to expect. You'll get a reply within two working days.</p>
+      <form id="askForm">
+        <div class="row2">
+          <label class="f"><span>Name</span><input id="qName" name="name" autocomplete="name" required></label>
+          <label class="f"><span>Email</span><input type="email" id="qEmail" name="email" autocomplete="email" required></label>
+        </div>
+        <label class="f"><span>Your question is about</span><select id="qTopic" name="topic"><option>Choosing a therapy</option><option>Ayurveda consultation</option><option>Meru Chikitsa</option><option>Panchakarma</option><option>Fees and timings</option><option>Something else</option></select></label>
+        <label class="f"><span>Your question</span><textarea id="qMsg" name="msg" rows="4" required></textarea></label>
+        <fieldset><legend>Best way to reply</legend>
+          <div class="pills"><label><input type="radio" name="via" id="vEmail" value="email" checked><span>Email</span></label><label><input type="radio" name="via" id="vPhone" value="phone"><span>Phone call</span></label><label><input type="radio" name="via" id="vWa" value="WhatsApp"><span>WhatsApp</span></label></div>
+        </fieldset>
+        <div class="submit"><button class="btn btn-main" type="submit">Send question</button></div>
+      </form>
+      <div class="conf" id="askConf" hidden tabindex="-1">
+        <div class="tick" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg></div>
+        <h3>Question received</h3><p data-msg></p>
+        <p class="small">This is a prototype, so nothing was actually sent.</p>
+        <button type="button" class="btn btn-ghost" data-reset="askForm">Ask something else</button>
+      </div>
+    </div>
+    <div class="panel" id="partners">
+      <h2>Work with us</h2>
+      <p class="intro">For fellow practitioners, herbal product retailers and wellness centres who'd like to collaborate.</p>
+      <ul class="ways"><li>Referrals and shared care</li><li>Workshops and talks</li><li>Stocking or supplying herbal products</li></ul>
+      <form id="partnerForm">
+        <label class="f"><span>I am</span><select id="pRole" name="role" required><option value="">Choose one</option><option>A practitioner or therapist</option><option>A herbal product retailer</option><option>A wellness centre or spa</option><option>Something else</option></select></label>
+        <div class="row2">
+          <label class="f"><span>Name</span><input id="pName" name="name" autocomplete="name" required></label>
+          <label class="f"><span>Organisation <em>(optional)</em></span><input id="pOrg" name="org" autocomplete="organization"></label>
+        </div>
+        <div class="row2">
+          <label class="f"><span>Email</span><input type="email" id="pEmail" name="email" autocomplete="email" required></label>
+          <label class="f"><span>Phone <em>(optional)</em></span><input type="tel" id="pPhone" name="phone" autocomplete="tel"></label>
+        </div>
+        <label class="f"><span>What would you like to explore?</span><textarea id="pMsg" name="msg" rows="3" required></textarea></label>
+        <div class="submit"><button class="btn btn-main" type="submit">Send enquiry</button></div>
+      </form>
+      <div class="conf" id="partnerConf" hidden tabindex="-1">
+        <div class="tick" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg></div>
+        <h3>Enquiry received</h3><p data-msg></p>
+        <p class="small">This is a prototype, so nothing was actually sent.</p>
+        <button type="button" class="btn btn-ghost" data-reset="partnerForm">Send another enquiry</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot band">
+  <div class="wrap foot-grid">
+    <div><a class="brand" href="#top"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" class="lg-bg"/><path class="lg-lf" d="M20 32V12M20 19c-5 0-8-3-8-8 5 0 8 3 8 8zM20 25c5 0 8-3 8-8-5 0-8 3-8 8z"/></svg><span>Dr. Jyoti Bahekar<small>Ayurveda and therapies</small></span></a><p class="fine">The information on this site is general and isn't a substitute for medical advice. Please keep your doctor informed about any new therapy.</p></div>
+    <div><h3>Visit</h3><p>Pune, India<br>Monday to Saturday, 9:30 am to 7:00 pm<br>Closed on Sundays</p></div>
+    <div><h3>Contact</h3><p><span class="nw">9876543210</span><br>hello@example.com</p><p><a href="#book">Book a session</a> &middot; <a href="#ask">Ask a question</a></p></div>
+  </div>
+  <p class="wrap note">Prototype with sample contact details and illustrations. The forms show a confirmation but send nothing.</p>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const root=document.documentElement,mBtn=$('#modeBtn'),mq=window.matchMedia('(prefers-color-scheme: dark)');
+const nowTheme=()=>root.dataset.theme||(mq.matches?'dark':'light');
+const paint=()=>{const n=nowTheme();mBtn.dataset.now=n;mBtn.setAttribute('aria-label',n==='dark'?'Switch to light theme':'Switch to dark theme')};
+mBtn.addEventListener('click',()=>{const next=nowTheme()==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('jb-theme',next)}catch(e){}paint()});
+if(mq.addEventListener)mq.addEventListener('change',paint);
+new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:['data-theme']});
+paint();
+const navL=$('.links');const fade=()=>navL.classList.toggle('fade',navL.scrollWidth-navL.scrollLeft-navL.clientWidth>4);navL.addEventListener('scroll',fade,{passive:true});const navRO=new ResizeObserver(fade);navRO.observe(navL);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=v=>{const p=v.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
+const dI=$('#bDate');
+const t1=new Date();t1.setDate(t1.getDate()+1);dI.min=ymd(t1);
+const t2=new Date();t2.setDate(t2.getDate()+90);dI.max=ymd(t2);
+const checkDay=()=>{dI.setCustomValidity(dI.value&&parse(dI.value).getDay()===0?'The practice is closed on Sundays. Please pick another day.':'')};
+dI.addEventListener('input',checkDay);dI.addEventListener('change',checkDay);
+const online=$('#mOnline'),hint=$('#modeHint');
+const syncMode=()=>{const r=document.querySelector('input[name=type]:checked');const meru=!!r&&r.dataset.k==='meru';online.disabled=meru;if(meru&&online.checked)$('#mClinic').checked=true;hint.hidden=!meru};
+document.querySelectorAll('input[name=type]').forEach(r=>r.addEventListener('change',syncMode));
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const r=document.querySelector('input[name=type][data-k="'+a.dataset.pick+'"]');if(r){r.checked=true;syncMode()}}));
+const first=n=>String(n||'').trim().split(/\s+/)[0]||'there';
+const show=(form,conf,msg)=>{form.hidden=true;conf.hidden=false;conf.querySelector('[data-msg]').textContent=msg;conf.scrollIntoView({block:'center'});conf.focus({preventScroll:true})};
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f);
+  const r=f.querySelector('input[name=type]:checked');
+  const when=parse(d.get('date')).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+  const where=d.get('mode')==='online'?'as an online video call':'at the clinic';
+  show(f,$('#bookConf'),'Thank you, '+first(d.get('name'))+'. You asked for '+r.dataset.n+' '+where+' on '+when+' at '+d.get('time')+'. The practice will call'+(d.get('email')?' or email':'')+' to confirm the time.')});
+$('#askForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+  const via={email:'by email',phone:'with a phone call',WhatsApp:'on WhatsApp'}[d.get('via')];
+  show(e.target,$('#askConf'),'Thanks, '+first(d.get('name'))+'. Your question about '+String(d.get('topic')).toLowerCase()+' has been noted, and a reply would come '+via+' within two working days.')});
+$('#partnerForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+  const org=String(d.get('org')||'').trim();
+  show(e.target,$('#partnerConf'),'Thank you, '+first(d.get('name'))+'. Your enquiry'+(org?' from '+org:'')+' has been noted, and the practice will reply by email within a few working days.')});
+document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>{const f=document.getElementById(b.dataset.reset);f.reset();f.hidden=false;b.closest('.conf').hidden=true;if(f.id==='bookForm')syncMode();const i=f.querySelector('input:not([type=radio]),select');if(i)i.focus()}));
+}
+</script>
+</body>
+</html>
