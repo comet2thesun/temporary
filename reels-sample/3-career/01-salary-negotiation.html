@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>How to Negotiate Your First Salary</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,6 +98,77 @@
   #hint.gone{opacity:0}
   body.hideui #ui,body.hideui #count,body.hideui #hint{opacity:0 !important}
 </style>
+<style id="mfix">
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+#stage{left:0!important;top:0!important;right:auto!important;bottom:auto!important;margin:0!important;transform-origin:0 0!important;transform:scale(0.0001)}
+#mfix-toast{position:fixed;left:50%;top:50%;z-index:2147483647;transform:translate(-50%,-50%);padding:10px 18px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:600 14px/1.2 system-ui,-apple-system,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s}
+#mfix-toast.on{opacity:1}
+</style>
+<script id="mfix-js">
+(function(){
+  /* Fit the 1080x1920 stage inside the real visible screen, centred. */
+  window.__mfixFit=function(el){
+    if(!el)return;
+    var de=document.documentElement;
+    var w=de.clientWidth||window.innerWidth, h=window.innerHeight||de.clientHeight;
+    if(window.visualViewport&&window.visualViewport.scale===1){w=window.visualViewport.width;h=window.visualViewport.height;}
+    var s=Math.min(w/1080,h/1920);
+    var tx=(w-1080*s)/2, ty=(h-1920*s)/2;
+    el.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';
+  };
+  function refit(){window.__mfixFit(document.getElementById('stage'));}
+  window.addEventListener('resize',refit);
+  window.addEventListener('orientationchange',function(){setTimeout(refit,250);});
+  document.addEventListener('fullscreenchange',function(){setTimeout(refit,60);setTimeout(refit,400);});
+  document.addEventListener('webkitfullscreenchange',function(){setTimeout(refit,60);setTimeout(refit,400);});
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',refit);
+  document.addEventListener('DOMContentLoaded',refit);
+  window.addEventListener('load',refit);
+
+  /* Fullscreen toggle */
+  function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+  function toast(t){
+    var el=document.getElementById('mfix-toast');
+    if(!el){el=document.createElement('div');el.id='mfix-toast';document.body.appendChild(el);}
+    el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on');},900);
+  }
+  function toggleFs(){
+    var de=document.documentElement;
+    if(isFs()){(document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document);return;}
+    var req=de.requestFullscreen||de.webkitRequestFullscreen;
+    if(req){var p=req.call(de);if(p&&p.catch)p.catch(function(){});}
+    else{toast('Fullscreen not supported here: use Add to Home Screen');}
+  }
+  window.__mfixToggleFs=toggleFs;
+
+  /* Double tap in the centre = enter / exit fullscreen.
+     A single tap in the centre still moves to the next slide, after a short wait. */
+  var DT=300, pending=null, lastT=0, lastX=0, lastY=0;
+  function inCentre(x,y){
+    var w=window.innerWidth,h=window.innerHeight;
+    return x>w*0.25&&x<w*0.75&&y>h*0.2&&y<h*0.8;
+  }
+  window.addEventListener('click',function(e){
+    if(e.__mfix)return;
+    if(!inCentre(e.clientX,e.clientY))return;
+    e.stopImmediatePropagation();e.preventDefault();
+    var now=Date.now();
+    if(pending&&now-lastT<DT&&Math.abs(e.clientX-lastX)<60&&Math.abs(e.clientY-lastY)<60){
+      clearTimeout(pending);pending=null;lastT=0;toggleFs();return;
+    }
+    lastT=now;lastX=e.clientX;lastY=e.clientY;
+    var target=e.target,cx=e.clientX,cy=e.clientY;
+    pending=setTimeout(function(){
+      pending=null;
+      var ev=new MouseEvent('click',{bubbles:true,cancelable:true,clientX:cx,clientY:cy,view:window});
+      ev.__mfix=true;
+      (target&&target.isConnected?target:document.body).dispatchEvent(ev);
+    },DT);
+  },true);
+  /* stop the browser's own double-tap zoom */
+  document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
+})();
+</script>
 </head>
 <body>
 <div id="stage">
@@ -199,7 +270,8 @@
   var flash = document.getElementById('flash');
   var cur = -1, interacted = false, leaveTimer = null;
 
-  function fit(){
+  function fit(){ return window.__mfixFit(stage); }
+  function __oldFit(){
     var s = Math.min(window.innerWidth/1080, window.innerHeight/1920);
     stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
   }
