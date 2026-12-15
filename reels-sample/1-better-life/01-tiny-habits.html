@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiny Habits Compound: The 2-Minute Rule and 1% Better</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f1efe9; --ink:#0c0c0c; --red:#e3251b; --mute:#8a877f;
+    --ease:cubic-bezier(.77,0,.18,1); --out:cubic-bezier(.16,1,.3,1);
+    --T:760ms;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#d8d5cd;
+    -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;cursor:pointer}
+  body{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink)}
+  #stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;
+    transform-origin:50% 50%;background:var(--paper);overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.18)}
+  /* strict 12-col grid, 72px margins */
+  #grid{position:absolute;inset:0 72px;pointer-events:none;z-index:0;
+    background:repeating-linear-gradient(90deg,rgba(12,12,12,.055) 0 1px,transparent 1px calc((100% - 1px)/12));
+    border-right:1px solid rgba(12,12,12,.055)}
+
+  .slide{position:absolute;inset:0;visibility:hidden;z-index:1;background:var(--paper);will-change:clip-path,transform}
+  .slide.is-active{visibility:visible;z-index:3}
+  .slide.is-leaving{visibility:visible;z-index:2}
+  .slide::before{content:"";position:absolute;inset:0 72px;pointer-events:none;
+    background:repeating-linear-gradient(90deg,rgba(12,12,12,.055) 0 1px,transparent 1px calc((100% - 1px)/12));
+    border-right:1px solid rgba(12,12,12,.055)}
+  .slide.in-next{animation:wipeL var(--T) var(--ease) both}
+  .slide.in-prev{animation:wipeR var(--T) var(--ease) both}
+  .slide.out-next{animation:pushL var(--T) var(--ease) both}
+  .slide.out-prev{animation:pushR var(--T) var(--ease) both}
+  @keyframes wipeL{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes wipeR{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes pushL{from{transform:translateX(0)}to{transform:translateX(-140px)}}
+  @keyframes pushR{from{transform:translateX(0)}to{transform:translateX(140px)}}
+
+  /* red edge that rides the wipe */
+  #edge{position:absolute;top:0;bottom:0;left:0;width:28px;background:var(--red);z-index:10;opacity:0;pointer-events:none}
+  #edge.go-next{animation:edgeL var(--T) var(--ease) both}
+  #edge.go-prev{animation:edgeR var(--T) var(--ease) both}
+  @keyframes edgeL{0%{transform:translateX(1080px);opacity:1}96%{opacity:1}100%{transform:translateX(-28px);opacity:0}}
+  @keyframes edgeR{0%{transform:translateX(-28px);opacity:1}96%{opacity:1}100%{transform:translateX(1080px);opacity:0}}
+
+  .wrap{position:absolute;left:72px;right:72px;top:200px;bottom:346px}
+  .meta{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:baseline;
+    font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:30px;letter-spacing:.02em;text-transform:uppercase}
+  .meta .n{color:var(--red)}
+  .rule{position:absolute;left:0;right:0;height:4px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+  .meta + .rule{top:52px}
+
+  /* line mask reveal */
+  .ln{display:block;overflow:hidden;padding-bottom:.04em;margin-bottom:-.04em}
+  .ln>span{display:block;transform:translateY(112%)}
+  .f{opacity:0;transform:translateY(28px)}
+  :is(.is-active,.is-leaving) .ln>span{animation:lineUp 900ms var(--out) both;animation-delay:var(--d,0ms)}
+  :is(.is-active,.is-leaving) .f{animation:fadeUp 800ms var(--out) both;animation-delay:var(--d,0ms)}
+  :is(.is-active,.is-leaving) .rule{animation:ruleX 900ms var(--ease) both;animation-delay:var(--d,150ms)}
+  @keyframes lineUp{from{transform:translateY(112%)}to{transform:translateY(0)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  @keyframes ruleX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  .xxl{font-weight:900;font-size:196px;line-height:.86;letter-spacing:-.055em}
+  .xl{font-weight:900;font-size:132px;line-height:.9;letter-spacing:-.05em}
+  .l{font-weight:800;font-size:92px;line-height:.98;letter-spacing:-.04em}
+  .m{font-weight:500;font-size:46px;line-height:1.18;letter-spacing:-.01em}
+  .s{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:26px;line-height:1.35;color:#55524b;letter-spacing:.01em}
+  .red{color:var(--red)}
+  .src{position:absolute;left:0;bottom:0;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:24px;color:#6f6c64;letter-spacing:.02em}
+  .src::before{content:"";display:inline-block;width:14px;height:14px;background:var(--red);margin-right:14px;vertical-align:-1px}
+  .abs{position:absolute;left:0;right:0}
+  .sq{display:inline-block;width:.62em;height:.62em;background:var(--red);vertical-align:.02em}
+
+  /* slide-specific */
+  .table{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+  .table .h{font-family:Archivo,sans-serif;font-weight:600;font-size:26px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding-bottom:18px;border-bottom:3px solid var(--ink)}
+  .table .c{font-weight:700;font-size:44px;line-height:1.08;letter-spacing:-.02em;padding:26px 0;border-bottom:1px solid rgba(12,12,12,.25)}
+  .table .c.r{color:var(--red)}
+  .num{font-weight:900;font-size:330px;line-height:.8;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+  .bars{position:absolute;left:0;right:0;bottom:120px;height:760px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px;align-items:end;border-bottom:4px solid var(--ink)}
+  .bar{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+  .bar i{display:block;width:100%;background:var(--ink);transform-origin:50% 100%;transform:scaleY(0)}
+  .bar.red i{background:var(--red)}
+  :is(.is-active,.is-leaving) .bar i{animation:growY 1200ms var(--out) both;animation-delay:var(--d,0ms)}
+  @keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .bar b{position:absolute;left:0;bottom:calc(var(--h) + 18px);font-weight:900;font-size:64px;letter-spacing:-.04em;line-height:1}
+  .bar.red b{color:var(--red)}
+  .bar em{position:absolute;left:0;top:100%;margin-top:18px;font-style:normal;font-family:Archivo,sans-serif;font-size:26px;color:#55524b;letter-spacing:.02em}
+  .days{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .day{aspect-ratio:1;background:var(--ink);transform:scale(0)}
+  .day.miss{background:transparent;outline:4px solid var(--red);outline-offset:-4px}
+  .day.last{background:var(--red)}
+  :is(.is-active,.is-leaving) .day{animation:pop 520ms var(--out) both;animation-delay:var(--d,0ms)}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  .steps .row{display:grid;grid-template-columns:150px 1fr;align-items:baseline;border-top:4px solid var(--ink);padding:26px 0 30px}
+  .steps .k{font-weight:900;font-size:110px;line-height:.8;letter-spacing:-.06em;color:var(--red)}
+  .steps .v{font-weight:800;font-size:68px;line-height:1;letter-spacing:-.035em}
+
+  /* UI */
+  #ui{position:absolute;left:72px;right:72px;top:96px;z-index:20;display:flex;align-items:center;gap:24px;transition:opacity .4s}
+  #prog{flex:1;display:flex;gap:8px}
+  #prog i{flex:1;height:6px;background:rgba(12,12,12,.14);position:relative;overflow:hidden}
+  #prog i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+  #prog i.done::after{transform:scaleX(1)}
+  #prog i.now::after{background:var(--red);transform:scaleX(1)}
+  #count{font-family:Archivo,sans-serif;font-weight:600;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  #hint{position:absolute;left:72px;bottom:400px;z-index:20;font-family:Archivo,sans-serif;font-weight:600;font-size:28px;letter-spacing:.08em;text-transform:uppercase;
+    display:flex;align-items:center;gap:18px;transition:opacity .6s}
+  #hint span{display:inline-block;width:60px;height:4px;background:var(--red);animation:nudge 1.6s var(--ease) infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(18px)}}
+  body.used #hint{opacity:0}
+  body.clean #ui, body.clean #hint{opacity:0 !important}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="grid"></div>
+
+  <!-- 1 HOOK -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="meta"><span class="ln"><span style="--d:100ms"><span class="n">01</span> Thoughts for a better life</span></span><span class="ln"><span style="--d:180ms">Habits</span></span></div>
+      <div class="rule" style="--d:60ms"></div>
+      <div class="abs xxl" style="top:150px">
+        <span class="ln"><span style="--d:220ms">Big</span></span>
+        <span class="ln"><span style="--d:300ms">change</span></span>
+        <span class="ln"><span style="--d:380ms">starts</span></span>
+        <span class="ln"><span style="--d:460ms">absurdly</span></span>
+        <span class="ln"><span class="red" style="--d:540ms">small.</span></span>
+      </div>
+      <div class="abs m f" style="top:1080px;--d:900ms;max-width:700px"><span class="sq"></span>&nbsp; Why tiny habits quietly win.</div>
+    </div>
+  </section>
+
+  <!-- 2 SYSTEMS -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="meta"><span class="ln"><span><span class="n">02</span> Goals vs systems</span></span><span class="ln"><span>Habits</span></span></div>
+      <div class="rule"></div>
+      <div class="abs l" style="top:170px">
+        <span class="ln"><span style="--d:200ms">You do not rise</span></span>
+        <span class="ln"><span style="--d:280ms">to the level</span></span>
+        <span class="ln"><span style="--d:360ms">of your goals.</span></span>
+      </div>
+      <div class="rule" style="top:520px;--d:500ms;background:var(--red);height:12px;right:640px"></div>
+      <div class="abs xl" style="top:590px">
+        <span class="ln"><span style="--d:620ms">You fall to</span></span>
+        <span class="ln"><span style="--d:700ms">the level of</span></span>
+        <span class="ln"><span class="red" style="--d:780ms">your systems.</span></span>
+      </div>
+      <div class="src f" style="--d:1100ms">James Clear, Atomic Habits (2018)</div>
+    </div>
+  </section>
+
+  <!-- 3 TWO-MINUTE RULE -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="meta"><span class="ln"><span><span class="n">03</span> The two-minute rule</span></span><span class="ln"><span>Habits</span></span></div>
+      <div class="rule"></div>
+      <div class="abs" style="top:120px">
+        <div class="num"><span class="ln"><span class="red" style="--d:150ms">2:00</span></span></div>
+        <div class="m f" style="--d:450ms;margin-top:36px;max-width:860px">Shrink any new habit until it takes under two minutes to start.</div>
+      </div>
+      <div class="abs table" style="top:720px">
+        <div class="h f" style="--d:600ms">Instead of</div><div class="h f" style="--d:650ms">Start with</div>
+        <div class="c f" style="--d:750ms">Read before bed</div><div class="c r f" style="--d:820ms">Read one page</div>
+        <div class="c f" style="--d:900ms">Run three miles</div><div class="c r f" style="--d:970ms">Tie your running shoes</div>
+        <div class="c f" style="--d:1050ms">Do yoga</div><div class="c r f" style="--d:1120ms">Take out the mat</div>
+      </div>
+      <div class="src f" style="--d:1300ms">The Two-Minute Rule: James Clear, Atomic Habits (2018)</div>
+    </div>
+  </section>
+
+  <!-- 4 1% BETTER -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="meta"><span class="ln"><span><span class="n">04</span> Compounding</span></span><span class="ln"><span>Habits</span></span></div>
+      <div class="rule"></div>
+      <div class="abs l" style="top:160px">
+        <span class="ln"><span style="--d:150ms">1% better</span></span>
+        <span class="ln"><span style="--d:230ms">every day for</span></span>
+        <span class="ln"><span style="--d:310ms">one year</span></span>
+      </div>
+      <div class="rule" style="top:500px;--d:400ms"></div>
+      <div class="abs" style="top:580px">
+        <div class="num" style="font-size:250px"><span class="ln"><span style="--d:450ms"><span data-count="37.78" data-dec="2" data-from="1" data-delay="500" data-dur="1800">37.78</span><span class="red">&times;</span></span></span></div>
+        <div class="m f" style="--d:900ms;margin-top:48px;max-width:860px">Not 365% better. Roughly <b>thirty-seven times</b> better.</div>
+      </div>
+      <div class="src f" style="--d:1200ms">Math: 1.01<sup>365</sup> &asymp; 37.78. Framing from James Clear, Atomic Habits (2018)</div>
+    </div>
+  </section>
+
+  <!-- 5 BOTH DIRECTIONS -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="meta"><span class="ln"><span><span class="n">05</span> It works both ways</span></span><span class="ln"><span>Habits</span></span></div>
+      <div class="rule"></div>
+      <div class="abs l" style="top:150px">
+        <span class="ln"><span style="--d:150ms">Same small choice.</span></span>
+        <span class="ln"><span class="red" style="--d:240ms">Opposite</span></span>
+        <span class="ln"><span class="red" style="--d:320ms">directions.</span></span>
+      </div>
+      <div class="bars">
+        <div class="bar red" style="--h:6px"><i style="height:6px;--d:500ms"></i><b class="f" style="--d:900ms"><span data-count="0.03" data-from="1" data-dec="2" data-delay="600" data-dur="1400">0.03</span></b><em class="f" style="--d:900ms">1% worse daily</em></div>
+        <div class="bar" style="--h:19px"><i style="height:19px;--d:600ms;background:#8a877f"></i><b class="f" style="--d:950ms">1.00</b><em class="f" style="--d:950ms">Where you start</em></div>
+        <div class="bar" style="--h:540px"><i style="height:540px;--d:700ms"></i><b class="f" style="--d:1100ms"><span data-count="37.78" data-from="1" data-dec="2" data-delay="700" data-dur="1400">37.78</span></b><em class="f" style="--d:1000ms">1% better daily</em></div>
+      </div>
+      <div class="src f" style="--d:1300ms">Math: 0.99<sup>365</sup> &asymp; 0.03 &nbsp;/&nbsp; 1.01<sup>365</sup> &asymp; 37.78</div>
+    </div>
+  </section>
+
+  <!-- 6 NEVER MISS TWICE -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="meta"><span class="ln"><span><span class="n">06</span> The only rule</span></span><span class="ln"><span>Habits</span></span></div>
+      <div class="rule"></div>
+      <div class="abs xxl" style="top:170px">
+        <span class="ln"><span style="--d:150ms">Never</span></span>
+        <span class="ln"><span style="--d:230ms">miss</span></span>
+        <span class="ln"><span class="red" style="--d:310ms">twice.</span></span>
+      </div>
+      <div class="rule" style="top:760px;--d:450ms;height:2px"></div>
+      <div class="abs m" style="top:810px;max-width:820px">
+        <span class="ln"><span style="--d:600ms">Missing once is an accident.</span></span>
+        <span class="ln"><span style="--d:680ms">Missing twice is the start</span></span>
+        <span class="ln"><span style="--d:760ms">of a new habit.</span></span>
+      </div>
+      <div class="src f" style="--d:1100ms">James Clear, Atomic Habits (2018)</div>
+    </div>
+  </section>
+
+  <!-- 7 REPETITION -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="meta"><span class="ln"><span><span class="n">07</span> Thirty ordinary days</span></span><span class="ln"><span>Habits</span></span></div>
+      <div class="rule"></div>
+      <div class="abs xl" style="top:150px">
+        <span class="ln"><span style="--d:150ms">Repetition</span></span>
+        <span class="ln"><span style="--d:230ms">beats</span></span>
+        <span class="ln"><span class="red" style="--d:310ms">intensity.</span></span>
+      </div>
+      <div class="abs days" id="days" style="top:580px;right:300px"></div>
+      <div class="abs m f" style="top:1180px;--d:1700ms">Don't chase perfect days. Collect ordinary ones.</div>
+    </div>
+  </section>
+
+  <!-- 8 CLOSE -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="meta"><span class="ln"><span><span class="n">08</span> Your move</span></span><span class="ln"><span>Habits</span></span></div>
+      <div class="rule"></div>
+      <div class="abs steps" style="top:130px">
+        <div class="row f" style="--d:150ms"><div class="k">1</div><div class="v">Pick one habit.</div></div>
+        <div class="row f" style="--d:300ms"><div class="k">2</div><div class="v">Shrink it to two minutes.</div></div>
+        <div class="row f" style="--d:450ms"><div class="k">3</div><div class="v">Start today. Then tomorrow.</div></div>
+      </div>
+      <div class="abs xl" style="top:840px">
+        <span class="ln"><span style="--d:700ms">Small is</span></span>
+        <span class="ln"><span class="red" style="--d:780ms">the strategy.</span></span>
+      </div>
+      <div class="abs s f" style="top:1150px;--d:1100ms;font-size:32px;color:var(--ink);font-weight:600;text-transform:uppercase;letter-spacing:.08em">
+        Follow for more thoughts on living better &nbsp;<span class="red">&rarr;</span></div>
+    </div>
+  </section>
+
+  <div id="edge"></div>
+  <div id="ui"><div id="prog"></div><div id="count">01/08</div></div>
+  <div id="hint">Tap or press &rarr; to advance <span></span></div>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N=slides.length, cur=0, T=760;
+  var ALL=['is-active','is-leaving','in-next','in-prev','out-next','out-prev'];
+
+  // build 30-day grid (day 12 missed, recovered on 13)
+  var days=document.getElementById('days');
+  for(var i=0;i<30;i++){
+    var d=document.createElement('div');
+    d.className='day'+(i===11?' miss':'')+(i===29?' last':'');
+    d.style.setProperty('--d',(450+i*38)+'ms');
+    days.appendChild(d);
+  }
+
+  // progress
+  var prog=document.getElementById('prog'), countEl=document.getElementById('count');
+  for(var j=0;j<N;j++){prog.appendChild(document.createElement('i'));}
+  var ticks=prog.children;
+  function pad(n){return (n<10?'0':'')+n;}
+  function ui(){
+    for(var k=0;k<N;k++){ticks[k].className=k<cur?'done':(k===cur?'now':'');}
+    countEl.textContent=pad(cur+1)+'/'+pad(N);
+  }
+
+  function fit(){
+    var s=Math.min(window.innerWidth/1080,window.innerHeight/1920);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  window.addEventListener('resize',fit); fit();
+
+  function count(el){
+    var from=parseFloat(el.dataset.from||0), to=parseFloat(el.dataset.count),
+        dec=+(el.dataset.dec||0), delay=+(el.dataset.delay||0), dur=+(el.dataset.dur||1400);
+    var tok=el._tok=(el._tok||0)+1;
+    el.textContent=from.toFixed(dec);
+    var t0=performance.now()+delay;
+    function f(t){
+      if(el._tok!==tok)return;
+      var p=Math.min(1,Math.max(0,(t-t0)/dur)), e=1-Math.pow(1-p,4);
+      el.textContent=(from+(to-from)*e).toFixed(dec);
+      if(p<1)requestAnimationFrame(f);
+    }
+    requestAnimationFrame(f);
+  }
+  function counters(s){Array.prototype.forEach.call(s.querySelectorAll('[data-count]'),count);}
+
+  var edge=document.getElementById('edge');
+  function go(n){
+    if(n<0||n>=N||n===cur)return;
+    var dir=n>cur?'next':'prev', old=slides[cur], nw=slides[n];
+    clearTimeout(old._t); clearTimeout(nw._t);
+    slides.forEach(function(s){ if(s!==old&&s!==nw){ s.classList.remove.apply(s.classList,ALL); } });
+    old.classList.remove.apply(old.classList,ALL); old.classList.add('is-leaving','out-'+dir);
+    nw.classList.remove.apply(nw.classList,ALL); void nw.offsetWidth; nw.classList.add('is-active','in-'+dir);
+    edge.className=''; void edge.offsetWidth; edge.className='go-'+dir;
+    old._t=setTimeout(function(){old.classList.remove.apply(old.classList,ALL);},T+80);
+    nw._t=setTimeout(function(){nw.classList.remove('in-'+dir);},T+80);
+    cur=n; counters(nw); ui();
+  }
+  function next(){go(cur+1);} function prev(){go(cur-1);}
+  function used(){document.body.classList.add('used');}
+
+  // input
+  var tx=0,ty=0,swiped=false;
+  window.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;swiped=false;},{passive:true});
+  window.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){swiped=true;used();if(dx<0)next();else prev();}
+  },{passive:true});
+  window.addEventListener('click',function(e){
+    if(swiped){swiped=false;return;}
+    used(); if(e.clientX<window.innerWidth/3)prev(); else next();
+  });
+  window.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='Spacebar'||k==='PageDown'){e.preventDefault();used();next();}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();used();prev();}
+    else if(k==='f'||k==='F'){
+      if(document.fullscreenElement){document.exitFullscreen();}
+      else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(function(){});}
+    }
+    else if(k==='h'||k==='H'){document.body.classList.toggle('clean');}
+  });
+
+  slides[0].classList.add('is-active'); counters(slides[0]); ui();
+})();
+</script>
+</body>
+</html>

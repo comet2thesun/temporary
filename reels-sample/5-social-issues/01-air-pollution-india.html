@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Air Pollution in India: The Health Toll, in Data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141414; --bg2:#1c1c1c; --ink:#f2efea; --mute:#8d8a86; --dim:#3a3836;
+    --hot:#ff4a1c; --hot2:#ff8a4c;
+    --sans:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+    --mono:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,monospace;
+    --ease:cubic-bezier(.77,0,.18,1);
+    --out:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;background:#050505;overflow:hidden;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+  #stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;
+    transform-origin:center center;background:var(--bg);overflow:hidden;color:var(--ink);font-family:var(--sans)}
+  #smog{position:absolute;inset:0;width:1080px;height:1920px;z-index:0}
+  .vignette{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 80% at 50% 45%,transparent 40%,rgba(0,0,0,.55) 100%)}
+  .slide{position:absolute;inset:0;z-index:2;padding:230px 96px 0;visibility:hidden;will-change:transform}
+  .slide.show{visibility:visible}
+
+  /* entrance animations (replay when .in is re-added) */
+  .a{opacity:0}
+  .in .a{animation:rise .8s var(--out) both;animation-delay:calc(var(--d,0) * 1ms + 250ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+  .in .wipe{animation:wipe .9s var(--out) both;animation-delay:calc(var(--d,0) * 1ms + 250ms)}
+  @keyframes wipe{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+
+  .kick{font-family:var(--mono);font-size:30px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);
+    display:flex;align-items:center;gap:18px}
+  .kick i{display:inline-block;width:22px;height:22px;background:var(--hot)}
+  .rule{height:4px;background:var(--ink);margin:34px 0 40px;transform-origin:left}
+  .in .rule{animation:grow .9s var(--ease) both;animation-delay:200ms}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  .big{font-weight:700;font-size:250px;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .big small{font-size:.38em;letter-spacing:0;margin-left:14px;font-weight:600}
+  .hot{color:var(--hot)}
+  h1{font-weight:600;font-size:78px;line-height:1.06;letter-spacing:-.02em;margin-top:30px}
+  h2{font-weight:600;font-size:66px;line-height:1.08;letter-spacing:-.015em}
+  .sub{font-weight:300;font-size:50px;line-height:1.2;color:#cfcac3;margin-top:28px}
+  .sub b{font-weight:600;color:var(--ink)}
+  .src{position:absolute;left:96px;right:96px;top:1488px;font-family:var(--mono);font-size:24px;line-height:1.4;color:var(--mute);
+    border-top:1px solid var(--dim);padding-top:16px}
+
+  /* unit grid */
+  .grid{display:grid;grid-template-columns:repeat(10,74px);gap:10px;margin-top:46px}
+  .grid .u{width:74px;height:74px;background:#2a2826;position:relative;overflow:hidden}
+  .grid .u::after{content:"";position:absolute;inset:0;background:var(--hot);transform:scaleX(0);transform-origin:left}
+  .in .grid .u.on::after{animation:fill .45s var(--out) both;animation-delay:calc(var(--d) * 1ms + 700ms)}
+  @keyframes fill{to{transform:scaleX(var(--f,1))}}
+  .legend{font-family:var(--mono);font-size:26px;color:var(--mute);margin-top:22px}
+
+  /* bar charts */
+  .bars{margin-top:54px;display:flex;flex-direction:column;gap:40px}
+  .row .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:36px;font-weight:400;margin-bottom:12px}
+  .row .lab .v{font-family:var(--mono);font-weight:600;font-size:44px}
+  .track{height:62px;background:#232120;position:relative}
+  .bar{position:absolute;left:0;top:0;bottom:0;width:calc(var(--w) * 1%);background:#6b6763;transform:scaleX(0);transform-origin:left}
+  .bar.hot{background:var(--hot)}
+  .in .bar{animation:grow 1.2s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms + 450ms)}
+  .unit{font-family:var(--mono);font-size:26px;color:var(--mute);margin-top:26px}
+
+  /* diverging */
+  .div{position:relative;height:430px;margin-top:70px}
+  .axis{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink)}
+  .dbar{position:absolute;height:120px}
+  .dbar .fill{position:absolute;inset:0}
+  .dbar.l{right:50%;top:70px;width:calc(64 / 115 * 444px)}
+  .dbar.l .fill{background:#6b6763;transform-origin:right;transform:scaleX(0)}
+  .dbar.r{left:50%;top:270px;width:444px}
+  .dbar.r .fill{background:var(--hot);transform-origin:left;transform:scaleX(0)}
+  .in .dbar .fill{animation:grow 1.2s var(--ease) both;animation-delay:calc(var(--d,0) * 1ms + 500ms)}
+  .dlab{position:absolute;font-size:32px;color:#cfcac3}
+  .dlab b{display:block;font-family:var(--mono);font-size:64px;color:var(--ink)}
+  .dlab.l{right:calc(50% + 24px);top:-40px;text-align:right}
+  .dlab.r{left:calc(50% + 24px);top:400px}
+  .dlab.r b{color:var(--hot)}
+  .dlab.l2{right:calc(50% + 24px);top:200px;text-align:right;font-family:var(--mono);font-size:24px;color:var(--mute)}
+
+  .pill{display:inline-block;font-family:var(--mono);font-size:30px;padding:10px 18px;border:2px solid var(--hot);color:var(--hot);margin-top:40px}
+
+  /* UI */
+  #ui{position:absolute;inset:0;z-index:10;pointer-events:none;transition:opacity .4s}
+  body.clean #ui{opacity:0}
+  #prog{position:absolute;left:96px;right:96px;top:120px;height:6px;background:#2a2826}
+  #prog i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--hot);transform-origin:left;transform:scaleX(0);transition:transform .7s var(--ease)}
+  #count{position:absolute;right:96px;top:146px;font-family:var(--mono);font-size:26px;color:var(--mute);letter-spacing:.1em}
+  #hint{position:absolute;left:0;right:0;top:1440px;text-align:center;font-family:var(--mono);font-size:30px;color:var(--ink);opacity:.75;
+    transition:opacity .6s;animation:pulse 2s ease-in-out infinite}
+  #hint.gone{opacity:0;animation:none}
+  @keyframes pulse{50%{opacity:.35}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="smog" width="1080" height="1920"></canvas>
+  <div class="vignette"></div>
+
+  <!-- 1 HOOK -->
+  <section class="slide">
+    <div class="kick a" style="--d:0"><i></i>India / Air quality</div>
+    <div class="rule"></div>
+    <div class="big a" style="--d:120"><span class="hot" data-to="1.4" data-dec="1">0</span><small>BILLION</small></div>
+    <h1 class="a" style="--d:300">people in India live where the air fails the WHO guideline.</h1>
+    <p class="sub a" style="--d:520">That's <b>everyone.</b></p>
+    <div class="src a" style="--d:700">Source: Air Quality Life Index (EPIC, Univ. of Chicago), India fact sheet, 2024</div>
+  </section>
+
+  <!-- 2 DEATHS -->
+  <section class="slide">
+    <div class="kick a"><i></i>The death toll</div>
+    <div class="rule"></div>
+    <div class="big a" style="--d:100;font-size:200px"><span class="hot" data-to="1670000">0</span></div>
+    <h1 class="a" style="--d:300">deaths in India linked to air pollution.</h1>
+    <p class="sub a" style="--d:500">In a single year: <b>2019.</b></p>
+    <div class="src a" style="--d:700">Source: India State-Level Disease Burden Initiative Air Pollution Collaborators, The Lancet Planetary Health, 2021 (GBD 2019)</div>
+  </section>
+
+  <!-- 3 SHARE OF DEATHS -->
+  <section class="slide">
+    <div class="kick a"><i></i>Share of all deaths</div>
+    <div class="rule"></div>
+    <h2 class="a" style="--d:100">Nearly <span class="hot">1 in 5</span> deaths in India.</h2>
+    <div class="grid" id="grid"></div>
+    <div class="legend a" style="--d:400">1 square = 1% of all deaths &nbsp;·&nbsp; <span class="hot"><span data-to="17.8" data-dec="1" data-delay="700">0</span>%</span></div>
+    <div class="src a" style="--d:600">Source: India State-Level Disease Burden Initiative, The Lancet Planetary Health, 2021 (GBD 2019)</div>
+  </section>
+
+  <!-- 4 DOSE -->
+  <section class="slide">
+    <div class="kick a"><i></i>The dose</div>
+    <div class="rule"></div>
+    <h2 class="a" style="--d:100">India's air is <span class="hot">8x</span> the WHO guideline. Delhi's, <span class="hot">17x</span>.</h2>
+    <div class="bars">
+      <div class="row a" style="--d:250"><div class="lab"><span>WHO guideline</span><span class="v" data-to="5">0</span></div>
+        <div class="track"><div class="bar" style="--w:5.93;--d:0"></div></div></div>
+      <div class="row a" style="--d:380"><div class="lab"><span>India average</span><span class="v hot" data-to="41.4" data-dec="1">0</span></div>
+        <div class="track"><div class="bar hot" style="--w:49.1;--d:150"></div></div></div>
+      <div class="row a" style="--d:510"><div class="lab"><span>Delhi</span><span class="v hot" data-to="84.3" data-dec="1">0</span></div>
+        <div class="track"><div class="bar hot" style="--w:100;--d:300"></div></div></div>
+    </div>
+    <div class="unit a" style="--d:650">Annual average PM2.5, µg/m³, 2022</div>
+    <div class="src a" style="--d:700">Source: Air Quality Life Index (EPIC, Univ. of Chicago), 2024</div>
+  </section>
+
+  <!-- 5 LIFE YEARS COMPARED -->
+  <section class="slide">
+    <div class="kick a"><i></i>Years of life lost</div>
+    <div class="rule"></div>
+    <h2 class="a" style="--d:100">Dirty air costs the average Indian more life than any of these.</h2>
+    <div class="bars" style="gap:30px">
+      <div class="row a" style="--d:250"><div class="lab"><span>Particulate pollution</span><span class="v hot"><span data-to="3.6" data-dec="1">0</span> yrs</span></div>
+        <div class="track"><div class="bar hot" style="--w:100;--d:0"></div></div></div>
+      <div class="row a" style="--d:360"><div class="lab"><span>Child &amp; maternal malnutrition</span><span class="v"><span data-to="1.6" data-dec="1">0</span> yrs</span></div>
+        <div class="track"><div class="bar" style="--w:44.4;--d:120"></div></div></div>
+      <div class="row a" style="--d:470"><div class="lab"><span>Tobacco use</span><span class="v"><span data-to="1.5" data-dec="1">0</span> yrs</span></div>
+        <div class="track"><div class="bar" style="--w:41.7;--d:240"></div></div></div>
+      <div class="row a" style="--d:580"><div class="lab"><span>Unsafe water &amp; sanitation</span><span class="v"><span data-to="8.4" data-dec="1">0</span> mo</span></div>
+        <div class="track"><div class="bar" style="--w:19.4;--d:360"></div></div></div>
+    </div>
+    <div class="src a" style="--d:700">Life expectancy lost vs. meeting the WHO PM2.5 guideline. Source: AQLI (EPIC, Univ. of Chicago), 2024</div>
+  </section>
+
+  <!-- 6 DELHI -->
+  <section class="slide">
+    <div class="kick a"><i></i>Delhi</div>
+    <div class="rule"></div>
+    <div class="big a" style="--d:100;font-size:330px"><span class="hot" data-to="7.8" data-dec="1">0</span><small>YEARS</small></div>
+    <h1 class="a" style="--d:300">of life a Delhi resident could gain if the air met the WHO guideline.</h1>
+    <div class="pill a" style="--d:520">PM2.5: 84.3 µg/m³ vs WHO 5</div>
+    <div class="src a" style="--d:700">Source: Air Quality Life Index (EPIC, Univ. of Chicago), 2024</div>
+  </section>
+
+  <!-- 7 CHILDREN -->
+  <section class="slide">
+    <div class="kick a"><i></i>The youngest lungs</div>
+    <div class="rule"></div>
+    <div class="big a" style="--d:100;font-size:300px"><span class="hot" data-to="464">0</span></div>
+    <h1 class="a" style="--d:300">children under five died every day from air-pollution-linked illness in India.</h1>
+    <p class="sub a" style="--d:520"><b><span data-to="169400" data-delay="520">0</span></b> in 2021 alone.</p>
+    <div class="src a" style="--d:700">Source: Health Effects Institute &amp; UNICEF, State of Global Air 2024 (data year 2021)</div>
+  </section>
+
+  <!-- 8 THE SHIFT -->
+  <section class="slide">
+    <div class="kick a"><i></i>The shift, 1990 to 2019</div>
+    <div class="rule"></div>
+    <h2 class="a" style="--d:100">Kitchen smoke is falling. Outdoor smog is <span class="hot">rising.</span></h2>
+    <div class="div">
+      <div class="axis a" style="--d:200"></div>
+      <div class="dlab l a" style="--d:300"><b>-<span data-to="64" data-delay="300">0</span>%</b>household air pollution</div>
+      <div class="dbar l" style="--d:200"><div class="fill"></div></div>
+      <div class="dbar r" style="--d:500"><div class="fill"></div></div>
+      <div class="dlab r a" style="--d:600"><b>+<span data-to="115" data-delay="600">0</span>%</b>outdoor particulate pollution</div>
+    </div>
+    <div class="unit a" style="--d:700;margin-top:150px">Change in death rate attributable to each source</div>
+    <div class="src a" style="--d:750">Source: India State-Level Disease Burden Initiative, The Lancet Planetary Health, 2021 (GBD 2019)</div>
+  </section>
+
+  <!-- 9 CLOSE -->
+  <section class="slide">
+    <div class="kick a"><i></i>The takeaway</div>
+    <div class="rule"></div>
+    <h2 class="a" style="--d:100">It can move. India's PM2.5 fell <span class="hot"><span data-to="19.3" data-dec="1" data-delay="100">0</span>%</span> in one year.</h2>
+    <div class="bars" style="margin-top:40px;gap:26px">
+      <div class="row a" style="--d:250"><div class="lab"><span>2021</span><span class="v"><span data-to="51.3" data-dec="1">0</span></span></div>
+        <div class="track"><div class="bar" style="--w:100"></div></div></div>
+      <div class="row a" style="--d:380"><div class="lab"><span>2022</span><span class="v hot"><span data-to="41.4" data-dec="1">0</span></span></div>
+        <div class="track"><div class="bar hot" style="--w:80.7;--d:150"></div></div></div>
+    </div>
+    <p class="sub a" style="--d:560">Clean air is measurable. So is every year we win back.</p>
+    <p class="sub a" style="--d:760;font-size:36px;color:var(--mute);font-family:var(--mono)">Follow for more stories told in data.</p>
+    <div class="src a" style="--d:800">Source: Air Quality Life Index (EPIC, Univ. of Chicago), 2024. µg/m³, annual average.</div>
+  </section>
+
+  <div id="ui">
+    <div id="prog"><i></i></div>
+    <div id="count">01 / 09</div>
+    <div id="hint">tap / &rarr; to advance</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length, cur = 0, busy = 0, token = 0;
+  var DUR = 760, EASE = 'cubic-bezier(.77,0,.18,1)';
+
+  function fit(){
+    var s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  // unit grid: 17 full squares + 0.8 of the 18th = 17.8%
+  var grid = document.getElementById('grid');
+  for (var i = 0; i < 100; i++){
+    var u = document.createElement('div');
+    u.className = 'u';
+    if (i < 18){ u.className += ' on'; u.style.setProperty('--d', i * 55); if (i === 17) u.style.setProperty('--f', 0.8); }
+    grid.appendChild(u);
+  }
+
+  // counters
+  var raf = new WeakMap();
+  function fmt(v, dec){ return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+  function runCounters(sl){
+    sl.querySelectorAll('[data-to]').forEach(function(el){
+      var to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec || 0, 10);
+      var delay = parseInt(el.dataset.delay || 0, 10) + 400, dur = 1500, t0 = null;
+      if (raf.get(el)) cancelAnimationFrame(raf.get(el));
+      el.textContent = fmt(0, dec);
+      function step(t){
+        if (t0 === null) t0 = t + delay;
+        var p = Math.max(0, Math.min(1, (t - t0) / dur));
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(to * e, dec);
+        if (p < 1) raf.set(el, requestAnimationFrame(step));
+      }
+      raf.set(el, requestAnimationFrame(step));
+    });
+  }
+
+  function enter(sl){ sl.classList.remove('in'); void sl.offsetWidth; sl.classList.add('in'); runCounters(sl); }
+
+  function ui(){
+    document.querySelector('#prog i').style.transform = 'scaleX(' + ((cur + 1) / N) + ')';
+    document.getElementById('count').textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+  }
+
+  function go(n){
+    if (n < 0 || n >= N || n === cur) return;
+    var dir = n > cur ? 1 : -1, from = slides[cur], to = slides[n], my = ++token;
+    slides.forEach(function(s){ if (s !== from && s !== to){ s.classList.remove('show','in'); s.style.transition='none'; } });
+    to.style.transition = 'none';
+    to.style.transform = 'translateY(' + (dir * 100) + '%)';
+    to.classList.add('show');
+    void to.offsetWidth;
+    to.style.transition = 'transform ' + DUR + 'ms ' + EASE;
+    from.style.transition = 'transform ' + DUR + 'ms ' + EASE + ', opacity ' + DUR + 'ms ' + EASE;
+    to.style.transform = 'translateY(0)';
+    from.style.transform = 'translateY(' + (-dir * 100) + '%)';
+    enter(to);
+    cur = n; ui();
+    setTimeout(function(){ if (my !== token) return; from.classList.remove('show','in'); }, DUR + 40);
+  }
+  function next(){ go(cur + 1); } function prev(){ go(cur - 1); }
+
+  var hinted = false;
+  function interacted(){ if (!hinted){ hinted = true; document.getElementById('hint').classList.add('gone'); } }
+
+  // input
+  var tx = 0, ty = 0, swiped = false;
+  document.addEventListener('touchstart', function(e){ var t = e.touches[0]; tx = t.clientX; ty = t.clientY; swiped = false; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){ swiped = true; interacted(); dx < 0 ? next() : prev(); e.preventDefault(); }
+  });
+  document.addEventListener('click', function(e){
+    if (swiped){ swiped = false; return; }
+    interacted();
+    if (e.clientX < window.innerWidth / 3) prev(); else next();
+  });
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown'){ e.preventDefault(); interacted(); next(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp'){ e.preventDefault(); interacted(); prev(); }
+    else if (k === 'f' || k === 'F'){
+      if (!document.fullscreenElement){ (document.documentElement.requestFullscreen || function(){}).call(document.documentElement); }
+      else if (document.exitFullscreen){ document.exitFullscreen(); }
+    }
+    else if (k === 'h' || k === 'H'){ document.body.classList.toggle('clean'); }
+  });
+
+  // smog particle field
+  var cv = document.getElementById('smog'), cx = cv.getContext('2d');
+  function sprite(r, g, b){
+    var c = document.createElement('canvas'); c.width = c.height = 128;
+    var x = c.getContext('2d'), gr = x.createRadialGradient(64,64,0,64,64,64);
+    gr.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',1)'); gr.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',0)');
+    x.fillStyle = gr; x.fillRect(0,0,128,128); return c;
+  }
+  var puff = sprite(120,112,104), ember = sprite(255,90,40), grit = sprite(200,190,180);
+  var P = [];
+  for (var j = 0; j < 70; j++) P.push({x:Math.random()*1080, y:Math.random()*1920, r:180+Math.random()*320, vx:(Math.random()-.5)*.25, vy:-.1-Math.random()*.25, a:.05+Math.random()*.08, s:puff, ph:Math.random()*6.28});
+  for (j = 0; j < 14; j++) P.push({x:Math.random()*1080, y:Math.random()*1920, r:260+Math.random()*300, vx:(Math.random()-.5)*.2, vy:-.08, a:.035+Math.random()*.035, s:ember, ph:Math.random()*6.28});
+  for (j = 0; j < 160; j++) P.push({x:Math.random()*1080, y:Math.random()*1920, r:4+Math.random()*7, vx:(Math.random()-.5)*.6, vy:-.2-Math.random()*.6, a:.25+Math.random()*.35, s:grit, ph:Math.random()*6.28});
+  function draw(t){
+    cx.clearRect(0,0,1080,1920);
+    for (var i = 0; i < P.length; i++){
+      var p = P[i];
+      p.x += p.vx + Math.sin(t/3000 + p.ph) * .15; p.y += p.vy;
+      if (p.y < -p.r) { p.y = 1920 + p.r; p.x = Math.random()*1080; }
+      if (p.x < -p.r) p.x = 1080 + p.r; if (p.x > 1080 + p.r) p.x = -p.r;
+      cx.globalAlpha = p.a;
+      cx.drawImage(p.s, p.x - p.r, p.y - p.r, p.r*2, p.r*2);
+    }
+    cx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  // start
+  slides[0].classList.add('show'); slides[0].style.transform = 'translateY(0)';
+  enter(slides[0]); ui();
+})();
+</script>
+</body>
+</html>

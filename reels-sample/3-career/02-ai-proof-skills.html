@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skills That Stay Valuable in the Age of AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --g:#39FF7A; --gd:#1E9E4C; --a:#FFB000; --dim:#5C7A66; --bg:#030805;
+    --mono:'JetBrains Mono','IBM Plex Mono','SFMono-Regular','Menlo','Consolas','Liberation Mono',monospace;
+    --crt:'VT323','JetBrains Mono','Consolas',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  body{cursor:pointer}
+  #stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:center center;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 45%, #0B1A10 0%, var(--bg) 70%);font-family:var(--mono);color:var(--g)}
+  /* CRT overlays */
+  #scan{position:absolute;inset:0;z-index:20;pointer-events:none;background:repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 2px, transparent 2px 5px)}
+  #vig{position:absolute;inset:0;z-index:21;pointer-events:none;background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.75) 100%)}
+  #roll{position:absolute;left:0;right:0;height:240px;z-index:19;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(57,255,122,.05),transparent);animation:roll 6s linear infinite}
+  @keyframes roll{from{transform:translateY(-260px)}to{transform:translateY(1940px)}}
+
+  /* window chrome */
+  #bar{position:absolute;left:60px;right:60px;top:200px;height:64px;border:3px solid var(--gd);border-bottom:none;display:flex;align-items:center;padding:0 24px;gap:16px;font-size:28px;color:var(--dim);z-index:3}
+  #bar b{width:18px;height:18px;border:3px solid var(--gd);display:inline-block}
+  #bar .t{margin-left:auto;letter-spacing:2px}
+  #frame{position:absolute;left:60px;right:60px;top:264px;bottom:346px;border:3px solid var(--gd);z-index:2}
+
+  .slide{position:absolute;left:60px;right:60px;top:264px;bottom:346px;padding:56px 54px;visibility:hidden;z-index:4;text-shadow:0 0 12px rgba(57,255,122,.55)}
+  .slide.active{visibility:visible}
+  /* screen-clear transition: CRT collapse to a line, then power back on */
+  .slide.leave{visibility:visible;animation:crtOff .42s cubic-bezier(.7,0,.9,.4) both}
+  @keyframes crtOff{0%{transform:scale(1,1);opacity:1;filter:brightness(1)}60%{transform:scale(1,.006);opacity:1;filter:brightness(3)}100%{transform:scale(0,.006);opacity:0;filter:brightness(4)}}
+  .slide.active.boot{animation:crtOn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:.32s}
+  @keyframes crtOn{0%{transform:scale(0,.006);opacity:0;filter:brightness(4)}35%{transform:scale(1,.006);opacity:1;filter:brightness(3)}100%{transform:scale(1,1);opacity:1;filter:brightness(1)}}
+
+  .ln{font-size:40px;line-height:1.42;white-space:pre-wrap;word-break:break-word;min-height:1.42em}
+  .p{color:var(--a)}
+  .p::before{content:"$ ";color:var(--g)}
+  .c{color:var(--dim);text-shadow:none}
+  .big{font-family:var(--mono);font-weight:800;font-size:84px;line-height:1.12;color:var(--g);margin:26px 0;letter-spacing:-1px}
+  .amb{color:var(--a);text-shadow:0 0 14px rgba(255,176,0,.55)}
+  .tag{display:inline;background:var(--g);color:var(--bg);text-shadow:none;padding:0 10px}
+  .src{position:absolute;left:54px;right:54px;bottom:40px;font-size:26px;color:var(--dim);text-shadow:none}
+  .gap{height:30px}
+  .box{border:3px dashed var(--gd);padding:30px 34px;margin-top:30px}
+  .ok{color:var(--g)} .ok::before{content:"[ OK ] ";color:var(--g)}
+  .warn::before{content:"[WARN] ";color:var(--a)}
+
+  .cur{display:inline-block;width:.6em;height:1.05em;background:var(--g);vertical-align:-0.15em;margin-left:4px;box-shadow:0 0 12px var(--g);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .meter{height:44px;border:3px solid var(--a);margin-top:16px;position:relative;overflow:hidden}
+  .meter i{position:absolute;left:0;top:0;bottom:0;width:39%;background:repeating-linear-gradient(90deg,var(--a) 0 22px,transparent 22px 30px);transform:scaleX(0);transform-origin:left;transition:transform 1.4s steps(14)}
+  .meter.go i{transform:scaleX(1)}
+
+  /* UI */
+  #prog{position:absolute;left:60px;right:60px;top:110px;z-index:22;font-family:var(--crt);font-size:46px;color:var(--a);letter-spacing:2px;text-shadow:0 0 10px rgba(255,176,0,.6);transition:opacity .3s;display:flex;justify-content:space-between}
+  #hint{position:absolute;left:0;right:0;bottom:250px;z-index:22;text-align:center;font-family:var(--crt);font-size:48px;color:var(--a);text-shadow:0 0 10px rgba(255,176,0,.6);transition:opacity .6s}
+  #hint.gone{opacity:0}
+  body.hideui #prog,body.hideui #hint{opacity:0 !important}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bar"><b></b><b></b><b></b><span class="t">~/career/future.sh</span></div>
+  <div id="frame"></div>
+
+  <!-- 1 HOOK -->
+  <section class="slide">
+    <div class="ln p" data-t="whoami"></div>
+    <div class="ln" data-t="student_or_fresher  // worried about AI"></div>
+    <div class="gap"></div>
+    <div class="ln p" data-t="./future --skills --ai-proof"></div>
+    <div class="big" data-t="Which skills will AI NOT replace?"></div>
+    <div class="ln c" data-t="# 6 to build, starting today"></div>
+  </section>
+
+  <!-- 2 FACT -->
+  <section class="slide">
+    <div class="ln p" data-t="cat wef_future_of_jobs_2025.txt"></div>
+    <div class="big amb" data-t="39% of core skills"></div>
+    <div class="ln" data-t="are expected to change by 2030."></div>
+    <div class="meter" data-meter><i></i></div>
+    <div class="gap"></div>
+    <div class="ln" data-t="Top core skill employers named: analytical thinking."></div>
+    <div class="src">Source: World Economic Forum, Future of Jobs Report 2025</div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <div class="ln p" data-t="skill --id 01"></div>
+    <div class="big" data-t="Problem framing"></div>
+    <div class="ln" data-t="AI answers questions. You decide which question is worth asking."></div>
+    <div class="box"><div class="ln c" data-t="# practice: before any task, write the problem in one sentence."></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <div class="ln p" data-t="skill --id 02"></div>
+    <div class="big" data-t="Clear writing"></div>
+    <div class="ln" data-t="Prompts, emails, docs, pitches. Clear writing is clear thinking, and AI rewards it."></div>
+    <div class="box"><div class="ln c" data-t="# practice: explain your project in 3 lines a 15-year-old gets."></div></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <div class="ln p" data-t="skill --id 03"></div>
+    <div class="big" data-t="Judgment"></div>
+    <div class="ln warn" data-t="AI can sound confident and still be wrong."></div>
+    <div class="ln ok" data-t="People who can check, verify and say no stay valuable."></div>
+    <div class="box"><div class="ln c" data-t="# practice: verify one AI answer a day against a real source."></div></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <div class="ln p" data-t="skill --id 04"></div>
+    <div class="big" data-t="Deep domain knowledge"></div>
+    <div class="ln" data-t="Finance, health, law, code, design. Pick one and go deep. Experts know what &quot;good&quot; looks like."></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <div class="ln p" data-t="skill --id 05"></div>
+    <div class="big" data-t="Working with people"></div>
+    <div class="ln" data-t="Trust, persuasion, leading a team, handling a tough client. Still very human work."></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide">
+    <div class="ln p" data-t="skill --id 06"></div>
+    <div class="big" data-t="Learning fast (with AI)"></div>
+    <div class="ln" data-t="Tools will keep changing. Treat AI as a tutor and a co-pilot, not a crutch."></div>
+    <div class="box"><div class="ln c" data-t="# practice: learn one new tool a month, ship one small project."></div></div>
+  </section>
+
+  <!-- 9 CLOSE -->
+  <section class="slide">
+    <div class="ln p" data-t="echo $TAKEAWAY"></div>
+    <div class="big" data-t="Don't compete with AI. Be the one who directs it."></div>
+    <div class="gap"></div>
+    <div class="ln ok" data-t="saved. follow for more career upgrades."></div>
+  </section>
+
+  <div id="roll"></div>
+  <div id="scan"></div>
+  <div id="vig"></div>
+  <div id="prog"><span id="pbar"></span><span id="pnum"></span></div>
+  <div id="hint">&gt; tap / &rarr; to advance_</div>
+</div>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var hint = document.getElementById('hint');
+  var pbar = document.getElementById('pbar'), pnum = document.getElementById('pnum');
+  var cur = -1, interacted = false, runId = 0, timers = [];
+
+  function fit(){
+    var s = Math.min(window.innerWidth/1080, window.innerHeight/1920);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  var cursor = document.createElement('span'); cursor.className = 'cur';
+
+  function later(fn, ms){ var t = setTimeout(fn, ms); timers.push(t); }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+
+  function typeSlide(slide, id){
+    var lines = Array.prototype.slice.call(slide.querySelectorAll('[data-t]'));
+    var meter = slide.querySelector('[data-meter]');
+    if(meter) meter.classList.remove('go');
+    lines.forEach(function(el){ el.textContent = ''; });
+    var li = 0;
+    function nextLine(){
+      if(id !== runId) return;
+      if(li >= lines.length){ return; }
+      var el = lines[li], txt = el.getAttribute('data-t'), ci = 0;
+      var isBig = el.classList.contains('big');
+      var isCmd = el.classList.contains('p');
+      var speed = isBig ? 38 : (isCmd ? 45 : 16);
+      el.appendChild(cursor);
+      (function tick(){
+        if(id !== runId) return;
+        ci++;
+        el.textContent = txt.slice(0, ci);
+        el.appendChild(cursor);
+        if(ci < txt.length){ later(tick, speed + (isCmd ? Math.random()*40 : 0)); }
+        else {
+          if(meter && meter.previousElementSibling === el){ meter.classList.add('go'); }
+          li++;
+          later(nextLine, isCmd ? 260 : 140);
+        }
+      })();
+    }
+    later(nextLine, 820);
+  }
+
+  function renderProg(){
+    var n = slides.length, filled = cur + 1, s = '[';
+    for(var i=0;i<n;i++){ s += i < filled ? '#' : '-'; }
+    pbar.textContent = s + ']';
+    pnum.textContent = String(cur+1).padStart(2,'0') + '/' + String(n).padStart(2,'0');
+  }
+
+  function go(n){
+    if(n < 0 || n >= slides.length || n === cur) return;
+    runId++; clearTimers();
+    var prev = slides[cur];
+    slides.forEach(function(s){ s.classList.remove('leave'); });
+    if(prev){ prev.classList.remove('active','boot'); prev.classList.add('leave'); }
+    var next = slides[n];
+    next.classList.remove('boot');
+    void next.offsetWidth;
+    next.classList.add('active','boot');
+    var myId = runId;
+    later(function(){ slides.forEach(function(s){ if(!s.classList.contains('active')) s.classList.remove('leave'); }); }, 460);
+    cur = n;
+    renderProg();
+    typeSlide(next, myId);
+  }
+  function mark(){ if(!interacted){ interacted = true; hint.classList.add('gone'); } }
+  function next(){ mark(); go(cur+1); }
+  function prev(){ mark(); go(cur-1); }
+
+  var suppress = false;
+  document.addEventListener('click', function(e){
+    if(suppress) return;
+    if(e.clientX < window.innerWidth/3) prev(); else next();
+  });
+  var tx=0, ty=0;
+  document.addEventListener('touchstart', function(e){ tx=e.changedTouches[0].clientX; ty=e.changedTouches[0].clientY; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){
+      suppress = true; setTimeout(function(){ suppress=false; }, 450);
+      if(dx < 0) next(); else prev();
+    }
+  }, {passive:true});
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'){ e.preventDefault(); next(); }
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){ e.preventDefault(); prev(); }
+    else if(k==='f'||k==='F'){
+      if(!document.fullscreenElement){ if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+      else if(document.exitFullscreen){ document.exitFullscreen(); }
+    }
+    else if(k==='h'||k==='H'){ document.body.classList.toggle('hideui'); }
+  });
+
+  go(0);
+})();
+</script>
+</body>
+</html>

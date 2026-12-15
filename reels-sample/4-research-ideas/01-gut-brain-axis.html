@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Gut-Brain Axis: Can Your Gut Bacteria Affect Your Mood?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Righteous&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f6e7c8; --sand:#efd49b; --mustard:#e2a530; --orange:#e3702a; --rust:#b4441f; --brown:#4e2a17; --olive:#8b8a37;
+  --groovy:'Shrikhand','Cooper Black','Cooper Std',Georgia,serif;
+  --round:'Righteous','Arial Rounded MT Bold','Trebuchet MS',sans-serif;
+  --body:'DM Sans','Avenir Next','Segoe UI',Helvetica,Arial,sans-serif;
+  --elastic:cubic-bezier(.34,1.56,.64,1);
+  --boing:cubic-bezier(.68,-0.55,.27,1.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#2b170c;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:50% 50%;overflow:hidden;background:var(--cream);color:var(--brown);font-family:var(--body)}
+
+/* ---------- slides & transitions ---------- */
+.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden;will-change:transform,opacity}
+.slide.active,.slide.out-fwd,.slide.out-back{visibility:visible}
+.slide.active{z-index:2}
+.slide.out-fwd,.slide.out-back{z-index:1}
+.slide.in-fwd{animation:inFwd .9s var(--elastic) both}
+.slide.in-back{animation:inBack .9s var(--elastic) both}
+.slide.out-fwd{animation:outFwd .6s cubic-bezier(.55,0,.75,.3) both}
+.slide.out-back{animation:outBack .6s cubic-bezier(.55,0,.75,.3) both}
+@keyframes inFwd{from{transform:translateX(105%) rotate(7deg) scale(.82)}to{transform:none}}
+@keyframes inBack{from{transform:translateX(-105%) rotate(-7deg) scale(.82)}to{transform:none}}
+@keyframes outFwd{to{transform:translateX(-30%) translateY(6%) rotate(-5deg) scale(.8);opacity:0}}
+@keyframes outBack{to{transform:translateX(30%) translateY(6%) rotate(5deg) scale(.8);opacity:0}}
+
+/* palettes */
+.bg-cream{background:var(--cream)}
+.bg-orange{background:var(--orange);color:var(--cream)}
+.bg-mustard{background:var(--mustard);color:var(--brown)}
+.bg-brown{background:var(--brown);color:var(--cream)}
+.bg-rust{background:var(--rust);color:var(--cream)}
+
+/* sunburst */
+.sun{position:absolute;left:50%;top:34%;width:3400px;height:3400px;margin:-1700px 0 0 -1700px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,var(--ray1) 0deg 7.5deg,transparent 7.5deg 15deg);opacity:.5;animation:spin 140s linear infinite}
+.bg-cream .sun{--ray1:#f0d59f}
+.bg-orange .sun{--ray1:#ea8440}
+.bg-mustard .sun{--ray1:#e9b54d}
+.bg-brown .sun{--ray1:#5d3520}
+.bg-rust .sun{--ray1:#c2532a}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* waves at the bottom (decorative, inside the platform UI zone) */
+.waves{position:absolute;left:0;bottom:0;width:100%;height:420px;pointer-events:none}
+.waves svg{position:absolute;left:0;width:2160px;height:300px;animation:drift 14s linear infinite}
+.waves svg:nth-child(1){bottom:130px;animation-duration:19s}
+.waves svg:nth-child(2){bottom:70px;animation-duration:15s;animation-direction:reverse}
+.waves svg:nth-child(3){bottom:0;animation-duration:12s}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-540px)}}
+
+/* content box: inside safe zone (top 10%, bottom 18%) */
+.content{position:absolute;left:96px;right:96px;top:215px;bottom:370px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;z-index:3}
+.content.center{align-items:center;text-align:center}
+
+/* staggered elastic entrances */
+.a{opacity:0}
+.slide.active .a{animation:pop .95s var(--elastic) both;animation-delay:calc(var(--d,0s) + .35s)}
+.slide.active .a.drop{animation-name:drop}
+.slide.active .a.swing{animation-name:swing;animation-duration:1.2s}
+.slide.active .a.grow{animation-name:grow}
+@keyframes pop{from{opacity:0;transform:translateY(70px) scale(.6) rotate(-4deg)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-140px) scale(1.2)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes swing{0%{opacity:0;transform:rotate(-18deg) scale(.4)}50%{opacity:1;transform:rotate(6deg) scale(1.06)}75%{transform:rotate(-3deg)}100%{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes grow{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+
+/* typography */
+.kicker{font-family:var(--round);font-size:44px;letter-spacing:.14em;text-transform:uppercase;padding:14px 34px;border-radius:999px;background:var(--brown);color:var(--sand);margin-bottom:46px}
+.bg-brown .kicker,.bg-rust .kicker{background:var(--mustard);color:var(--brown)}
+.groovy{font-family:var(--groovy);font-weight:400;line-height:.98;letter-spacing:-.005em}
+.h-xl{font-size:168px}
+.h-l{font-size:124px}
+.h-m{font-size:96px}
+.shadow3d{text-shadow:5px 5px 0 var(--mustard),10px 10px 0 var(--orange),15px 15px 0 var(--rust)}
+.bg-orange .shadow3d,.bg-rust .shadow3d{text-shadow:5px 5px 0 var(--mustard),10px 10px 0 var(--brown)}
+.bg-brown .shadow3d{color:var(--mustard);text-shadow:5px 5px 0 var(--orange),10px 10px 0 var(--rust)}
+.bg-mustard .shadow3d{text-shadow:5px 5px 0 var(--cream),10px 10px 0 var(--orange),15px 15px 0 var(--rust)}
+.body{font-family:var(--round);font-size:58px;line-height:1.22;margin-top:48px;max-width:880px}
+.body b{font-family:var(--groovy);font-weight:400;color:var(--rust)}
+.bg-orange .body b,.bg-rust .body b,.bg-brown .body b{color:var(--mustard)}
+.source{font-family:var(--body);font-size:26px;font-weight:500;letter-spacing:.02em;opacity:.75;margin-top:auto;padding-top:30px}
+.source:before{content:"Source: "}
+
+/* hook rainbow */
+.rainbow{width:760px;height:380px;margin:0 auto 10px}
+.rainbow path{fill:none;stroke-width:58;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.slide.active .rainbow path{animation:draw 1.3s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d) + .3s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* big number */
+.big{font-family:var(--groovy);font-size:300px;line-height:.9;color:var(--brown)}
+.bg-orange .big,.bg-rust .big{color:var(--cream)}
+.unit{font-family:var(--round);font-size:62px;margin-top:10px}
+
+/* serotonin ring */
+.ringwrap{position:relative;width:560px;height:560px;margin:0 auto}
+.ringwrap svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ringwrap circle{fill:none;stroke-width:64}
+.ring-bg{stroke:rgba(78,42,23,.18)}
+.ring-fg{stroke:var(--brown);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.slide.active .ring-fg{animation:ring 1.6s cubic-bezier(.22,1,.36,1) .55s both}
+@keyframes ring{to{stroke-dashoffset:.1}}
+.ringwrap .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--groovy);font-size:190px;color:var(--brown)}
+
+/* gut squiggle */
+.gut{width:820px;height:420px;margin:0 auto}
+.gut .tube{fill:none;stroke:var(--mustard);stroke-width:56;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.gut .tube2{fill:none;stroke:var(--orange);stroke-width:20;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.slide.active .gut .tube{animation:draw 1.6s cubic-bezier(.65,0,.35,1) .4s both}
+.slide.active .gut .tube2{animation:draw 1.6s cubic-bezier(.65,0,.35,1) .6s both}
+.gut .n{fill:var(--cream);transform-box:fill-box;transform-origin:center;opacity:0}
+.slide.active .gut .n{animation:blink 1.8s ease-in-out infinite;animation-delay:calc(var(--d) + 1.6s)}
+@keyframes blink{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+
+/* highway */
+.highway{width:880px;height:640px;margin:0 auto}
+.highway .road{fill:none;stroke:var(--cream);stroke-width:16;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.slide.active .highway .road{animation:draw 1.4s ease .5s both}
+.highway .car{fill:var(--mustard)}
+.highway .carDown{fill:var(--cream);opacity:.6}
+.hw-label{font-family:var(--round);font-size:40px;fill:var(--cream);letter-spacing:.1em}
+.pct{font-family:var(--groovy);color:var(--mustard)}
+
+/* cards */
+.cards{display:flex;flex-direction:column;gap:44px;width:100%;margin-top:40px}
+.card{background:var(--cream);color:var(--brown);border-radius:56px;padding:44px 50px;box-shadow:14px 14px 0 var(--brown);border:6px solid var(--brown)}
+.card:nth-child(2){background:var(--sand)}
+.card h3{font-family:var(--groovy);font-weight:400;font-size:64px;line-height:1;color:var(--rust);margin-bottom:16px}
+.card p{font-family:var(--round);font-size:46px;line-height:1.22}
+.card small{display:block;font-family:var(--body);font-size:24px;font-weight:500;opacity:.7;margin-top:18px}
+
+/* pills & sticker */
+.pills{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px}
+.pill{font-family:var(--groovy);font-size:64px;padding:20px 46px;border-radius:999px;background:var(--mustard);color:var(--brown);border:6px solid var(--cream)}
+.pill:nth-child(2){background:var(--orange);color:var(--cream)}
+.sticker{margin-top:60px;--r:-4deg;transform:rotate(-4deg);background:var(--cream);color:var(--rust);font-family:var(--round);font-size:46px;padding:26px 44px;border-radius:30px;border:6px dashed var(--rust)}
+.slide.active .sticker{animation-duration:1.3s}
+
+/* questions */
+.qs{list-style:none;width:100%;margin-top:44px;display:flex;flex-direction:column;gap:34px}
+.qs li{display:flex;gap:30px;align-items:center;font-family:var(--round);font-size:48px;line-height:1.16}
+.qs .b{flex:0 0 112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--groovy);font-size:64px;background:var(--mustard);color:var(--brown);box-shadow:6px 6px 0 var(--orange)}
+
+.follow{margin-top:70px;font-family:var(--round);font-size:44px;letter-spacing:.12em;text-transform:uppercase;border:5px solid currentColor;border-radius:999px;padding:20px 46px}
+.slide.active .follow{animation:pop .95s var(--elastic) both,bob 2.4s ease-in-out 2.2s infinite;animation-delay:calc(var(--d) + .35s),2.6s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* ---------- UI ---------- */
+.ui{transition:opacity .4s ease}
+#stage.clean .ui{opacity:0!important;pointer-events:none}
+#progress{position:absolute;left:0;right:0;top:120px;display:flex;justify-content:center;gap:16px;z-index:10}
+#progress i{display:block;width:22px;height:22px;border-radius:50%;background:rgba(78,42,23,.25);transition:all .5s var(--elastic)}
+#progress i.on{width:64px;border-radius:12px;background:var(--brown)}
+#stage.dark-ui #progress i{background:rgba(246,231,200,.35)}
+#stage.dark-ui #progress i.on{background:var(--cream)}
+#counter{position:absolute;right:56px;top:104px;font-family:var(--round);font-size:30px;z-index:10;opacity:.7}
+#stage.dark-ui #counter{color:var(--cream)}
+#hint{position:absolute;left:50%;bottom:400px;transform:translateX(-50%);font-family:var(--round);font-size:34px;letter-spacing:.12em;text-transform:uppercase;color:var(--brown);background:var(--cream);border:4px solid var(--brown);padding:14px 32px;border-radius:999px;z-index:10;animation:hintbob 1.6s ease-in-out infinite}
+#hint.gone{opacity:0;pointer-events:none}
+@keyframes hintbob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 HOOK -->
+  <section class="slide bg-cream" data-ui="light">
+    <div class="sun"></div>
+    <div class="content center">
+      <svg class="rainbow" viewBox="0 0 900 450" aria-hidden="true">
+        <path pathLength="1" d="M60 450 A390 390 0 0 1 840 450" stroke="#b4441f" style="--d:0s"/>
+        <path pathLength="1" d="M128 450 A322 322 0 0 1 772 450" stroke="#e3702a" style="--d:.12s"/>
+        <path pathLength="1" d="M196 450 A254 254 0 0 1 704 450" stroke="#e2a530" style="--d:.24s"/>
+        <path pathLength="1" d="M264 450 A186 186 0 0 1 636 450" stroke="#8b8a37" style="--d:.36s"/>
+      </svg>
+      <div class="kicker a drop" style="--d:.2s">Research idea</div>
+      <h1 class="groovy h-xl shadow3d a" style="--d:.45s;font-size:146px">Can your gut bacteria change your mood?</h1>
+    </div>
+    <div class="waves" aria-hidden="true">
+      <svg viewBox="0 0 2160 300" preserveAspectRatio="none"><path fill="#e2a530" d="M0 150 Q135 60 270 150 T540 150 T810 150 T1080 150 T1350 150 T1620 150 T1890 150 T2160 150 V300 H0Z"/></svg>
+      <svg viewBox="0 0 2160 300" preserveAspectRatio="none"><path fill="#e3702a" d="M0 150 Q135 60 270 150 T540 150 T810 150 T1080 150 T1350 150 T1620 150 T1890 150 T2160 150 V300 H0Z"/></svg>
+      <svg viewBox="0 0 2160 300" preserveAspectRatio="none"><path fill="#4e2a17" d="M0 150 Q135 60 270 150 T540 150 T810 150 T1080 150 T1350 150 T1620 150 T1890 150 T2160 150 V300 H0Z"/></svg>
+    </div>
+  </section>
+
+  <!-- 2 38 TRILLION -->
+  <section class="slide bg-orange" data-ui="dark">
+    <div class="sun"></div>
+    <div class="content">
+      <div class="kicker a drop" style="--d:0s">You're never alone</div>
+      <div class="big a" style="--d:.2s"><span data-count="38" data-delay=".5">0</span></div>
+      <div class="unit a" style="--d:.35s">trillion bacteria</div>
+      <p class="body a" style="--d:.55s">live in and on you, mostly in your gut. That's <b>roughly as many</b> as your own human cells.</p>
+      <div class="source a" style="--d:.8s">Sender, Fuchs &amp; Milo, PLOS Biology, 2016</div>
+    </div>
+    <div class="waves" aria-hidden="true">
+      <svg viewBox="0 0 2160 300" preserveAspectRatio="none"><path fill="#e2a530" d="M0 150 Q135 60 270 150 T540 150 T810 150 T1080 150 T1350 150 T1620 150 T1890 150 T2160 150 V300 H0Z"/></svg>
+      <svg viewBox="0 0 2160 300" preserveAspectRatio="none"><path fill="#b4441f" d="M0 150 Q135 60 270 150 T540 150 T810 150 T1080 150 T1350 150 T1620 150 T1890 150 T2160 150 V300 H0Z"/></svg>
+      <svg viewBox="0 0 2160 300" preserveAspectRatio="none"><path fill="#4e2a17" d="M0 150 Q135 60 270 150 T540 150 T810 150 T1080 150 T1350 150 T1620 150 T1890 150 T2160 150 V300 H0Z"/></svg>
+    </div>
+  </section>
+
+  <!-- 3 SECOND BRAIN -->
+  <section class="slide bg-brown" data-ui="dark">
+    <div class="sun"></div>
+    <div class="content center">
+      <svg class="gut a" style="--d:0s" viewBox="0 0 820 420" aria-hidden="true">
+        <path class="tube" pathLength="1" d="M70 90 H690 Q760 90 760 160 Q760 220 690 220 H130 Q60 220 60 290 Q60 350 130 350 H750"/>
+        <path class="tube2" pathLength="1" d="M70 90 H690 Q760 90 760 160 Q760 220 690 220 H130 Q60 220 60 290 Q60 350 130 350 H750"/>
+        <circle class="n" cx="200" cy="90" r="14" style="--d:0s"/><circle class="n" cx="420" cy="90" r="14" style="--d:.3s"/>
+        <circle class="n" cx="620" cy="90" r="14" style="--d:.6s"/><circle class="n" cx="560" cy="220" r="14" style="--d:.15s"/>
+        <circle class="n" cx="330" cy="220" r="14" style="--d:.45s"/><circle class="n" cx="250" cy="350" r="14" style="--d:.75s"/>
+        <circle class="n" cx="480" cy="350" r="14" style="--d:.9s"/><circle class="n" cx="680" cy="350" r="14" style="--d:.2s"/>
+      </svg>
+      <div class="kicker a drop" style="--d:.5s">Meet your "second brain"</div>
+      <h2 class="groovy h-m shadow3d a" style="--d:.7s">Your gut has its own nervous system</h2>
+      <p class="body a" style="--d:.9s">Hundreds of millions of neurons line your digestive tract.</p>
+      <div class="source a" style="--d:1.1s">Furness, Nat. Rev. Gastroenterol. Hepatol., 2012</div>
+    </div>
+  </section>
+
+  <!-- 4 SEROTONIN -->
+  <section class="slide bg-mustard" data-ui="light">
+    <div class="sun"></div>
+    <div class="content center">
+      <div class="kicker a drop" style="--d:0s">The "happy chemical"</div>
+      <div class="ringwrap a" style="--d:.15s">
+        <svg viewBox="0 0 560 560" aria-hidden="true"><circle class="ring-bg" cx="280" cy="280" r="240"/><circle class="ring-fg" pathLength="1" cx="280" cy="280" r="240"/></svg>
+        <div class="num">~<span data-count="90" data-delay=".55">0</span>%</div>
+      </div>
+      <p class="body a" style="--d:.5s">of your body's serotonin is made <b>in the gut</b>, and gut bacteria help control how much.</p>
+      <p class="body a" style="--d:.75s;font-size:44px;margin-top:28px">Twist: it mostly can't cross into the brain. The link is subtler.</p>
+      <div class="source a" style="--d:1s">Yano et al., Cell, 2015</div>
+    </div>
+  </section>
+
+  <!-- 5 VAGUS HIGHWAY -->
+  <section class="slide bg-rust" data-ui="dark">
+    <div class="sun"></div>
+    <div class="content center">
+      <div class="kicker a drop" style="--d:0s">A two-way highway</div>
+      <svg class="highway a" style="--d:.1s" viewBox="0 0 880 640" aria-hidden="true">
+        <g fill="none" stroke="#f6e7c8" stroke-width="12" stroke-linecap="round">
+          <path d="M330 120 q-70 -10 -70 -60 q0 -50 70 -50 q30 -35 90 -20 q60 -25 110 15 q70 0 70 55 q0 55 -70 60 Z" fill="#e2a530" stroke="#f6e7c8"/>
+          <path d="M300 560 H580 Q640 560 640 600 Q640 630 580 630 H300" stroke="#e2a530" stroke-width="30"/>
+        </g>
+        <path id="road" class="road" pathLength="1" d="M440 535 C 220 460, 660 360, 440 290 S 260 170, 440 135"/>
+        <circle class="car" r="16"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#road"/></animateMotion></circle>
+        <circle class="car" r="16"><animateMotion dur="2.2s" begin="-.55s" repeatCount="indefinite"><mpath href="#road"/></animateMotion></circle>
+        <circle class="car" r="16"><animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite"><mpath href="#road"/></animateMotion></circle>
+        <circle class="car" r="16"><animateMotion dur="2.2s" begin="-1.65s" repeatCount="indefinite"><mpath href="#road"/></animateMotion></circle>
+        <circle class="carDown" r="11"><animateMotion dur="4.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#road"/></animateMotion></circle>
+        <text class="hw-label" x="700" y="80" text-anchor="middle">BRAIN</text>
+        <text class="hw-label" x="760" y="610" text-anchor="middle">GUT</text>
+      </svg>
+      <p class="body a" style="--d:.5s;margin-top:20px">The vagus nerve links gut and brain. About <b>80%</b> of its fibres carry signals <b>up</b>, from gut to brain.</p>
+      <div class="source a" style="--d:.8s">Breit et al., Frontiers in Psychiatry, 2018</div>
+    </div>
+  </section>
+
+  <!-- 6 ANIMAL EVIDENCE -->
+  <section class="slide bg-orange" data-ui="dark">
+    <div class="sun"></div>
+    <div class="content">
+      <div class="kicker a drop" style="--d:0s">The lab clues</div>
+      <h2 class="groovy h-m shadow3d a" style="--d:.15s">Microbes can shape behaviour in animals</h2>
+      <div class="cards">
+        <div class="card a swing" style="--d:.45s;--r:-1.5deg">
+          <h3>Germ-free mice</h3>
+          <p>overreact to stress. Gut bacteria given early in life calm the response.</p>
+          <small>Source: Sudo et al., J. Physiology, 2004</small>
+        </div>
+        <div class="card a swing" style="--d:.75s;--r:1.5deg">
+          <h3>Transplanted mood?</h3>
+          <p>Rats given gut microbes from depressed people showed depression-like behaviour.</p>
+          <small>Source: Kelly et al., J. Psychiatric Research, 2016</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 HUMAN EVIDENCE -->
+  <section class="slide bg-brown" data-ui="dark">
+    <div class="sun"></div>
+    <div class="content">
+      <div class="kicker a drop" style="--d:0s">And in humans?</div>
+      <div class="big a" style="--d:.15s;color:var(--mustard);font-size:240px"><span data-count="1054" data-delay=".45">0</span></div>
+      <p class="body a" style="--d:.35s;margin-top:10px">people studied. Two gut bacteria were consistently <b>lower</b> in those with depression:</p>
+      <div class="pills">
+        <span class="pill a swing" style="--d:.6s">Coprococcus</span>
+        <span class="pill a swing" style="--d:.75s">Dialister</span>
+      </div>
+      <div class="sticker a swing" style="--d:1s">Correlation, not (yet) proof of cause</div>
+      <div class="source a" style="--d:1.15s">Valles-Colomer et al., Nature Microbiology, 2019</div>
+    </div>
+  </section>
+
+  <!-- 8 OPEN QUESTIONS -->
+  <section class="slide bg-mustard" data-ui="light">
+    <div class="sun"></div>
+    <div class="content">
+      <div class="kicker a drop" style="--d:0s">Still unanswered</div>
+      <h2 class="groovy h-m shadow3d a" style="--d:.15s">The big open questions</h2>
+      <ul class="qs">
+        <li class="a" style="--d:.4s"><span class="b">1</span>Do gut microbes change mood, or does mood (stress, diet, meds) change the gut?</li>
+        <li class="a" style="--d:.6s"><span class="b">2</span>Could "psychobiotics" ever treat depression?</li>
+        <li class="a" style="--d:.8s"><span class="b">3</span>Why do the same microbes affect people differently?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9 CLOSING -->
+  <section class="slide bg-cream" data-ui="light">
+    <div class="sun"></div>
+    <div class="content center">
+      <div class="kicker a drop" style="--d:0s">Takeaway</div>
+      <h2 class="groovy h-l shadow3d a" style="--d:.2s">Your mood might be a team effort</h2>
+      <p class="body a" style="--d:.5s">You, plus trillions of tiny roommates. Science is only starting to listen in.</p>
+      <div class="follow a" style="--d:.8s">Follow for more research ideas</div>
+    </div>
+    <div class="waves" aria-hidden="true">
+      <svg viewBox="0 0 2160 300" preserveAspectRatio="none"><path fill="#e2a530" d="M0 150 Q135 60 270 150 T540 150 T810 150 T1080 150 T1350 150 T1620 150 T1890 150 T2160 150 V300 H0Z"/></svg>
+      <svg viewBox="0 0 2160 300" preserveAspectRatio="none"><path fill="#e3702a" d="M0 150 Q135 60 270 150 T540 150 T810 150 T1080 150 T1350 150 T1620 150 T1890 150 T2160 150 V300 H0Z"/></svg>
+      <svg viewBox="0 0 2160 300" preserveAspectRatio="none"><path fill="#4e2a17" d="M0 150 Q135 60 270 150 T540 150 T810 150 T1080 150 T1350 150 T1620 150 T1890 150 T2160 150 V300 H0Z"/></svg>
+    </div>
+  </section>
+
+  <div id="progress" class="ui"></div>
+  <div id="counter" class="ui"></div>
+  <div id="hint" class="ui">Tap or &rarr; to advance</div>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var prog=document.getElementById('progress');
+  var counter=document.getElementById('counter');
+  var hint=document.getElementById('hint');
+  var cur=-1, swiped=false;
+
+  function fit(){
+    var s=Math.min(window.innerWidth/1080,window.innerHeight/1920);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  window.addEventListener('resize',fit); fit();
+
+  slides.forEach(function(){prog.appendChild(document.createElement('i'));});
+  var dots=prog.querySelectorAll('i');
+
+  function fmt(n,el){
+    var v=Math.round(n);
+    return el.dataset.sep==='no'?String(v):v.toLocaleString('en-US');
+  }
+  function countUp(slide){
+    slide.querySelectorAll('[data-count]').forEach(function(el){
+      var to=parseFloat(el.dataset.count), delay=(parseFloat(el.dataset.delay)||0)*1000, dur=1500;
+      var start=performance.now()+delay;
+      el.textContent='0';
+      function tick(t){
+        if(!slide.classList.contains('active')) return;
+        var p=Math.min(Math.max((t-start)/dur,0),1);
+        var e=1-Math.pow(1-p,4);
+        el.textContent=fmt(to*e,el);
+        if(p<1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function go(n){
+    if(n<0||n>=slides.length||n===cur) return;
+    var dir=n>cur?'fwd':'back';
+    if(cur>=0){
+      var old=slides[cur];
+      old.classList.remove('active','in-fwd','in-back','out-fwd','out-back');
+      void old.offsetWidth;
+      old.classList.add('out-'+dir);
+      clearTimeout(old._t);
+      old._t=setTimeout(function(){old.classList.remove('out-fwd','out-back');},700);
+    }
+    var nw=slides[n];
+    clearTimeout(nw._t);
+    nw.classList.remove('active','in-fwd','in-back','out-fwd','out-back');
+    void nw.offsetWidth;
+    nw.classList.add('active');
+    if(cur>=0) nw.classList.add('in-'+dir);
+    cur=n;
+    stage.classList.toggle('dark-ui',nw.dataset.ui==='dark');
+    for(var i=0;i<dots.length;i++) dots[i].classList.toggle('on',i===n);
+    counter.textContent=(n+1)+' / '+slides.length;
+    countUp(nw);
+  }
+  function next(){dismissHint();go(cur+1);}
+  function prev(){dismissHint();go(cur-1);}
+  function dismissHint(){hint.classList.add('gone');}
+
+  document.addEventListener('click',function(e){
+    if(swiped) return;
+    if(e.clientX<window.innerWidth/3) prev(); else next();
+  });
+  var tx=0,ty=0;
+  document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  document.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){
+      swiped=true; setTimeout(function(){swiped=false;},450);
+      if(dx<0) next(); else prev();
+    }
+  },{passive:true});
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='Spacebar'||k==='PageDown'){e.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();prev();}
+    else if(k==='f'||k==='F'){
+      if(document.fullscreenElement){document.exitFullscreen();}
+      else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(function(){});}
+    }
+    else if(k==='h'||k==='H'){stage.classList.toggle('clean');}
+  });
+
+  go(0);
+})();
+</script>
+</body>
+</html>

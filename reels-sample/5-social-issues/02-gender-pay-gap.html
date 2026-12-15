@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Gender Pay Gap: What the Research Says</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ece6d6; --paper2:#e2dbc8; --ink:#121110; --grey:#5d5850; --red:#c8191e;
+    --head:"Old Standard TT","Libre Caslon Text",Georgia,"Times New Roman",serif;
+    --body:"Libre Caslon Text",Georgia,"Times New Roman",serif;
+    --mono:"Space Mono","Courier New",Courier,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;background:#1b1a18;overflow:hidden;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+  #stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:center center;overflow:hidden;
+    background-color:var(--paper);color:var(--ink);font-family:var(--body)}
+  /* newsprint grain + fibres (inline SVG noise) */
+  #stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .27  0 0 0 .55 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>")}
+  #stage::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(130% 90% at 50% 40%,transparent 55%,rgba(80,60,30,.22) 100%)}
+
+  .slide{position:absolute;inset:0;z-index:2;padding:200px 80px 0;display:none}
+  .slide.on{display:block}
+  .slide.shake{animation:shake .22s steps(3) 1}
+  @keyframes shake{0%{transform:translate(6px,-4px) rotate(.25deg)}50%{transform:translate(-5px,3px)}100%{transform:none}}
+
+  /* masthead */
+  .mast{border-top:10px solid var(--ink);border-bottom:3px solid var(--ink);padding:14px 0 12px;display:flex;justify-content:space-between;
+    font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase}
+  .mast + .thin{height:0;border-bottom:1px solid var(--ink);margin-top:5px}
+  .kicker{font-family:var(--mono);font-size:28px;letter-spacing:.14em;text-transform:uppercase;margin-top:34px;display:inline-block;
+    background:var(--ink);color:var(--paper);padding:6px 14px}
+
+  h1{font-family:var(--head);font-weight:700;font-size:150px;line-height:.92;letter-spacing:-.02em;margin-top:26px;text-transform:uppercase}
+  h2{font-family:var(--head);font-weight:700;font-size:82px;line-height:1;letter-spacing:-.01em;margin-top:26px}
+  .dek{font-family:var(--body);font-style:italic;font-size:44px;line-height:1.25;margin-top:30px;color:#2a2723}
+  .huge{font-family:var(--head);font-weight:700;font-size:330px;line-height:.85;letter-spacing:-.04em;margin-top:30px}
+  .huge .u{font-size:.45em;vertical-align:top;margin-left:6px}
+  .red{color:var(--red)}
+  .rule{height:6px;background:var(--ink);margin:34px 0}
+  .rule.thin{height:2px}
+  .src{position:absolute;left:80px;right:80px;top:1478px;font-family:var(--mono);font-size:22px;line-height:1.4;color:var(--grey);
+    border-top:3px solid var(--ink);padding-top:12px}
+
+  /* stamp */
+  .stamp{position:absolute;right:70px;top:250px;z-index:5;font-family:var(--mono);font-weight:700;font-size:40px;letter-spacing:.12em;
+    color:var(--red);border:7px solid var(--red);padding:12px 22px;transform:rotate(-9deg);opacity:0;mix-blend-mode:multiply;text-transform:uppercase;
+    -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.7'/></filter><rect width='200' height='200' filter='url(%23g)'/></svg>");
+            mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.7'/></filter><rect width='200' height='200' filter='url(%23g)'/></svg>")}
+  .in .stamp{animation:thump .42s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--d,350) * 1ms)}
+  @keyframes thump{0%{opacity:0;transform:rotate(-16deg) scale(2.4)}60%{opacity:.95;transform:rotate(-9deg) scale(.94)}100%{opacity:.92;transform:rotate(-9deg) scale(1)}}
+
+  /* entrances: hard, print-like */
+  .a{opacity:0}
+  .in .a{animation:slam .38s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--d,0) * 1ms + 120ms)}
+  @keyframes slam{0%{opacity:0;transform:translateY(-26px) scale(1.06)}100%{opacity:1;transform:none}}
+  .in .type{animation:type .6s steps(14) both;animation-delay:calc(var(--d,0) * 1ms + 120ms)}
+  @keyframes type{from{clip-path:inset(0 100% 0 0);opacity:1}to{clip-path:inset(0 0 0 0);opacity:1}}
+  .in .rule.g{animation:ruleg .5s cubic-bezier(.7,0,.2,1) both;transform-origin:left;animation-delay:calc(var(--d,0) * 1ms + 120ms)}
+  @keyframes ruleg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* horizontal bars */
+  .hb{margin-top:40px}
+  .hb .r{margin-bottom:34px}
+  .hb .l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:32px;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+  .hb .t{height:96px;border:4px solid var(--ink);position:relative;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(18,17,16,.12) 10px 12px)}
+  .hb .f{position:absolute;left:0;top:0;bottom:0;width:calc(var(--w) * 1%);background:var(--ink);transform:scaleX(0);transform-origin:left}
+  .hb .f.red{background:var(--red)}
+  .in .hb .f{animation:ruleg .9s steps(9) both;animation-delay:calc(var(--d,0) * 1ms + 380ms)}
+
+  /* vertical bars */
+  .vb{display:flex;align-items:flex-end;gap:70px;height:620px;margin-top:40px;border-bottom:8px solid var(--ink);padding:0 40px}
+  .vb .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+  .vb .col{height:calc(var(--h) * 1%);background:var(--ink);transform:scaleY(0);transform-origin:bottom;position:relative}
+  .vb .col.red{background:var(--red)}
+  .vb .col.hatch{background:repeating-linear-gradient(135deg,var(--ink) 0 14px,transparent 14px 26px);border:5px solid var(--ink)}
+  .in .vb .col{animation:colg .9s steps(10) both;animation-delay:calc(var(--d,0) * 1ms + 380ms)}
+  @keyframes colg{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .vb .v{font-family:var(--mono);font-weight:700;font-size:66px;text-align:center;margin-bottom:8px}
+  .vb .n{position:absolute;bottom:-62px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:28px;text-transform:uppercase;letter-spacing:.1em}
+
+  /* block tally */
+  .tally{margin-top:40px}
+  .tally .r{display:flex;align-items:center;gap:24px;margin-bottom:40px}
+  .tally .n{width:200px;font-family:var(--mono);font-weight:700;font-size:32px;text-transform:uppercase}
+  .tally .blks{display:flex;gap:10px}
+  .tally .b{width:240px;height:120px;background:var(--ink);transform:scale(0)}
+  .tally .b.half{width:115px}
+  .tally .b.red{background:var(--red)}
+  .in .tally .b{animation:pop .3s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--d,0) * 1ms + 400ms)}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+
+  /* schematic chart */
+  svg.ch{display:block;margin-top:30px}
+  .in svg.ch .ln{animation:draw 1.4s cubic-bezier(.6,0,.3,1) both;animation-delay:.5s}
+  @keyframes draw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+
+  /* tick progress */
+  .ticks{display:grid;grid-template-columns:repeat(25,1fr);gap:6px;margin-top:40px}
+  .ticks i{height:64px;background:transparent;border:3px solid var(--ink);display:block;position:relative}
+  .ticks i.on::after{content:"";position:absolute;inset:-3px;background:var(--ink);transform:scaleY(0);transform-origin:bottom}
+  .ticks i.part::after{right:auto;width:calc(var(--p) * 100% + 3px)}
+  .in .ticks i.on::after{animation:colg .2s steps(2) both;animation-delay:calc(var(--d) * 1ms + 500ms)}
+
+  .quote{font-family:var(--head);font-size:74px;line-height:1.08;margin-top:30px}
+  .quote em{background:var(--ink);color:var(--paper);font-style:normal;padding:0 10px}
+  .cols{column-count:2;column-gap:44px;column-rule:2px solid var(--ink);font-size:32px;line-height:1.35;margin-top:30px;text-align:justify;hyphens:auto}
+
+  /* ink flash for hard cut */
+  #ink{position:absolute;inset:0;z-index:20;background:var(--ink);opacity:0;pointer-events:none}
+  #ink.hit{animation:ink .3s steps(3) both}
+  @keyframes ink{0%{opacity:1}34%{opacity:.85;clip-path:inset(0 0 40% 0)}67%{opacity:.5;clip-path:inset(60% 0 0 0)}100%{opacity:0}}
+
+  /* UI */
+  #ui{position:absolute;inset:0;z-index:30;pointer-events:none;transition:opacity .3s}
+  body.clean #ui{opacity:0}
+  #dots{position:absolute;left:80px;top:120px;display:flex;gap:10px}
+  #dots b{width:44px;height:10px;border:2px solid var(--ink);display:block}
+  #dots b.on{background:var(--ink)}
+  #pg{position:absolute;right:80px;top:110px;font-family:var(--mono);font-size:26px;font-weight:700}
+  #hint{position:absolute;left:0;right:0;top:1400px;text-align:center;font-family:var(--mono);font-size:30px;text-transform:uppercase;letter-spacing:.12em;
+    transition:opacity .5s}
+  #hint span{background:var(--ink);color:var(--paper);padding:8px 18px;animation:blink 1.2s steps(2) infinite}
+  #hint.gone{opacity:0}
+  @keyframes blink{50%{opacity:.4}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 HOOK -->
+  <section class="slide">
+    <div class="mast a"><span>The Gap Issue</span><span>Data Edition</span><span>No. 1</span></div><div class="thin"></div>
+    <div class="stamp" style="--d:700;top:420px">Extra</div>
+    <h1 class="a" style="--d:120">Same<br>work.<br><span class="red">Smaller</span><br>pay.</h1>
+    <div class="rule g" style="--d:350"></div>
+    <p class="dek a" style="--d:450">What the research really says about the gender pay gap, in seven numbers.</p>
+  </section>
+
+  <!-- 2 PAY GAP -->
+  <section class="slide">
+    <div class="mast a"><span>Wages</span><span>Worldwide</span><span>p. 2</span></div><div class="thin"></div>
+    <div class="kicker type" style="--d:100">The headline gap</div>
+    <div class="huge a" style="--d:200"><span class="red" data-to="20">0</span><span class="u">%</span></div>
+    <h2 class="a" style="--d:320">less pay for women than men, on average, worldwide.</h2>
+    <div class="hb">
+      <div class="r a" style="--d:420"><div class="l"><span>Men</span><span>100</span></div><div class="t"><div class="f" style="--w:100;--d:0"></div></div></div>
+      <div class="r a" style="--d:500"><div class="l"><span>Women</span><span class="red">about 80</span></div><div class="t"><div class="f red" style="--w:80;--d:150"></div></div></div>
+    </div>
+    <div class="stamp" style="--d:1300;top:560px">Approx.</div>
+    <div class="src a" style="--d:600">Source: International Labour Organization (ILO), Global Wage Report 2018/19</div>
+  </section>
+
+  <!-- 3 PARTICIPATION -->
+  <section class="slide">
+    <div class="mast a"><span>Work</span><span>Who is in it</span><span>p. 3</span></div><div class="thin"></div>
+    <div class="kicker type" style="--d:100">Labour force participation</div>
+    <h2 class="a" style="--d:220">Before pay, there's access. Far fewer women are in paid work at all.</h2>
+    <div class="vb">
+      <div class="c a" style="--d:320"><div class="v"><span data-to="72">0</span>%</div><div class="col" style="--h:72;--d:0"></div><div class="n">Men</div></div>
+      <div class="c a" style="--d:400"><div class="v red">&lt;<span data-to="47">0</span>%</div><div class="col red" style="--h:46.8;--d:150"></div><div class="n">Women</div></div>
+    </div>
+    <div class="src a" style="--d:600;top:1500px">Global rates; women "just under 47%". Source: ILO, "The barriers women face" (updated 2022)</div>
+  </section>
+
+  <!-- 4 UNPAID CARE -->
+  <section class="slide">
+    <div class="mast a"><span>Care</span><span>The unpaid shift</span><span>p. 4</span></div><div class="thin"></div>
+    <div class="kicker type" style="--d:100">Unpaid care &amp; housework</div>
+    <div class="huge a" style="--d:200;font-size:260px"><span class="red" data-to="2.5" data-dec="1">0</span><span class="u">x</span></div>
+    <h2 class="a" style="--d:320">the hours women spend on unpaid care and domestic work, compared with men.</h2>
+    <div class="tally">
+      <div class="r a" style="--d:400"><div class="n">Men</div><div class="blks"><div class="b" style="--d:0"></div></div></div>
+      <div class="r a" style="--d:460"><div class="n red">Women</div><div class="blks"><div class="b red" style="--d:150"></div><div class="b red" style="--d:300"></div><div class="b red half" style="--d:450"></div></div></div>
+    </div>
+    <div class="src a" style="--d:600">Global average. Source: UN DESA, The Sustainable Development Goals Report 2024 (Goal 5)</div>
+  </section>
+
+  <!-- 5 GOLDIN -->
+  <section class="slide">
+    <div class="mast a"><span>Research</span><span>Economic Sciences</span><span>p. 5</span></div><div class="thin"></div>
+    <div class="stamp" style="--d:500;top:300px;font-size:54px">Nobel 2023</div>
+    <div class="kicker type" style="--d:100">Claudia Goldin</div>
+    <p class="quote a" style="--d:250">She studied <em>200+ years</em> of US data.</p>
+    <div class="rule g" style="--d:380"></div>
+    <p class="quote a" style="--d:480;font-size:64px">Today, most of the gap is between men and women <span class="red">in the same job.</span></p>
+    <p class="quote a" style="--d:640;font-size:64px">It largely opens with the <em>first child.</em></p>
+    <div class="src a" style="--d:800">Source: Royal Swedish Academy of Sciences, Nobel Prize in Economic Sciences press release, 2023</div>
+  </section>
+
+  <!-- 6 CHILD PENALTY -->
+  <section class="slide">
+    <div class="mast a"><span>Parenthood</span><span>Denmark</span><span>p. 6</span></div><div class="thin"></div>
+    <div class="kicker type" style="--d:100">The child penalty</div>
+    <h2 class="a" style="--d:220">After children arrive, a gender earnings gap of about <span class="red"><span data-to="20" data-delay="200">0</span>%</span> opens. And stays.</h2>
+    <svg class="ch a" style="--d:320" width="920" height="560" viewBox="0 0 920 560">
+      <line x1="0" y1="500" x2="920" y2="500" stroke="#121110" stroke-width="6"/>
+      <line x1="360" y1="40" x2="360" y2="500" stroke="#121110" stroke-width="3" stroke-dasharray="10 10"/>
+      <text x="372" y="70" font-family="Space Mono,monospace" font-size="26" font-weight="700" fill="#121110">FIRST CHILD</text>
+      <path class="ln" d="M0 160 L360 160 L920 160" fill="none" stroke="#121110" stroke-width="12" stroke-dasharray="1200" stroke-dashoffset="1200"/>
+      <path class="ln" d="M0 168 L360 168 L420 250 L920 232" fill="none" stroke="#c8191e" stroke-width="12" stroke-dasharray="1200" stroke-dashoffset="1200"/>
+      <text x="915" y="140" text-anchor="end" font-family="Space Mono,monospace" font-size="30" font-weight="700" fill="#121110">MEN</text>
+      <text x="915" y="290" text-anchor="end" font-family="Space Mono,monospace" font-size="30" font-weight="700" fill="#c8191e">WOMEN</text>
+      <text x="0" y="545" font-family="Space Mono,monospace" font-size="24" fill="#5d5850">YEARS BEFORE</text>
+      <text x="920" y="545" text-anchor="end" font-family="Space Mono,monospace" font-size="24" fill="#5d5850">YEARS AFTER</text>
+    </svg>
+    <div class="src a" style="--d:600">Schematic of findings. Source: Kleven, Landais &amp; Søgaard, "Children and Gender Inequality: Evidence from Denmark", AEJ: Applied Economics, 2019</div>
+  </section>
+
+  <!-- 7 SHARE DUE TO CHILDREN -->
+  <section class="slide">
+    <div class="mast a"><span>Parenthood</span><span>Then vs now</span><span>p. 7</span></div><div class="thin"></div>
+    <div class="kicker type" style="--d:100">Share of the gap due to children</div>
+    <h2 class="a" style="--d:220">Children now explain <span class="red">most</span> of the gender earnings gap in Denmark.</h2>
+    <div class="vb" style="height:600px">
+      <div class="c a" style="--d:320"><div class="v">~<span data-to="40">0</span>%</div><div class="col hatch" style="--h:40;--d:0"></div><div class="n">1980</div></div>
+      <div class="c a" style="--d:400"><div class="v red">~<span data-to="80">0</span>%</div><div class="col red" style="--h:80;--d:150"></div><div class="n">2013</div></div>
+    </div>
+    <div class="src a" style="--d:600;top:1500px">Source: Kleven, Landais &amp; Søgaard, AEJ: Applied Economics, 2019</div>
+  </section>
+
+  <!-- 8 WEF -->
+  <section class="slide">
+    <div class="mast a"><span>Outlook</span><span>Global index</span><span>p. 8</span></div><div class="thin"></div>
+    <div class="kicker type" style="--d:100">Gender gap closed so far</div>
+    <div class="huge a" style="--d:200;font-size:250px"><span data-to="68.8" data-dec="1">0</span><span class="u">%</span></div>
+    <div class="ticks" id="ticks"></div>
+    <h2 class="a" style="--d:600">At this pace, full parity takes <span class="red"><span data-to="123" data-delay="600">0</span> years.</span></h2>
+    <div class="stamp" style="--d:1500;top:1300px;right:60px">Not in our lifetime</div>
+    <div class="src a" style="--d:700">Source: World Economic Forum, Global Gender Gap Report 2025</div>
+  </section>
+
+  <!-- 9 CLOSE -->
+  <section class="slide">
+    <div class="mast a"><span>Last word</span><span>The takeaway</span><span>p. 9</span></div><div class="thin"></div>
+    <h1 class="a" style="--d:120;font-size:120px">It's not<br>talent.<br><span class="red">It's time.</span></h1>
+    <div class="rule g" style="--d:350"></div>
+    <p class="dek a" style="--d:450">The gap follows who carries the care. Share the load, and the numbers move.</p>
+    <div class="rule thin g" style="--d:600"></div>
+    <p class="dek a" style="--d:700;font-family:var(--mono);font-style:normal;font-size:32px;text-transform:uppercase;letter-spacing:.08em">Follow for more stories in data.</p>
+    <div class="stamp" style="--d:950;top:1180px">Filed</div>
+  </section>
+
+  <div id="ink"></div>
+  <div id="ui">
+    <div id="dots"></div>
+    <div id="pg">01/09</div>
+    <div id="hint"><span>Tap / &rarr; to advance</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length, cur = -1;
+
+  function fit(){
+    var s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  // ticks: 100 cells, 68.8 filled
+  var tk = document.getElementById('ticks');
+  for (var i = 0; i < 100; i++){
+    var c = document.createElement('i');
+    if (i < 68){ c.className = 'on'; c.style.setProperty('--d', i * 14); }
+    else if (i === 68){ c.className = 'on part'; c.style.setProperty('--d', i * 14); c.style.setProperty('--p', .8); }
+    tk.appendChild(c);
+  }
+  var dots = document.getElementById('dots');
+  for (i = 0; i < N; i++) dots.appendChild(document.createElement('b'));
+
+  var timers = new WeakMap();
+  function fmt(v, d){ return d ? v.toFixed(d) : Math.round(v).toLocaleString('en-US'); }
+  function counters(sl){
+    sl.querySelectorAll('[data-to]').forEach(function(el){
+      var to = +el.dataset.to, d = +(el.dataset.dec || 0), delay = +(el.dataset.delay || 0) + 350, dur = 1100, t0 = null;
+      if (timers.get(el)) cancelAnimationFrame(timers.get(el));
+      el.textContent = fmt(0, d);
+      function step(t){
+        if (t0 === null) t0 = t + delay;
+        var p = Math.max(0, Math.min(1, (t - t0) / dur));
+        // ticker-style: stepped easing for a mechanical, printed feel
+        var e = Math.floor((1 - Math.pow(1 - p, 3)) * 24) / 24; if (p >= 1) e = 1;
+        el.textContent = fmt(to * e, d);
+        if (p < 1) timers.set(el, requestAnimationFrame(step));
+      }
+      timers.set(el, requestAnimationFrame(step));
+    });
+  }
+
+  function go(n){
+    if (n < 0 || n >= N || n === cur) return;
+    // hard cut + ink stamp
+    var ink = document.getElementById('ink');
+    ink.classList.remove('hit'); void ink.offsetWidth; ink.classList.add('hit');
+    slides.forEach(function(s){ s.classList.remove('on','in','shake'); });
+    var sl = slides[n];
+    sl.classList.add('on'); void sl.offsetWidth; sl.classList.add('in','shake');
+    counters(sl);
+    cur = n;
+    [].forEach.call(dots.children, function(b, j){ b.classList.toggle('on', j <= cur); });
+    document.getElementById('pg').textContent = String(cur + 1).padStart(2,'0') + '/' + String(N).padStart(2,'0');
+  }
+  function next(){ go(cur + 1); } function prev(){ go(cur - 1); }
+
+  var hinted = false;
+  function touched(){ if (!hinted){ hinted = true; document.getElementById('hint').classList.add('gone'); } }
+
+  var sx = 0, sy = 0, swiped = false;
+  document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){ swiped = true; touched(); if (dx < 0) next(); else prev(); e.preventDefault(); }
+  });
+  document.addEventListener('click', function(e){
+    if (swiped){ swiped = false; return; }
+    touched();
+    if (e.clientX < window.innerWidth / 3) prev(); else next();
+  });
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if (['ArrowRight','ArrowDown',' ','PageDown'].indexOf(k) > -1){ e.preventDefault(); touched(); next(); }
+    else if (['ArrowLeft','ArrowUp','PageUp'].indexOf(k) > -1){ e.preventDefault(); touched(); prev(); }
+    else if (k === 'f' || k === 'F'){
+      if (!document.fullscreenElement){ if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+      else if (document.exitFullscreen) document.exitFullscreen();
+    }
+    else if (k === 'h' || k === 'H') document.body.classList.toggle('clean');
+  });
+
+  go(0);
+  document.getElementById('ink').classList.remove('hit');
+})();
+</script>
+</body>
+</html>

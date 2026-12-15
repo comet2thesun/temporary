@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loneliness and Youth Mental Health, in Data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b2e34; --soft:#6c717a; --faint:#a3a8b0; --line:#c9cdd3; --blue:#2f6bff; --blue2:#9db8ff;
+    --sans:"DM Sans","Avenir Next","Segoe UI",Helvetica,Arial,system-ui,sans-serif;
+    --calm:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;background:#e9eaed;overflow:hidden;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+  #stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:center center;overflow:hidden;
+    color:var(--ink);font-family:var(--sans);
+    background:radial-gradient(90% 60% at 30% 20%,#ffffff 0%,rgba(255,255,255,0) 60%),
+               linear-gradient(170deg,#f5f6f8 0%,#e4e6ea 55%,#d5d8dd 100%)}
+  #dots{position:absolute;inset:0;width:1080px;height:1920px;z-index:1}
+  .slide{position:absolute;inset:0;z-index:2;padding:250px 110px 0;display:none}
+  .slide.on{display:block}
+
+  .a{opacity:0}
+  .in .a{animation:float 1.3s var(--calm) both;animation-delay:calc(var(--d,0) * 1ms + 150ms)}
+  @keyframes float{from{opacity:0;transform:translateY(30px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+
+  .eyebrow{font-size:30px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+  .eyebrow::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--blue);margin-right:16px;vertical-align:middle;transform:translateY(-3px)}
+  h1{font-weight:300;font-size:92px;line-height:1.08;letter-spacing:-.025em;margin-top:40px}
+  h1 b,h2 b{font-weight:500}
+  h2{font-weight:300;font-size:64px;line-height:1.15;letter-spacing:-.015em;margin-top:26px}
+  .muted{color:var(--faint)}
+  .blue{color:var(--blue)}
+  .num{font-weight:300;font-size:230px;line-height:.95;letter-spacing:-.05em;margin-top:40px;font-variant-numeric:tabular-nums}
+  .num small{font-size:.32em;letter-spacing:-.01em;margin-left:10px;color:var(--soft)}
+  .src{position:absolute;left:110px;right:110px;top:1500px;font-size:23px;line-height:1.45;color:var(--soft)}
+
+  /* soft horizontal bars */
+  .bars{margin-top:70px}
+  .bars .r{margin-bottom:46px}
+  .bars .l{display:flex;justify-content:space-between;align-items:baseline;font-size:34px;color:var(--soft);margin-bottom:14px}
+  .bars .l b{font-weight:500;font-size:48px;color:var(--ink)}
+  .bars .t{height:28px;border-radius:14px;background:rgba(43,46,52,.08);position:relative;overflow:hidden}
+  .bars .f{position:absolute;left:0;top:0;bottom:0;width:calc(var(--w) * 1%);border-radius:14px;background:#9aa0a9;transform:scaleX(0);transform-origin:left}
+  .bars .f.b{background:var(--blue)}
+  .in .bars .f{animation:grow 1.8s var(--calm) both;animation-delay:calc(var(--d,0) * 1ms + 600ms)}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .note{font-size:30px;color:var(--soft);margin-top:10px}
+
+  .legend{display:flex;gap:40px;font-size:28px;color:var(--soft);position:absolute;left:110px;top:1430px}
+  .legend i{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:12px;vertical-align:-2px}
+
+  /* fade through white */
+  #veil{position:absolute;inset:0;z-index:20;background:#fff;opacity:0;pointer-events:none}
+
+  #ui{position:absolute;inset:0;z-index:30;pointer-events:none;transition:opacity .6s}
+  body.clean #ui{opacity:0}
+  #prog{position:absolute;left:110px;top:150px;display:flex;gap:14px}
+  #prog i{width:12px;height:12px;border-radius:50%;background:rgba(43,46,52,.18);transition:background .8s,transform .8s}
+  #prog i.on{background:var(--blue);transform:scale(1.25)}
+  #hint{position:absolute;left:0;right:0;top:1380px;text-align:center;font-size:30px;color:var(--soft);letter-spacing:.04em;transition:opacity 1s}
+  #hint.gone{opacity:0}
+  #hint span{animation:breathe 3s ease-in-out infinite}
+  @keyframes breathe{50%{opacity:.35}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="dots" width="1080" height="1920"></canvas>
+
+  <!-- 1 HOOK -->
+  <section class="slide" data-mode="cluster">
+    <div class="eyebrow a">Loneliness</div>
+    <h1 class="a" style="--d:300"><span class="muted">We've never been more connected.</span></h1>
+    <h1 class="a" style="--d:1100;margin-top:20px">So why do so many of us feel <b class="blue">alone?</b></h1>
+  </section>
+
+  <!-- 2 ONE IN SIX -->
+  <section class="slide" data-mode="sixth">
+    <div class="eyebrow a">Worldwide</div>
+    <div class="num a" style="--d:200"><span class="blue">1</span> in 6</div>
+    <h2 class="a" style="--d:500">people around the world are affected by loneliness.</h2>
+    <div class="legend a" style="--d:1200"><span><i style="background:var(--blue)"></i>lonely</span><span><i style="background:#9aa0a9"></i>not lonely</span></div>
+    <div class="src a" style="--d:1000">Source: WHO Commission on Social Connection, "From loneliness to social connection", 2025</div>
+  </section>
+
+  <!-- 3 YOUTH -->
+  <section class="slide" data-mode="youth">
+    <div class="eyebrow a">Ages 13 to 29</div>
+    <div class="num a" style="--d:200;font-size:200px"><span class="blue"><span data-to="17">0</span>&ndash;<span data-to="21">0</span></span><small>%</small></div>
+    <h2 class="a" style="--d:500">of young people report feeling lonely. <b>The highest rates are among teenagers.</b></h2>
+    <div class="legend a" style="--d:1200"><span><i style="background:var(--blue)"></i>17%</span><span><i style="background:var(--blue2)"></i>up to 21%</span></div>
+    <div class="src a" style="--d:1000">Source: WHO Commission on Social Connection, 2025</div>
+  </section>
+
+  <!-- 4 TIME WITH FRIENDS -->
+  <section class="slide" data-mode="ambient">
+    <div class="eyebrow a">Time with friends, ages 15 to 24 (US)</div>
+    <h1 class="a" style="--d:250">In-person time with friends fell by nearly <b class="blue">70%.</b></h1>
+    <div class="bars">
+      <div class="r a" style="--d:500"><div class="l"><span>2003</span><span><b data-to="150">0</b> min / day</span></div><div class="t"><div class="f" style="--w:100"></div></div></div>
+      <div class="r a" style="--d:700"><div class="l"><span>2020</span><span><b class="blue" data-to="40">0</b> min / day</span></div><div class="t"><div class="f b" style="--w:26.7;--d:300"></div></div></div>
+    </div>
+    <div class="src a" style="--d:1000">Source: Kannan &amp; Veazie, SSM &ndash; Population Health, 2023 (American Time Use Survey), cited in US Surgeon General's Advisory on Loneliness, 2023</div>
+  </section>
+
+  <!-- 5 DEATHS -->
+  <section class="slide" data-mode="ring">
+    <div class="eyebrow a">The cost</div>
+    <div class="num a" style="--d:200;font-size:190px"><span data-to="871000">0</span></div>
+    <h2 class="a" style="--d:500">deaths a year are linked to loneliness. That's about <b class="blue">100 every hour.</b></h2>
+    <div class="src a" style="--d:1000">Source: WHO Commission on Social Connection, 2025</div>
+  </section>
+
+  <!-- 6 MORTALITY RISK -->
+  <section class="slide" data-mode="ambient">
+    <div class="eyebrow a">Meta-analysis, 2015</div>
+    <h1 class="a" style="--d:250">Disconnection raises the risk of an early death.</h1>
+    <div class="bars">
+      <div class="r a" style="--d:500"><div class="l"><span>Feeling lonely</span><b class="blue">+<span data-to="26">0</span>%</b></div><div class="t"><div class="f b" style="--w:81.3"></div></div></div>
+      <div class="r a" style="--d:650"><div class="l"><span>Social isolation</span><b>+<span data-to="29">0</span>%</b></div><div class="t"><div class="f" style="--w:90.6;--d:150"></div></div></div>
+      <div class="r a" style="--d:800"><div class="l"><span>Living alone</span><b>+<span data-to="32">0</span>%</b></div><div class="t"><div class="f" style="--w:100;--d:300"></div></div></div>
+    </div>
+    <div class="note a" style="--d:1000">Increased likelihood of mortality</div>
+    <div class="src a" style="--d:1000">Source: Holt-Lunstad, Smith, Baker, Harris &amp; Stephenson, Perspectives on Psychological Science, 2015</div>
+  </section>
+
+  <!-- 7 CONNECTION PROTECTS -->
+  <section class="slide" data-mode="together">
+    <div class="eyebrow a">The other side</div>
+    <div class="num a" style="--d:200"><span class="blue" data-to="50">0</span><small>%</small></div>
+    <h2 class="a" style="--d:500">greater likelihood of survival for people with stronger social relationships.</h2>
+    <div class="src a" style="--d:1000">148 studies, 308,849 people. Source: Holt-Lunstad, Smith &amp; Layton, PLoS Medicine, 2010</div>
+  </section>
+
+  <!-- 8 SCHOOL -->
+  <section class="slide" data-mode="ambient">
+    <div class="eyebrow a">At school</div>
+    <h1 class="a" style="--d:250">Lonely teenagers are <b class="blue"><span data-to="22">0</span>% more likely</b> to get lower grades.</h1>
+    <div class="bars">
+      <div class="r a" style="--d:600"><div class="l"><span>Not lonely</span><b>1.00</b></div><div class="t"><div class="f" style="--w:82"></div></div></div>
+      <div class="r a" style="--d:750"><div class="l"><span>Lonely</span><b class="blue">1.22</b></div><div class="t"><div class="f b" style="--w:100;--d:150"></div></div></div>
+    </div>
+    <div class="note a" style="--d:1000">Relative likelihood of lower grades or qualifications</div>
+    <div class="src a" style="--d:1000">Source: WHO Commission on Social Connection, 2025</div>
+  </section>
+
+  <!-- 9 CLOSE -->
+  <section class="slide" data-mode="pair">
+    <div class="eyebrow a">The takeaway</div>
+    <h1 class="a" style="--d:300">Connection is a health issue.</h1>
+    <h2 class="a" style="--d:1000">Send one message today. Make <b class="blue">one plan.</b> It counts.</h2>
+    <h2 class="a" style="--d:1700;font-size:36px;color:var(--soft);margin-top:60px">Follow for more stories told in data.</h2>
+  </section>
+
+  <div id="veil"></div>
+  <div id="ui">
+    <div id="prog"></div>
+    <div id="hint"><span>tap / &rarr; to advance</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length, cur = -1, busy = false, queued = null;
+  var veil = document.getElementById('veil');
+
+  function fit(){
+    var s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  var prog = document.getElementById('prog');
+  for (var i = 0; i < N; i++) prog.appendChild(document.createElement('i'));
+
+  /* ---------- dot field ---------- */
+  var cv = document.getElementById('dots'), cx = cv.getContext('2d');
+  var D = [], M = 100;
+  function rnd(a, b){ return a + Math.random() * (b - a); }
+  for (i = 0; i < M; i++) D.push({x:rnd(100,980), y:rnd(900,1450), tx:540, ty:1180, r:9, tr:9, a:0, ta:.7, c:0, tc:0, ph:rnd(0,6.28), sp:rnd(.4,1)});
+  var mode = 'cluster', modeT = 0;
+  var GREY = [154,160,169], BLUE = [47,107,255], PALE = [157,184,255];
+
+  function layout(m){
+    mode = m; modeT = performance.now();
+    var j, d;
+    for (j = 0; j < M; j++){ d = D[j]; d.tc = 0; d.ta = .75; d.tr = 9; d.drift = false; }
+    if (m === 'cluster' || m === 'pair'){
+      for (j = 0; j < M; j++){
+        d = D[j]; var ang = j * 2.39996, rad = Math.sqrt(j / M) * 170;
+        d.ox = Math.cos(ang) * rad; d.oy = Math.sin(ang) * rad;
+        d.tx = 540 + d.ox; d.ty = 1180 + d.oy; d.tr = 8;
+      }
+      if (m === 'pair'){
+        for (j = 0; j < M; j++){ d = D[j]; d.ta = .25; }
+        D[0].tc = 2; D[1].tc = 2; D[0].ta = D[1].ta = 1; D[0].tr = D[1].tr = 16;
+      }
+    } else if (m === 'sixth'){
+      // 60 dots: 10 lonely (1 in 6), drifting slightly away from the grid
+      var lonely = [3,10,17,24,31,38,45,52,57,8];
+      for (j = 0; j < M; j++){
+        d = D[j];
+        if (j < 60){
+          var col = j % 10, row = Math.floor(j / 10);
+          d.tx = 210 + col * 73; d.ty = 1000 + row * 72; d.tr = 15;
+          if (lonely.indexOf(j) > -1){ d.tc = 1; d.ta = 1; d.drift = true; } else d.drift = false;
+        } else { d.tx = rnd(60,1020); d.ty = rnd(1560,1900); d.ta = 0; d.drift = false; }
+      }
+    } else if (m === 'youth'){
+      // 100 dots: 17 blue + 4 pale (17-21%)
+      var order = [], k;
+      for (k = 0; k < 100; k++) order.push(k);
+      for (k = 99; k > 0; k--){ var q = Math.floor((k * 7919) % (k + 1)); var tmp = order[k]; order[k] = order[q]; order[q] = tmp; }
+      for (j = 0; j < M; j++){
+        d = D[j]; var c2 = j % 10, r2 = Math.floor(j / 10);
+        d.tx = 255 + c2 * 63; d.ty = 820 + r2 * 58; d.tr = 13; d.drift = false;
+      }
+      for (k = 0; k < 21; k++){ var dd = D[order[k]]; dd.tc = k < 17 ? 1 : 2.5; dd.ta = 1; }
+    } else if (m === 'ring'){
+      for (j = 0; j < M; j++){
+        d = D[j]; var an = -Math.PI / 2 + j / M * Math.PI * 2;
+        d.tx = 540 + Math.cos(an) * 260; d.ty = 1160 + Math.sin(an) * 260; d.tr = 8; d.ta = .55; d.drift = false;
+        d.idx = j;
+      }
+    } else if (m === 'together'){
+      var centers = [[300,1000],[780,1040],[540,1260],[260,1380],[820,1380]];
+      for (j = 0; j < M; j++){
+        d = D[j]; var cc = centers[j % 5], a2 = rnd(0, 6.28), rr = Math.sqrt(Math.random()) * 85;
+        d.tx = cc[0] + Math.cos(a2) * rr; d.ty = cc[1] + Math.sin(a2) * rr; d.tr = 8; d.ta = .9; d.tc = 1;
+      }
+    } else { // ambient
+      for (j = 0; j < M; j++){ d = D[j]; d.tx = rnd(40,1040); d.ty = rnd(220,1880); d.tr = rnd(4,9); d.ta = .16; d.drift = false; }
+    }
+  }
+
+  function mix(a, b, t){ return Math.round(a + (b - a) * t); }
+  function colour(c){
+    if (c <= 1) return [mix(GREY[0],BLUE[0],c), mix(GREY[1],BLUE[1],c), mix(GREY[2],BLUE[2],c)];
+    if (c <= 2) return BLUE;
+    return PALE;
+  }
+  function frame(t){
+    var el = (t - modeT) / 1000;
+    cx.clearRect(0, 0, 1080, 1920);
+    var j, d, tx, ty;
+    for (j = 0; j < M; j++){
+      d = D[j]; tx = d.tx; ty = d.ty;
+      if (mode === 'cluster' || mode === 'pair'){
+        // dots slowly drift apart from each other
+        var spread = mode === 'pair' ? 3.2 : 1 + Math.min(el, 14) * 0.065;
+        tx = 540 + d.ox * spread; ty = 1180 + d.oy * spread * (mode === 'pair' ? 1.4 : 1);
+        if (mode === 'pair' && j < 2){ var g = Math.min(el / 4, 1); tx = 540 + (j ? 1 : -1) * (180 - 160 * g); ty = 1240; }
+      }
+      if (d.drift){ var dr = Math.min(el, 10) * 6; tx += Math.cos(d.ph) * dr; ty += Math.sin(d.ph) * dr; }
+      var wob = 4 * d.sp;
+      tx += Math.sin(t / 2200 * d.sp + d.ph) * wob; ty += Math.cos(t / 2600 * d.sp + d.ph) * wob;
+      d.x += (tx - d.x) * 0.035; d.y += (ty - d.y) * 0.035;
+      d.r += (d.tr - d.r) * 0.05; d.a += (d.ta - d.a) * 0.04; d.c += (d.tc - d.c) * 0.05;
+    }
+    if (mode === 'together' || mode === 'pair'){
+      cx.lineWidth = 2;
+      for (j = 0; j < M; j++){
+        for (var k = j + 1; k < M; k++){
+          var a = D[j], b = D[k];
+          if (mode === 'pair' && !(j === 0 && k === 1)) continue;
+          var dx = a.x - b.x, dy = a.y - b.y, dist = dx * dx + dy * dy;
+          var lim = mode === 'pair' ? 400 * 400 : 70 * 70;
+          if (dist < lim){
+            var al = (1 - dist / lim) * (mode === 'pair' ? .9 : .35) * Math.min(a.a, b.a);
+            cx.strokeStyle = 'rgba(47,107,255,' + al.toFixed(3) + ')';
+            cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+          }
+        }
+      }
+    }
+    for (j = 0; j < M; j++){
+      d = D[j];
+      var alpha = d.a;
+      if (mode === 'ring'){ // one dot dims at a time, sweeping like a clock
+        var hand = (el * 12) % M, dd = (d.idx - hand + M) % M;
+        alpha = d.a * (dd < 1 ? .1 : (dd > M - 12 ? .4 + .6 * (M - dd) / 12 : 1));
+      }
+      if (alpha < .01) continue;
+      var col = colour(d.c);
+      cx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha.toFixed(3) + ')';
+      cx.beginPath(); cx.arc(d.x, d.y, Math.max(d.r, 1), 0, 6.2832); cx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- counters ---------- */
+  var rafs = new WeakMap();
+  function fmt(v){ return Math.round(v).toLocaleString('en-US'); }
+  function counters(sl){
+    sl.querySelectorAll('[data-to]').forEach(function(el){
+      var to = +el.dataset.to, t0 = null, delay = 700, dur = 2200;
+      if (rafs.get(el)) cancelAnimationFrame(rafs.get(el));
+      el.textContent = '0';
+      function step(t){
+        if (t0 === null) t0 = t + delay;
+        var p = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 4);
+        el.textContent = fmt(to * e);
+        if (p < 1) rafs.set(el, requestAnimationFrame(step));
+      }
+      rafs.set(el, requestAnimationFrame(step));
+    });
+  }
+
+  /* ---------- navigation: fade through white ---------- */
+  function show(n){
+    slides.forEach(function(s){ s.classList.remove('on','in'); });
+    var sl = slides[n];
+    sl.classList.add('on'); void sl.offsetWidth; sl.classList.add('in');
+    layout(sl.dataset.mode || 'ambient');
+    counters(sl);
+    cur = n;
+    [].forEach.call(prog.children, function(b, j){ b.classList.toggle('on', j === cur); });
+  }
+  function go(n){
+    if (n < 0 || n >= N || n === cur) return;
+    if (busy){ queued = n; return; }
+    busy = true;
+    var a1 = veil.animate([{opacity:0},{opacity:1}], {duration:420, easing:'cubic-bezier(.4,0,.6,1)', fill:'forwards'});
+    a1.onfinish = function(){
+      show(n);
+      var a2 = veil.animate([{opacity:1},{opacity:0}], {duration:480, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'});
+      a2.onfinish = function(){
+        busy = false;
+        if (queued !== null){ var q = queued; queued = null; go(q); }
+      };
+    };
+  }
+  function next(){ go((queued !== null ? queued : cur) + 1); }
+  function prev(){ go((queued !== null ? queued : cur) - 1); }
+
+  var hinted = false;
+  function first(){ if (!hinted){ hinted = true; document.getElementById('hint').classList.add('gone'); } }
+
+  var sx = 0, sy = 0, swiped = false;
+  document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){ swiped = true; first(); if (dx < 0) next(); else prev(); e.preventDefault(); }
+  });
+  document.addEventListener('click', function(e){
+    if (swiped){ swiped = false; return; }
+    first();
+    if (e.clientX < window.innerWidth / 3) prev(); else next();
+  });
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown'){ e.preventDefault(); first(); next(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp'){ e.preventDefault(); first(); prev(); }
+    else if (k === 'f' || k === 'F'){
+      if (!document.fullscreenElement){ if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+      else if (document.exitFullscreen) document.exitFullscreen();
+    }
+    else if (k === 'h' || k === 'H') document.body.classList.toggle('clean');
+  });
+
+  show(0);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

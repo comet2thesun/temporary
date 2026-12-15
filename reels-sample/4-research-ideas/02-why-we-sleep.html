@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Do We Sleep? Memory, Brain Cleaning and the Open Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#070720; --indigo:#14124a; --violet:#2c2370; --dusk:#4a3a8c;
+  --moon:#f4e8c6; --star:#e9e6ff; --lav:#b8b2ff; --mist:rgba(233,230,255,.62);
+  --serif:'Cormorant Garamond','Cormorant','Didot','Bodoni 72',Garamond,Georgia,serif;
+  --sans:'Jost','Futura','Avenir Next','Century Gothic','Segoe UI',Helvetica,sans-serif;
+  --dream:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#03030f;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:50% 50%;overflow:hidden;color:var(--star);font-family:var(--sans);font-weight:300;
+  background:radial-gradient(120% 70% at 50% 110%,#4b3b8f 0%,#251f68 38%,#120f42 66%,#070720 100%)}
+#sky{position:absolute;inset:0;width:1080px;height:1920px;z-index:0}
+.nebula{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;pointer-events:none;will-change:transform}
+.nebula.n1{width:900px;height:700px;left:-300px;top:200px;background:#5a3fb0;animation:neb 26s ease-in-out infinite alternate}
+.nebula.n2{width:800px;height:800px;right:-320px;top:900px;background:#24508f;animation:neb 32s ease-in-out infinite alternate-reverse}
+@keyframes neb{to{transform:translate(120px,-160px) scale(1.15)}}
+
+/* slides: crossfade + blur + depth */
+.slide{position:absolute;inset:0;z-index:2;visibility:hidden;opacity:0;will-change:transform,opacity,filter}
+.slide.active,.slide.leaving{visibility:visible}
+.slide.active{opacity:1}
+.slide.enter-f{animation:enterF 1s var(--dream) .12s both}
+.slide.enter-b{animation:enterB 1s var(--dream) .12s both}
+.slide.leave-f{animation:leaveF .75s cubic-bezier(.5,0,.75,0) both}
+.slide.leave-b{animation:leaveB .75s cubic-bezier(.5,0,.75,0) both}
+@keyframes enterF{from{opacity:0;transform:scale(.86);filter:blur(16px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes enterB{from{opacity:0;transform:scale(1.14);filter:blur(16px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes leaveF{to{opacity:0;transform:scale(1.22);filter:blur(18px)}}
+@keyframes leaveB{to{opacity:0;transform:scale(.8);filter:blur(18px)}}
+
+.content{position:absolute;left:110px;right:110px;top:215px;bottom:370px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.drift{animation:float 9s ease-in-out infinite}
+.drift.slow{animation-duration:13s;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+
+/* staggered dreamy entrances */
+.e{opacity:0}
+.slide.active .e{animation:rise 1.4s var(--dream) both;animation-delay:calc(var(--d,0s) + .45s)}
+@keyframes rise{from{opacity:0;transform:translateY(46px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+.slide.active .e.wide{animation-name:spread}
+@keyframes spread{from{opacity:0;letter-spacing:.7em;filter:blur(8px)}to{opacity:1;letter-spacing:.32em;filter:blur(0)}}
+
+.eyebrow{font-family:var(--sans);font-weight:400;font-size:32px;letter-spacing:.32em;text-transform:uppercase;color:var(--lav);margin-bottom:44px}
+.title{font-family:var(--serif);font-weight:300;font-size:150px;line-height:1.0;letter-spacing:-.01em;color:var(--moon)}
+.title i,.h i{font-style:italic;color:var(--lav)}
+.h{font-family:var(--serif);font-weight:300;font-size:104px;line-height:1.04;color:var(--moon)}
+.p{font-family:var(--sans);font-weight:300;font-size:50px;line-height:1.38;color:var(--mist);margin-top:44px;max-width:860px}
+.p em{font-style:normal;color:var(--star);font-weight:400}
+.rule{width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--lav),transparent);margin:46px auto 0;transform-origin:center}
+.slide.active .rule{animation:ruleIn 1.6s var(--dream) both;animation-delay:calc(var(--d,0s) + .45s)}
+@keyframes ruleIn{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+.src{margin-top:auto;padding-top:30px;font-family:var(--sans);font-size:25px;letter-spacing:.06em;color:rgba(233,230,255,.5)}
+.src:before{content:"Source \2014  "}
+.big{font-family:var(--serif);font-weight:300;font-size:320px;line-height:.9;color:var(--moon);text-shadow:0 0 60px rgba(244,232,198,.35)}
+.big small{font-size:.4em;font-style:italic;color:var(--lav)}
+
+/* hook moon */
+.moonbig{width:420px;height:420px;margin-bottom:70px;filter:drop-shadow(0 0 70px rgba(244,232,198,.45))}
+.slide.active .moonbig .shade{animation:wax 6s ease-in-out .6s infinite alternate}
+@keyframes wax{from{transform:translateX(0)}to{transform:translateX(-150px)}}
+
+/* day ring */
+.dayring{width:520px;height:520px;margin:10px auto 30px}
+.dayring circle{fill:none}
+.dayring .track{stroke:rgba(233,230,255,.14);stroke-width:2}
+.dayring .night{stroke:var(--moon);stroke-width:10;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:center}
+.slide.active .dayring .night{animation:arc 2.2s var(--dream) .7s both}
+@keyframes arc{to{stroke-dashoffset:.6667}}
+.dayring text{font-family:var(--serif);font-weight:300;font-size:150px;fill:var(--moon)}
+.dayring .lbl{font-family:var(--sans);font-size:26px;letter-spacing:.3em;fill:var(--lav)}
+
+/* replay */
+.replay{width:820px;height:380px;margin-top:20px}
+.replay .path{fill:none;stroke:rgba(184,178,255,.35);stroke-width:2;stroke-dasharray:6 10}
+.replay .cell{fill:var(--moon);opacity:.15;transform-box:fill-box;transform-origin:center}
+.slide.active .replay .cell{animation:fire 4s ease-in-out infinite;animation-delay:calc(var(--i) * .22s + 1s)}
+@keyframes fire{0%,100%{opacity:.15;transform:scale(1)}4%{opacity:1;transform:scale(1.8)}10%{opacity:.15;transform:scale(1)}
+  52%{opacity:.15;transform:scale(1)}54%{opacity:1;transform:scale(1.8)}58%{opacity:.15;transform:scale(1)}}
+.replay text{font-family:var(--sans);font-size:24px;letter-spacing:.28em;fill:var(--lav)}
+
+/* glymphatic */
+.cells{width:820px;height:380px;margin-top:10px}
+.cells .c{fill:rgba(184,178,255,.14);stroke:var(--lav);stroke-width:2;transform-box:fill-box;transform-origin:center}
+.slide.active .cells .c{animation:shrink 5s ease-in-out 1s infinite alternate}
+@keyframes shrink{to{transform:scale(.72)}}
+.cells .flow{fill:none;stroke:var(--moon);stroke-width:3;stroke-linecap:round;stroke-dasharray:14 26;opacity:0}
+.slide.active .cells .flow{animation:flow 2.2s linear infinite,fadeIn 2s ease 1.4s forwards}
+@keyframes flow{to{stroke-dashoffset:-80}}
+@keyframes fadeIn{to{opacity:.85}}
+
+/* slow-wave */
+.wavebox{width:860px;height:300px;overflow:hidden;position:relative;margin-top:20px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.wavebox svg{position:absolute;top:0;left:0;width:1720px;height:300px}
+.wavebox .w1{animation:slide 7s linear infinite}
+.wavebox .w2{animation:slide 7s linear infinite;opacity:.55}
+@keyframes slide{to{transform:translateX(-430px)}}
+.wavebox path{fill:none;stroke-linecap:round}
+
+/* plot twist */
+.year{font-family:var(--serif);font-style:italic;font-weight:300;font-size:250px;line-height:.9;color:var(--lav)}
+.vs{display:flex;gap:30px;margin-top:56px;width:100%}
+.vs div{flex:1;border:1px solid rgba(184,178,255,.35);border-radius:28px;padding:34px 26px;background:rgba(20,18,74,.35)}
+.vs b{display:block;font-family:var(--serif);font-weight:400;font-size:54px;color:var(--moon);margin-bottom:12px}
+.vs span{font-size:32px;line-height:1.3;color:var(--mist)}
+.vs small{display:block;margin-top:14px;font-size:22px;letter-spacing:.04em;color:rgba(233,230,255,.5)}
+
+/* jellyfish + questions */
+.jelly{width:220px;height:260px;margin-bottom:14px}
+.jelly .bell{fill:rgba(184,178,255,.16);stroke:var(--lav);stroke-width:3;transform-origin:110px 90px}
+.slide.active .jelly .bell{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1,1)}40%{transform:scale(.86,1.08)}}
+.jelly .tent{fill:none;stroke:var(--lav);stroke-width:2.5;stroke-linecap:round;opacity:.8}
+.slide.active .jelly .tents{animation:sway 2.6s ease-in-out infinite;transform-origin:110px 110px}
+@keyframes sway{0%,100%{transform:skewX(0)}50%{transform:skewX(6deg)}}
+.qs{list-style:none;margin-top:40px;display:flex;flex-direction:column;gap:30px;text-align:left;width:100%}
+.qs li{display:flex;gap:28px;align-items:baseline;font-family:var(--serif);font-weight:300;font-size:56px;line-height:1.12;color:var(--moon)}
+.qs li:before{content:"";flex:0 0 18px;height:18px;border-radius:50%;background:var(--lav);box-shadow:0 0 18px var(--lav);transform:translateY(-8px)}
+.note{font-size:30px;color:var(--mist);margin-top:18px}
+
+.follow{margin-top:70px;font-family:var(--sans);font-weight:400;font-size:30px;letter-spacing:.34em;text-transform:uppercase;color:var(--lav);padding-bottom:12px;border-bottom:1px solid rgba(184,178,255,.5)}
+
+/* UI */
+.ui{transition:opacity .6s ease}
+#stage.clean .ui{opacity:0!important}
+#moons{position:absolute;top:118px;left:0;right:0;display:flex;justify-content:center;gap:22px;z-index:5}
+#moons svg{width:30px;height:30px;opacity:.38;transition:opacity .8s ease,transform .8s var(--dream)}
+#moons svg.on{opacity:1;transform:scale(1.45)}
+#hint{position:absolute;left:0;right:0;bottom:410px;text-align:center;font-family:var(--sans);font-size:28px;letter-spacing:.36em;text-transform:uppercase;color:var(--lav);z-index:5;animation:breathe 3s ease-in-out infinite}
+#hint.gone{opacity:0}
+@keyframes breathe{0%,100%{opacity:.35}50%{opacity:.9}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="sky" width="1080" height="1920"></canvas>
+  <div class="nebula n1"></div><div class="nebula n2"></div>
+
+  <!-- 1 HOOK -->
+  <section class="slide">
+    <div class="content">
+      <svg class="moonbig e drift" style="--d:0s" viewBox="0 0 420 420" aria-hidden="true">
+        <defs>
+          <radialGradient id="mg" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".7" stop-color="#f4e8c6"/><stop offset="1" stop-color="#d8c89c"/></radialGradient>
+          <clipPath id="mc"><circle cx="210" cy="210" r="200"/></clipPath>
+        </defs>
+        <circle cx="210" cy="210" r="200" fill="url(#mg)"/>
+        <g fill="#d9c894" opacity=".55"><circle cx="150" cy="160" r="34"/><circle cx="260" cy="250" r="22"/><circle cx="230" cy="130" r="14"/><circle cx="170" cy="290" r="18"/></g>
+        <g clip-path="url(#mc)"><circle class="shade" cx="330" cy="200" r="215" fill="#120f42" opacity=".93"/></g>
+      </svg>
+      <div class="eyebrow e wide" style="--d:.3s">An open research question</div>
+      <h1 class="title e" style="--d:.55s">Why do we <i>sleep?</i></h1>
+      <p class="p e" style="--d:.85s">Every night you switch off for hours. Science still can't fully explain why.</p>
+    </div>
+  </section>
+
+  <!-- 2 A THIRD OF LIFE -->
+  <section class="slide">
+    <div class="content">
+      <div class="eyebrow e wide" style="--d:0s">Time spent unconscious</div>
+      <svg class="dayring e drift" style="--d:.15s" viewBox="0 0 520 520" aria-hidden="true">
+        <circle class="track" cx="260" cy="260" r="230"/>
+        <circle class="night" pathLength="1" cx="260" cy="260" r="230"/>
+        <text x="260" y="300" text-anchor="middle">1/3</text>
+        <text class="lbl" x="260" y="360" text-anchor="middle">OF YOUR LIFE</text>
+      </svg>
+      <p class="p e" style="--d:.5s">is spent asleep. And no animal has been convincingly shown to <em>skip sleep entirely</em>.</p>
+      <div class="src e" style="--d:.8s">Cirelli &amp; Tononi, PLOS Biology, 2008</div>
+    </div>
+  </section>
+
+  <!-- 3 NOT OPTIONAL -->
+  <section class="slide">
+    <div class="content">
+      <div class="eyebrow e wide" style="--d:0s">It's not optional</div>
+      <h2 class="h e" style="--d:.2s">Rats kept continuously awake <i>died within weeks.</i></h2>
+      <div class="rule" style="--d:.5s"></div>
+      <p class="p e" style="--d:.65s">Whatever sleep does, it seems vital. The puzzle is <em>what exactly</em> it's doing.</p>
+      <div class="src e" style="--d:.9s">Rechtschaffen et al., Science, 1983</div>
+    </div>
+  </section>
+
+  <!-- 4 MEMORY REPLAY -->
+  <section class="slide">
+    <div class="content">
+      <div class="eyebrow e wide" style="--d:0s">Idea one &middot; memory</div>
+      <h2 class="h e" style="--d:.2s">Your brain <i>replays</i> the day</h2>
+      <svg class="replay e" style="--d:.4s" viewBox="0 0 820 380" aria-hidden="true">
+        <path class="path" d="M80 290 C 200 80, 330 80, 410 190 S 620 320, 740 100"/>
+        <circle class="cell" style="--i:0" cx="80" cy="290" r="18"/>
+        <circle class="cell" style="--i:1" cx="190" cy="140" r="18"/>
+        <circle class="cell" style="--i:2" cx="320" cy="110" r="18"/>
+        <circle class="cell" style="--i:3" cx="410" cy="190" r="18"/>
+        <circle class="cell" style="--i:4" cx="530" cy="270" r="18"/>
+        <circle class="cell" style="--i:5" cx="650" cy="230" r="18"/>
+        <circle class="cell" style="--i:6" cx="740" cy="100" r="18"/>
+        <text x="410" y="365" text-anchor="middle">AWAKE &#8594; ASLEEP &#8594; SAME PATTERN</text>
+      </svg>
+      <p class="p e" style="--d:.65s">Neurons that fired as rats explored fired again, in order, while they slept. A clue that sleep <em>files memories</em>.</p>
+      <div class="src e" style="--d:.9s">Wilson &amp; McNaughton, Science, 1994</div>
+    </div>
+  </section>
+
+  <!-- 5 GLYMPHATIC -->
+  <section class="slide">
+    <div class="content">
+      <div class="eyebrow e wide" style="--d:0s">Idea two &middot; cleaning</div>
+      <h2 class="h e" style="--d:.2s">A night shift that <i>washes</i> the brain?</h2>
+      <svg class="cells e" style="--d:.4s" viewBox="0 0 820 380" aria-hidden="true">
+        <circle class="c" cx="150" cy="120" r="80"/><circle class="c" cx="340" cy="100" r="74"/><circle class="c" cx="530" cy="125" r="82"/><circle class="c" cx="710" cy="105" r="70"/>
+        <circle class="c" cx="240" cy="275" r="78"/><circle class="c" cx="440" cy="280" r="80"/><circle class="c" cx="640" cy="270" r="76"/>
+        <path class="flow" d="M20 200 C 140 220, 200 180, 300 195 S 480 210, 560 195 S 720 185, 800 200"/>
+        <path class="flow" d="M20 40 C 160 30, 240 60, 430 45 S 680 30, 800 40" style="animation-delay:-.7s,1.6s"/>
+        <path class="flow" d="M20 350 C 160 365, 260 340, 430 355 S 680 370, 800 350" style="animation-delay:-1.3s,1.8s"/>
+      </svg>
+      <p class="p e" style="--d:.65s">In sleeping mice, space between brain cells grew <em>~60%</em>, and waste like beta-amyloid cleared faster.</p>
+      <div class="src e" style="--d:.9s">Xie et al., Science, 2013</div>
+    </div>
+  </section>
+
+  <!-- 6 HUMANS -->
+  <section class="slide">
+    <div class="content">
+      <div class="eyebrow e wide" style="--d:0s">In humans, too?</div>
+      <h2 class="h e" style="--d:.2s">Slow <i>waves</i> of fluid</h2>
+      <div class="wavebox e" style="--d:.4s" aria-hidden="true">
+        <svg class="w1" viewBox="0 0 1720 300"><path stroke="#f4e8c6" stroke-width="4" d="M0 150 C 107 40, 108 40, 215 150 S 323 260, 430 150 S 537 40, 645 150 S 753 260, 860 150 S 967 40, 1075 150 S 1183 260, 1290 150 S 1397 40, 1505 150 S 1613 260, 1720 150"/></svg>
+        <svg class="w2" viewBox="0 0 1720 300"><path stroke="#b8b2ff" stroke-width="3" d="M0 190 C 107 90, 108 90, 215 190 S 323 290, 430 190 S 537 90, 645 190 S 753 290, 860 190 S 967 90, 1075 190 S 1183 290, 1290 190 S 1397 90, 1505 190 S 1613 290, 1720 190"/></svg>
+      </div>
+      <p class="p e" style="--d:.65s">During deep sleep, pulses of fluid flow through the human brain in rhythm with its slow electrical waves.</p>
+      <div class="src e" style="--d:.9s">Fultz et al., Science, 2019</div>
+    </div>
+  </section>
+
+  <!-- 7 PLOT TWIST -->
+  <section class="slide">
+    <div class="content">
+      <div class="eyebrow e wide" style="--d:0s">Plot twist</div>
+      <div class="year e" style="--d:.2s">2024</div>
+      <h2 class="h e" style="--d:.4s;font-size:84px;margin-top:20px">A new mouse study found clearance was <i>lower</i> during sleep</h2>
+      <div class="vs">
+        <div class="e" style="--d:.65s"><b>2013</b><span>Sleep speeds up brain cleaning</span><small>Xie et al., Science</small></div>
+        <div class="e" style="--d:.8s"><b>2024</b><span>Sleep may slow it down</span><small>Miao et al., Nature Neuroscience</small></div>
+      </div>
+      <p class="p e" style="--d:1s;font-size:42px">Different methods, different answers. The debate is wide open.</p>
+    </div>
+  </section>
+
+  <!-- 8 OPEN QUESTIONS -->
+  <section class="slide">
+    <div class="content">
+      <svg class="jelly e drift slow" style="--d:0s" viewBox="0 0 220 260" aria-hidden="true">
+        <path class="bell" d="M20 110 C 20 30, 200 30, 200 110 C 170 98, 140 118, 110 104 C 80 118, 50 98, 20 110 Z"/>
+        <g class="tents">
+          <path class="tent" d="M50 112 C 40 160, 62 200, 48 250"/><path class="tent" d="M85 112 C 78 165, 98 205, 84 250"/>
+          <path class="tent" d="M135 112 C 128 165, 146 205, 136 250"/><path class="tent" d="M170 112 C 162 160, 182 200, 172 250"/>
+        </g>
+      </svg>
+      <p class="note e" style="--d:.15s">Even brainless jellyfish show sleep-like rest.<br><span style="font-size:23px;opacity:.75">Source &mdash; Nath et al., Current Biology, 2017</span></p>
+      <div class="eyebrow e wide" style="--d:.35s;margin:50px 0 0">Still unanswered</div>
+      <ul class="qs">
+        <li class="e" style="--d:.55s">Does sleep have one core purpose, or many?</li>
+        <li class="e" style="--d:.75s">Does it really clean the brain?</li>
+        <li class="e" style="--d:.95s">Why would a creature with no brain need it?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9 CLOSING -->
+  <section class="slide">
+    <div class="content">
+      <div class="eyebrow e wide" style="--d:0s">Takeaway</div>
+      <h2 class="title e" style="--d:.25s;font-size:120px">Sleep isn't wasted time.</h2>
+      <p class="p e" style="--d:.6s">It's one of biology's deepest <em>unsolved</em> mysteries, and you take part in it every night.</p>
+      <div class="rule" style="--d:.9s"></div>
+      <div class="follow e" style="--d:1.1s">Follow for more open questions</div>
+    </div>
+  </section>
+
+  <div id="moons" class="ui" aria-hidden="true"></div>
+  <div id="hint" class="ui">Tap &middot; or press &rarr;</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var moonsBox=document.getElementById('moons');
+  var hint=document.getElementById('hint');
+  var index=-1, swipeLock=false;
+
+  /* ---- scale the 1080x1920 stage ---- */
+  function fit(){
+    var s=Math.min(innerWidth/1080,innerHeight/1920);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  addEventListener('resize',fit); fit();
+
+  /* ---- moon-phase progress: new crescent to full moon ---- */
+  var NS='http://www.w3.org/2000/svg';
+  function moonPath(f,r){
+    var rx=Math.abs(1-2*f)*r, sweep=f<0.5?0:1;
+    return 'M15 '+(15-r)+' A'+r+' '+r+' 0 0 1 15 '+(15+r)+' A'+rx.toFixed(2)+' '+r+' 0 0 '+sweep+' 15 '+(15-r)+'Z';
+  }
+  slides.forEach(function(_,i){
+    var f=0.12+0.88*(i/(slides.length-1));
+    var svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 30 30');
+    var base=document.createElementNS(NS,'circle');
+    base.setAttribute('cx','15');base.setAttribute('cy','15');base.setAttribute('r','13');
+    base.setAttribute('fill','rgba(184,178,255,.18)');base.setAttribute('stroke','rgba(184,178,255,.5)');base.setAttribute('stroke-width','1');
+    var lit=document.createElementNS(NS,'path');
+    lit.setAttribute('d',f>=0.999?'M15 2 A13 13 0 1 1 14.99 2Z':moonPath(f,13)); lit.setAttribute('fill','#f4e8c6');
+    svg.appendChild(base); svg.appendChild(lit); moonsBox.appendChild(svg);
+  });
+  var moons=moonsBox.querySelectorAll('svg');
+
+  /* ---- canvas starfield with parallax drift + warp ---- */
+  var cv=document.getElementById('sky'), ctx=cv.getContext('2d');
+  var W=1080,H=1920,CX=W/2,CY=H*0.45, stars=[];
+  for(var i=0;i<420;i++){
+    var z=Math.random();
+    stars.push({x:Math.random()*W,y:Math.random()*H,z:z,r:0.6+z*2.2,tw:Math.random()*Math.PI*2,ts:0.6+Math.random()*1.6});
+  }
+  var warp=0, warpDir=1, warpStart=-1, WARP_MS=950, last=performance.now();
+  function triggerWarp(dir){warpDir=dir;warpStart=performance.now();}
+  function frame(t){
+    var dt=Math.min(50,t-last); last=t;
+    if(warpStart>=0){
+      var p=(t-warpStart)/WARP_MS;
+      if(p>=1){warp=0;warpStart=-1;} else {warp=Math.sin(Math.PI*p);}
+    }
+    ctx.clearRect(0,0,W,H);
+    for(var k=0;k<stars.length;k++){
+      var s=stars[k];
+      /* slow parallax drift: nearer stars move faster */
+      s.y-=(0.012+s.z*0.05)*dt;
+      s.x+=(0.004+s.z*0.012)*dt;
+      var px=s.x, py=s.y;
+      if(warp>0){
+        var dx=s.x-CX, dy=s.y-CY, d=Math.sqrt(dx*dx+dy*dy)||1;
+        var v=warp*(0.4+s.z*1.6)*dt*warpDir*(0.6+d/900);
+        s.x+=dx/d*v; s.y+=dy/d*v;
+        var trail=warp*(18+s.z*70)*warpDir;
+        px=s.x-dx/d*trail; py=s.y-dy/d*trail;
+      }
+      if(s.y<-20) s.y+=H+40; if(s.y>H+20) s.y-=H+40;
+      if(s.x<-20) s.x+=W+40; if(s.x>W+20) s.x-=W+40;
+      var a=(0.35+0.65*s.z)*(0.65+0.35*Math.sin(s.tw+t*0.001*s.ts));
+      if(warp>0.05){
+        ctx.strokeStyle='rgba(233,230,255,'+Math.min(1,a+warp*0.3)+')';
+        ctx.lineWidth=s.r; ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(s.x,s.y); ctx.stroke();
+      } else {
+        ctx.fillStyle='rgba(233,230,255,'+a+')';
+        ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.2832); ctx.fill();
+        if(s.z>0.93){ctx.fillStyle='rgba(244,232,198,'+(a*0.18)+')';ctx.beginPath();ctx.arc(s.x,s.y,s.r*4,0,6.2832);ctx.fill();}
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---- slide control ---- */
+  function show(n){
+    if(n<0||n>=slides.length||n===index) return;
+    var fwd=n>index;
+    if(index>=0){
+      var out=slides[index];
+      out.classList.remove('active','enter-f','enter-b','leave-f','leave-b');
+      void out.offsetWidth;
+      out.classList.add('leaving',fwd?'leave-f':'leave-b');
+      clearTimeout(out._timer);
+      out._timer=setTimeout(function(){out.classList.remove('leaving','leave-f','leave-b');},800);
+      triggerWarp(fwd?1:-1);
+    }
+    var inn=slides[n];
+    clearTimeout(inn._timer);
+    inn.classList.remove('active','leaving','enter-f','enter-b','leave-f','leave-b');
+    void inn.offsetWidth;
+    inn.classList.add('active');
+    if(index>=0) inn.classList.add(fwd?'enter-f':'enter-b');
+    index=n;
+    for(var m=0;m<moons.length;m++) moons[m].classList.toggle('on',m===n);
+  }
+  function step(d){hint.classList.add('gone');show(index+d);}
+
+  document.addEventListener('click',function(e){
+    if(swipeLock) return;
+    step(e.clientX<innerWidth/3?-1:1);
+  });
+  var sx=0,sy=0;
+  document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  document.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){swipeLock=true;setTimeout(function(){swipeLock=false;},450);step(dx<0?1:-1);}
+  },{passive:true});
+  document.addEventListener('keydown',function(e){
+    switch(e.key){
+      case 'ArrowRight': case 'ArrowDown': case ' ': case 'Spacebar': case 'PageDown': e.preventDefault(); step(1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': e.preventDefault(); step(-1); break;
+      case 'f': case 'F':
+        if(document.fullscreenElement) document.exitFullscreen();
+        else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){});
+        break;
+      case 'h': case 'H': stage.classList.toggle('clean'); break;
+    }
+  });
+
+  show(0);
+})();
+</script>
+</body>
+</html>
