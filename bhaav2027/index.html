@@ -53,23 +53,29 @@
       font-size: 11px;
       color: var(--muted);
     }
-    .btn-json {
-      background: var(--accent);
-      color: #06101d;
-      border: none;
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      min-height: 38px;
-    }
     .range-row {
       display: flex;
       gap: 8px;
       align-items: center;
     }
+    .caller-input {
+      width: 100%;
+      background: #0b1120;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 16px;
+      font-family: inherit;
+      min-height: 40px;
+      margin-bottom: 8px;
+    }
+    .caller-input:focus { outline: none; border-color: var(--accent); }
+    .caller-input.missing { border-color: #f59e0b; }
+    .sync { font-weight: 700; color: var(--muted); }
+    .sync.sending, .sync.pending { color: #fbbf24; }
+    .sync.sent { color: #4ade80; }
+    .sync.failed, .sync.needname { color: #f87171; cursor: pointer; }
     .range-select {
       width: 100%;
       background: #1e293b;
@@ -313,8 +319,8 @@
         <div class="title">Bhaav 2027 Bulky Dialer</div>
         <div class="subtitle">Call • WhatsApp • SMS • Auto-Saved</div>
       </div>
-      <button class="btn-json" onclick="exportJSON()">⬇ Export JSON</button>
     </div>
+    <input id="callerName" class="caller-input" type="text" placeholder="Your name (caller)" autocomplete="name" oninput="onCallerNameInput(this.value)" />
     <div class="range-row">
       <select id="rangeDropdown" class="range-select" onchange="onRangeChange(this.value)"></select>
     </div>
@@ -349,9 +355,12 @@ Amrith 7729987337`;
 
     const STORAGE_KEY = "seva_bulky_dialer_v5";
     const PER_PAGE = 5;
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbzeYnqtLAmgp8svfb3yWiJrRBSbkgOZ5CWm--D0Y5Pv4CXw7D9QKsxOYFKTCluTnQYLPw/exec";
+    const RESPONSE_COL = 9; // column I
+    const CALLER_COL = 10;  // column J
+    const SEND_DELAY_MS = 1500;
 
     const RANGES = [
-      { id: "551-600", label: "Rows 551–600 (Current Batch)", min: 551, max: 600 },
       { id: "1-50", label: "Rows 1–50", min: 1, max: 50 },
       { id: "51-100", label: "Rows 51–100", min: 51, max: 100 },
       { id: "101-150", label: "Rows 101–150", min: 101, max: 150 },
@@ -363,6 +372,7 @@ Amrith 7729987337`;
       { id: "401-450", label: "Rows 401–450", min: 401, max: 450 },
       { id: "451-500", label: "Rows 451–500", min: 451, max: 500 },
       { id: "501-550", label: "Rows 501–550", min: 501, max: 550 },
+      { id: "551-600", label: "Rows 551–600 (Current Batch)", min: 551, max: 600 },
       { id: "601-650", label: "Rows 601–650 (601–618 Data)", min: 601, max: 650 },
       { id: "ALL", label: "All Rows (1–618)", min: 1, max: 9999 }
     ];
@@ -434,6 +444,126 @@ Amrith 7729987337`;
       rec.status = val;
       rec.lastUpdated = new Date().toISOString();
       save();
+      scheduleSend(rowNum, SEND_DELAY_MS);
+    }
+
+    // ---- Google Sheet sync ----
+    const sendTimers = {};
+    const inFlight = {};
+
+    const SYNC_TEXT = {
+      pending: "Waiting to send…",
+      sending: "Sending…",
+      sent: "✓ Sent to sheet",
+      failed: "✕ Not sent · tap to retry",
+      needname: "Add your name at the top to send"
+    };
+
+    function syncLabel(rec) {
+      return SYNC_TEXT[rec && rec.sync] || "Saved on phone";
+    }
+
+    function setSync(rowNum, st) {
+      const rec = state.records[rowNum];
+      if (!rec) return;
+      rec.sync = st;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      const el = document.getElementById("sync-" + rowNum);
+      if (el) {
+        el.textContent = syncLabel(rec);
+        el.className = "sync " + st;
+      }
+    }
+
+    function scheduleSend(rowNum, delay) {
+      clearTimeout(sendTimers[rowNum]);
+      if (!inFlight[rowNum]) setSync(rowNum, "pending");
+      sendTimers[rowNum] = setTimeout(() => sendRow(rowNum), delay);
+    }
+
+    async function writeCell(rowNum, col, value) {
+      const url = `${SHEET_URL}?row=${encodeURIComponent(rowNum)}&col=${encodeURIComponent(col)}&value=${encodeURIComponent(value)}`;
+      const response = await fetch(url);
+      const result = await response.json();
+      if (result.status !== "success") {
+        throw new Error(result.message || "Sheet update failed");
+      }
+    }
+
+    async function sendRow(rowNum) {
+      const rec = state.records[rowNum];
+      if (!rec) return;
+      const caller = (state.callerName || "").trim();
+      if (!caller) {
+        setSync(rowNum, "needname");
+        markCallerMissing();
+        return;
+      }
+      if (inFlight[rowNum]) {
+        inFlight[rowNum].again = true;
+        return;
+      }
+      const value = rec.status || "";
+      inFlight[rowNum] = { again: false };
+      setSync(rowNum, "sending");
+      let ok = true;
+      try {
+        await writeCell(rowNum, RESPONSE_COL, value);
+        await writeCell(rowNum, CALLER_COL, caller);
+        rec.sentValue = value;
+        rec.sentCaller = caller;
+        rec.sentAt = new Date().toISOString();
+      } catch (e) {
+        ok = false;
+        rec.syncError = String(e && e.message || e);
+      }
+      const again = inFlight[rowNum].again;
+      delete inFlight[rowNum];
+      if (again || (rec.status || "") !== value) {
+        scheduleSend(rowNum, 300);
+      } else {
+        setSync(rowNum, ok ? "sent" : "failed");
+        if (!ok) showToast(`Row ${rowNum} not sent to sheet. Saved on phone.`);
+      }
+    }
+
+    function retrySend(rowNum) {
+      const rec = state.records[rowNum];
+      if (rec && (rec.sync === "failed" || rec.sync === "needname")) {
+        if (rec.sync === "needname" && !(state.callerName || "").trim()) {
+          markCallerMissing();
+          document.getElementById("callerName").focus();
+          return;
+        }
+        scheduleSend(rowNum, 0);
+      }
+    }
+
+    // Resend anything that was waiting, failed, or interrupted
+    function resendUnsent() {
+      let i = 0;
+      Object.keys(state.records).forEach(k => {
+        const st = state.records[k].sync;
+        if (st === "pending" || st === "sending" || st === "failed" || st === "needname") {
+          scheduleSend(Number(k), 400 + i * 400);
+          i++;
+        }
+      });
+    }
+
+    function markCallerMissing() {
+      const el = document.getElementById("callerName");
+      if (el) el.classList.toggle("missing", !(state.callerName || "").trim());
+    }
+
+    function onCallerNameInput(val) {
+      state.callerName = val;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      markCallerMissing();
+      clearTimeout(window._callerT);
+      if (val.trim()) {
+        window._callerT = setTimeout(resendUnsent, SEND_DELAY_MS);
+      }
     }
 
     function esc(s) {
@@ -524,11 +654,12 @@ Amrith 7729987337`;
 
             <div class="note-label">
               <span>Status / Note</span>
-              <span>Auto-saved</span>
+              <span id="sync-${c.row}" class="sync ${esc(r.sync || "")}" onclick="retrySend(${c.row})">${syncLabel(r)}</span>
             </div>
             <textarea
               placeholder="Type call status or note..."
               oninput="updateNote(${c.row}, this.value)"
+              onblur="if ((state.records[${c.row}] || {}).sync === 'pending') scheduleSend(${c.row}, 0)"
             >${esc(r.status || "")}</textarea>
           </div>
         `;
@@ -568,42 +699,9 @@ Amrith 7729987337`;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function exportJSON() {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        selectedRange: state.rangeId,
-        sheet: "Calling Seva Satsang Singer Phase 1 - 2027",
-        tab: "Satsang interest - response",
-        contacts: ALL_CONTACTS.map(c => {
-          const r = state.records[c.row] || {};
-          return {
-            row: c.row,
-            name: c.name,
-            contactNameFormatted: `bhaav_${c.row}_${c.name}`,
-            rawPhone: c.rawPhone,
-            dialPhone: c.dialPhone,
-            waPhone: c.waPhone,
-            callCount: r.callCount || 0,
-            waCount: r.waCount || 0,
-            smsCount: r.smsCount || 0,
-            status: r.status || "",
-            lastUpdated: r.lastUpdated || null
-          };
-        })
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `bhaav_bulky_dialer_${state.rangeId}_${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("JSON exported!");
-    }
-
+    document.getElementById("callerName").value = state.callerName || "";
     render();
+    resendUnsent();
   </script>
 </body>
 </html>
