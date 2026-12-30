@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline voice to text</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0f1a14,#e8f3ee);--muted:light-dark(#56635c,#9db3a8);--em:#00a86b;--pink:light-dark(#ffd6e0,#3a2229);--card:light-dark(#f3faf6,#0b2219);--line:light-dark(#d5e6dc,#1c3a2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--em);color:#fff;padding:22px 16px 18px}
+header div,main{max-width:720px;margin:0 auto}
+h1{font-weight:800;font-size:34px;line-height:1.05;margin:0 0 6px}
+header p{margin:0;font-size:15px;opacity:.95}
+main{padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+button,select,label.btn{font:inherit;font-size:16px;min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+label.btn input{display:none}
+.big{flex:1 1 200px;text-align:center;font-weight:700}
+.go{background:var(--em);border-color:var(--em);color:#fff}
+button:disabled,label.off{opacity:.5;pointer-events:none}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+select{flex:1 1 160px}
+#status{background:var(--pink);border-radius:12px;padding:10px 14px;font-size:15px;margin:12px 0}
+progress{width:100%;height:10px;accent-color:var(--em)}
+.tail{color:#e07a00}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--em)}
+.slide{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:15px;color:var(--muted);margin:4px 0 8px}.slide b{color:var(--ink);min-width:3.5em}.slide input{flex:1 1 200px;height:44px;accent-color:var(--em)}
+.legend{font-size:13px;color:var(--muted);margin:6px 0 0}.legend b{color:#e07a00;font-weight:600}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-3px;margin-right:8px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+#out[contenteditable]:focus{outline:3px solid var(--em);outline-offset:2px}
+#out{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:180px;font-size:18px;line-height:1.6;white-space:pre-wrap;unicode-bidi:plaintext}
+.empty{color:var(--muted);font-size:15px}
+small{display:block;color:var(--muted);font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<header><div>
+  <h1>Voice to text, offline</h1>
+  <p>Your audio never leaves this phone.</p>
+</div></header>
+<main>
+  <div class="row">
+    <select id="model" aria-label="Language">
+      <option value="0">English</option>
+      <option value="1">Hindi</option>
+      <option value="2">Marathi</option>
+    </select>
+  </div>
+  <div class="row">
+  </div>
+  <label class="check"><input type="checkbox" id="pausemode"> Pause mode: write each sentence when I pause (slower to appear, more accurate)</label>
+  <label class="slide" for="pausesec">Pause length: <b id="pauseval">0.7 s</b>
+    <input type="range" id="pausesec" min="0.3" max="2" step="0.1" value="0.7"></label>
+  <div class="row">
+    <button class="big go" id="livebtn" disabled>● Live transcribe</button>
+    <button class="big" id="recbtn" disabled>Record, then transcribe</button>
+    <label class="btn big off" id="filebtn">Pick an audio file<input type="file" id="file" accept="audio/*,video/*,.ogg,.oga,.opus,.m4a,.mp3,.wav"></label>
+  </div>
+  <div id="status">Loading the needed components…</div>
+  <div id="out"><span class="empty">Your transcript shows here. Tap it to edit.</span></div>
+  <p class="legend">In live mode, black words are final and <b>orange words</b> may still change.</p>
+  <div class="row">
+    <button id="copy" disabled>Copy text</button>
+    <button id="clear" disabled>Clear</button>
+  </div>
+  <small>The first time you use a language, it loads the needed components (about 32 MB). After that, your audio is turned into text on this phone and never uploaded.</small>
+</main>
+
+<script id="worker-src" type="text/plain">
+let x = null, vad = null, para = null, S = 0; const models = {};
+const mem = () => new Uint8Array(x.memory.buffer);
+const str = p => { if (!p) return null; const m = mem(); let e = p; while (m[e]) e++; return new TextDecoder().decode(m.slice(p, e)); };
+const put = b => { const p = x.tinyasr_alloc(b.length); mem().set(b, p); return [p, b.length]; };
+const free = ([p, n]) => x.tinyasr_dealloc(p, n);
+onmessage = ev => {
+  const m = ev.data;
+  try {
+    if (m.type === "init") {
+      x = new WebAssembly.Instance(new WebAssembly.Module(m.wasm), { env: { now: () => performance.now() / 1000 } }).exports;
+      vad = new Uint8Array(m.vad); para = m.para ? new Uint8Array(m.para) : null;
+      postMessage({ type: "ready" });
+    } else if (m.type === "model") {
+      if (!models[m.file]) {
+        const a = put(new Uint8Array(m.buf)), v = put(vad), err = x.tinyasr_alloc(256);
+        const h = x.tinyasr_load(a[0], a[1], v[0], v[1], err, 256); free(a); free(v);
+        if (!h) { const e = str(err); x.tinyasr_dealloc(err, 256); throw new Error(e || "could not load the model"); }
+        if (para) { const pb = put(para); x.tinyasr_set_para(h, pb[0], pb[1], err, 256); free(pb); }
+        x.tinyasr_dealloc(err, 256);
+        models[m.file] = h;
+      }
+      postMessage({ type: "loaded", file: m.file });
+    } else if (m.type === "live-start") {
+      const l = put(new TextEncoder().encode(m.lang + "\0")), err = x.tinyasr_alloc(512); mem()[err] = 0;
+      S = x.tinyasr_session_new(models[m.file], l[0], x.tinyasr_clock(), 1, 0, err, 512); free(l);
+      const e = str(err); x.tinyasr_dealloc(err, 512);
+      if (!S) throw new Error(e || "could not start live mode");
+    } else if (m.type === "live-audio") {
+      if (!S) return;
+      const p = x.tinyasr_alloc(m.x.length * 4); new Float32Array(x.memory.buffer, p, m.x.length).set(m.x);
+      const ev = JSON.parse(str(x.tinyasr_session_push(S, p, m.x.length))); x.tinyasr_dealloc(p, m.x.length * 4);
+      if (ev.length) postMessage({ type: "live", ev });
+    } else if (m.type === "live-stop") {
+      if (S) { const ev = JSON.parse(str(x.tinyasr_session_finish(S))); x.tinyasr_session_free(S); S = 0; postMessage({ type: "live", ev, end: true }); }
+    } else if (m.type === "file") {
+      const t = performance.now(), total = m.x.length / 16000;
+      const l = put(new TextEncoder().encode(m.lang + "\0")), err = x.tinyasr_alloc(512); mem()[err] = 0;
+      const f = x.tinyasr_file_new(models[m.file], l[0], 1, err, 512); free(l);
+      const e = str(err); x.tinyasr_dealloc(err, 512);
+      if (!f) throw new Error(e || "could not start");
+      const drain = () => { for (let r; (r = x.tinyasr_file_next(f));) {
+        postMessage({ type: "words", words: JSON.parse(str(r)) });
+        postMessage({ type: "progress", done: total ? Math.min(1, x.tinyasr_file_position(f) / total) : 1 });
+      } };
+      for (let off = 0; off < m.x.length; off += 80000) {
+        const ch = m.x.subarray(off, Math.min(off + 80000, m.x.length));
+        const p = x.tinyasr_alloc(ch.length * 4); new Float32Array(x.memory.buffer, p, ch.length).set(ch);
+        x.tinyasr_file_push(f, p, ch.length); x.tinyasr_dealloc(p, ch.length * 4); drain();
+      }
+      x.tinyasr_file_finish(f); drain(); x.tinyasr_file_free(f);
+      postMessage({ type: "done", speed: total / ((performance.now() - t) / 1000) });
+    }
+  } catch (err) { postMessage({ type: "error", text: String(err && err.message || err) }); }
+};
+</script>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const BASE = "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/";
+const LANGS = [
+  { file: "en-ru-uk.tzf", lang: "en" }, { file: "hi-mr-ur.tzf", lang: "hi" }, { file: "hi-mr-ur.tzf", lang: "mr" },
+ ];
+const say = h => { $("status").innerHTML = h; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const loaded = {}, waiting = {};
+let worker, text = "", running = false, mic = null, live = null;
+const unpack = async buf => {
+  const b = new Uint8Array(buf, 0, 2);
+  if (b[0] !== 0x1f || b[1] !== 0x8b) return buf;
+  return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+};
+const get = async (u, onp) => {
+  const r = await fetch(u); if (!r.ok) throw new Error(u + ": " + r.status);
+  if (!onp || !r.body) return r.arrayBuffer();
+  const rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onp(got); }
+  return new Blob(parts).arrayBuffer();
+};
+const pickWasm = async () => {
+  try { const b = await get(BASE + "web/tinyasr-relaxed.wasm"); if (WebAssembly.validate(b)) return b; } catch {}
+  return get(BASE + "web/tinyasr.wasm");
+};
+function setBusy(b) {
+  running = b;
+  $("filebtn").classList.toggle("off", b);
+  if (!mic) $("recbtn").disabled = b;
+  if (!live && !$("livebtn").querySelector(".spin")) $("livebtn").disabled = b;
+  $("model").disabled = b;
+}
+function render() {
+  const lt = live ? joinWords(live.words) : "", lp = live ? joinWords(live.open.concat(live.tail), lt || text) : "";
+  const pre = live && !live.pause && text && (lt || lp) ? "\n\n" : "";
+  if (live && live.pause && live.pending) { $("out").innerHTML = esc(text) + '<span class="tail"> …</span>'; $("copy").disabled = $("clear").disabled = !text; $("out").scrollTop = $("out").scrollHeight; return; }
+  $("out").innerHTML = (text || lt || lp) ? esc(text) + esc(pre + lt) + (lp ? '<span class="tail">' + esc((lt && !/\s$/.test(lt) ? " " : "") + lp) + '</span>' : "") : '<span class="empty">Your transcript shows here.</span>';
+  if (live) $("out").scrollTop = $("out").scrollHeight;
+  $("copy").disabled = $("clear").disabled = !text;
+}
+function getModel(file) {
+  if (loaded[file]) return Promise.resolve();
+  if (waiting[file]) return waiting[file].p;
+  let done, fail; const p = new Promise((a, b) => { done = a; fail = b; }); waiting[file] = { p, done, fail };
+  (async () => {
+    const mb = n => (n / 1e6).toFixed(1);
+    say(`Loading the needed components… <progress max="33" value="0"></progress>`);
+    const buf = await get(BASE + "models/" + file + ".gz", n => say(`Loading the needed components… ${mb(n)} of about 33 MB <progress max="33" value="${n / 1e6}"></progress>`));
+    say("Loading the needed components…");
+    const raw = await unpack(buf);
+    worker.postMessage({ type: "model", file, buf: raw }, [raw]);
+  })().catch(e => { delete waiting[file]; fail(e); });
+  return p;
+}
+// any audio the phone can play, as 16 kHz mono
+async function decode(fileObj) {
+  const data = await fileObj.arrayBuffer();
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  let a;
+  try { a = await ctx.decodeAudioData(data); } finally { ctx.close(); }
+  const n = Math.ceil(a.duration * 16000);
+  const off = new OfflineAudioContext(1, n, 16000), src = off.createBufferSource();
+  src.buffer = a; src.connect(off.destination); src.start();
+  const r = await off.startRendering();
+  return r.getChannelData(0).slice();
+}
+async function transcribe(fileObj, pcm) {
+  if ((!fileObj && !pcm) || running) return;
+  setBusy(true);
+  try {
+    const L = LANGS[+$("model").value];
+    await getModel(L.file);
+    say("Reading the audio…");
+    const x = pcm || await decode(fileObj);
+    if (!x.length) throw new Error("the file has no sound");
+    say(`Transcribing… <progress max="1" value="0"></progress>`);
+    if (text) text += "\n\n";
+    worker.postMessage({ type: "file", file: L.file, lang: L.lang, x }, [x.buffer]);
+  } catch (e) {
+    setBusy(false);
+    say("Something went wrong: " + esc(e.message || e) + ". Try another file, such as an .mp3, .m4a or .ogg.");
+  }
+}
+function onWorker(ev) {
+  const m = ev.data;
+  if (m.type === "ready") { setBusy(false); say("Ready. Record a voice note or pick an audio file."); }
+  else if (m.type === "loaded") { loaded[m.file] = true; waiting[m.file]?.done(); }
+  else if (m.type === "live") onLive(m);
+  else if (m.type === "words") {
+    for (const w of m.words) text += (w.text === "\n" || w.text === "\n\n" || /\s$/.test(text) || !text || w.join) ? w.text : " " + w.text;
+    render();
+  }
+  else if (m.type === "progress" && live) {}
+  else if (m.type === "done" && live && live.pause) { live.pending--; render(); if (live.stopping && !live.pending) endLive(); }
+  else if (m.type === "progress") say(`Transcribing… ${Math.round(100 * m.done)}% <progress max="1" value="${m.done}"></progress>`);
+  else if (m.type === "done") { setBusy(false); say(`Done, ${m.speed.toFixed(1)}× faster than real time on this phone. Pick another clip any time.`); }
+  else if (m.type === "error") {
+    setBusy(false); say("Something went wrong: " + esc(m.text));
+    for (const k in waiting) if (!loaded[k]) { waiting[k].fail(new Error(m.text)); delete waiting[k]; }
+  }
+}
+async function boot() {
+  try {
+    const [wasm, vad, para] = await Promise.all([
+      pickWasm(), get(BASE + "models/silero_vad.onnx.gz").then(unpack), get(BASE + "models/tinypar.tpar.gz").then(unpack).catch(() => null) ]);
+    const url = URL.createObjectURL(new Blob([$("worker-src").textContent], { type: "text/javascript" }));
+    worker = new Worker(url);
+    worker.onmessage = onWorker;
+    worker.onerror = e => { e.preventDefault(); say("The speech engine stopped: " + esc(e.message || "unknown error")); setBusy(false); };
+    worker.postMessage({ type: "init", wasm, vad, para }, [wasm, vad].concat(para ? [para] : []));
+  } catch (e) { say("Could not load the needed components: " + esc(e.message || e)); }
+}
+for (const id of ["file"]) $(id).addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; transcribe(f); });
+
+
+// live mode: the mic streams in. Normal: a tinyasr session, final words black, unsure words orange.
+// Pause mode: each stretch of speech up to a pause is transcribed the fast, accurate way.
+function joinWords(ws) { let s = ""; for (const w of ws) s += (!s || w.join || w.text === "\n" || w.text === "\n\n" || /\s$/.test(s)) ? w.text : " " + w.text; return s; }
+function liveBtn(state) {
+  const b = $("livebtn");
+  if (state === "idle") { b.disabled = running; b.innerHTML = "● Live transcribe"; b.classList.add("go"); }
+  else if (state === "starting") { b.disabled = true; b.innerHTML = '<span class="spin"></span>Starting…'; }
+  else if (state === "on") { b.disabled = false; b.innerHTML = "■ Stop"; b.classList.remove("go"); }
+  else if (state === "stopping") { b.disabled = true; b.innerHTML = '<span class="spin"></span>Stopping…'; }
+}
+function endLive() {
+  if (!live.pause) {
+    const t = joinWords(live.words.concat(live.open, live.tail));
+    if (t) text += (text ? "\n\n" : "") + t;
+  }
+  live = null; setBusy(false); liveBtn("idle"); $("pausemode").disabled = false;
+  say("Stopped. Tap Live transcribe to start again.");
+  render();
+}
+function onLive(m) {
+  if (!live) return;
+  for (const e of m.ev) {
+    if (e.type === "commit") { live.words.push(...e.words); live.open = []; live.tail = []; }
+    else if (e.type === "replace") { live.words = e.words.slice(); live.open = []; live.tail = []; }
+    else if (e.type === "partial") { live.open = e.open || []; live.tail = e.tail || []; }
+  }
+  if (m.end) return endLive();
+  render();
+}
+// pause mode: speech detection on 30 ms frames; a pause (set by the slider) after speech sends that stretch
+function pauseFeed(x) {
+  const P = live.vad;
+  for (let o = 0; o + 480 <= x.length; o += 480) {
+    const f = x.subarray(o, o + 480); let e = 0; for (const v of f) e += v * v;
+    const db = 10 * Math.log10(e / 480 + 1e-12);
+    P.floor = db < P.floor ? db : P.floor + 0.02;  // follows the room's noise, rises slowly
+    const speech = db > Math.max(P.floor + 12, -52);
+    P.buf.push(f.slice());
+    if (speech) { P.heard++; P.quiet = 0; } else P.quiet++;
+    if (!P.heard) { if (P.buf.length > 10) P.buf.shift(); continue; }  // keep 0.3 s before speech starts
+    const Q = Math.round(+$("pausesec").value / 0.03);
+    if ((P.quiet >= Q && P.heard >= 8) || P.buf.length >= 667) flushPause();  // 0.7 s pause, or 20 s of talk
+    else if (P.quiet >= Q) { P.buf = P.buf.slice(-10); P.heard = 0; }  // a click, not speech
+  }
+}
+function flushPause() {
+  const P = live.vad; if (!P.buf.length || !P.heard) { P.buf = []; P.heard = 0; return; }
+  const n = P.buf.reduce((s, c) => s + c.length, 0), x = new Float32Array(n); let k = 0;
+  for (const c of P.buf) { x.set(c, k); k += c.length; }
+  P.buf = []; P.heard = 0; P.quiet = 0;
+  live.pending++; render();
+  worker.postMessage({ type: "file", file: live.file, lang: live.lang, x }, [x.buffer]);
+}
+async function startLive() {
+  const L = LANGS[+$("model").value], pause = $("pausemode").checked;
+  setBusy(true); liveBtn("starting"); $("pausemode").disabled = true;
+  if (!loaded[L.file]) await getModel(L.file);
+  say('<span class="spin"></span>Opening the microphone…');
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const src = ctx.createMediaStreamSource(stream), proc = ctx.createScriptProcessor(4096, 1, 1);
+  const r = ctx.sampleRate / 16000; let pos = 0, prev = 0;
+  live = { stream, ctx, proc, words: [], open: [], tail: [], pause, file: L.file, lang: L.lang, pending: 0, first: true,
+           vad: { floor: -60, buf: [], heard: 0, quiet: 0 } };
+  if (!pause) worker.postMessage({ type: "live-start", file: L.file, lang: L.lang });
+  else if (text) text += "\n\n";
+  proc.onaudioprocess = e => {
+    if (!live || live.stopping) return;
+    const c = e.inputBuffer.getChannelData(0), out = [];
+    while (pos < c.length - 1) { const k = Math.floor(pos), f = pos - k, a = k < 0 ? prev : c[k]; out.push(a + (c[k + 1] - a) * f); pos += r; }
+    pos -= c.length; prev = c[c.length - 1];
+    const x = Float32Array.from(out);
+    if (live.pause) pauseFeed(x); else worker.postMessage({ type: "live-audio", x }, [x.buffer]);
+  };
+  src.connect(proc); proc.connect(ctx.destination);
+  if (ctx.state === "suspended") await ctx.resume();
+  liveBtn("on");
+  say(pause ? "Listening… each sentence appears after you pause." : "Listening… speak now.");
+}
+function stopLive() {
+  const l = live; if (!l || l.stopping) return; l.stopping = true;
+  liveBtn("stopping");
+  l.proc.disconnect(); l.stream.getTracks().forEach(t => t.stop()); l.ctx.close();
+  say('<span class="spin"></span>Finishing the last words…');
+  if (l.pause) { flushPause(); if (!l.pending) endLive(); }
+  else worker.postMessage({ type: "live-stop" });
+}
+$("livebtn").addEventListener("click", async () => {
+  if ($("livebtn").disabled) return;
+  try {
+    if (live) return stopLive();
+    if (running || mic) return;
+    await startLive();
+  } catch (e) {
+    if (live) { try { live.stream.getTracks().forEach(t => t.stop()); live.ctx.close(); } catch {} if (!live.pause) worker.postMessage({ type: "live-stop" }); live = null; }
+    setBusy(false); liveBtn("idle"); $("pausemode").disabled = false;
+    say("Could not use the microphone: " + esc(e.message || e) + ". Allow microphone access for Chrome, or pick an audio file instead.");
+  }
+});
+const showPause = () => { $("pauseval").textContent = (+$("pausesec").value).toFixed(1) + " s"; };
+try { const v = localStorage.getItem("vtt.pausesec"); if (v) $("pausesec").value = v; } catch {}
+showPause();
+$("pausesec").addEventListener("input", () => { showPause(); try { localStorage.setItem("vtt.pausesec", $("pausesec").value); } catch {} });
+try { $("pausemode").checked = localStorage.getItem("vtt.pause") === "1"; } catch {}
+$("pausemode").addEventListener("change", () => { try { localStorage.setItem("vtt.pause", $("pausemode").checked ? "1" : "0"); } catch {} });
+// live microphone: record until Stop, then transcribe the whole clip on the phone
+async function startMic() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const src = ctx.createMediaStreamSource(stream), proc = ctx.createScriptProcessor(4096, 1, 1), chunks = [];
+  proc.onaudioprocess = e => chunks.push(e.inputBuffer.getChannelData(0).slice());
+  src.connect(proc); proc.connect(ctx.destination);
+  if (ctx.state === "suspended") await ctx.resume();
+  mic = { stream, ctx, proc, chunks, t0: Date.now() };
+  $("recbtn").textContent = "■ Stop"; $("filebtn").classList.add("off"); $("model").disabled = true;
+  mic.timer = setInterval(() => say(`Recording… ${Math.round((Date.now() - mic.t0) / 1000)} s. Tap Stop when you're done.`), 500);
+}
+async function stopMic() {
+  const m = mic; mic = null; clearInterval(m.timer);
+  m.proc.disconnect(); m.stream.getTracks().forEach(t => t.stop());
+  const rate = m.ctx.sampleRate; m.ctx.close();
+  $("recbtn").textContent = "Record, then transcribe";
+  const n = m.chunks.reduce((s, c) => s + c.length, 0);
+  if (!n) { setBusy(false); say("No sound was recorded. Check the microphone permission and try again."); return; }
+  const all = new Float32Array(n); let k = 0; for (const c of m.chunks) { all.set(c, k); k += c.length; }
+  const off = new OfflineAudioContext(1, Math.ceil(n / rate * 16000), 16000), b = off.createBuffer(1, n, rate);
+  b.copyToChannel(all, 0);
+  const s = off.createBufferSource(); s.buffer = b; s.connect(off.destination); s.start();
+  const pcm = (await off.startRendering()).getChannelData(0).slice();
+  running = false; transcribe(null, pcm);
+}
+$("recbtn").addEventListener("click", async () => {
+  try {
+    if (mic) return stopMic();
+    if (running) return;
+    const L = LANGS[+$("model").value];
+    if (!loaded[L.file]) { setBusy(true); await getModel(L.file); setBusy(false); }
+    running = true; await startMic();
+  } catch (e) {
+    running = false; setBusy(false);
+    say("Could not use the microphone: " + esc(e.message || e) + ". Allow microphone access for Chrome, or pick an audio file instead.");
+  }
+});
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(text); $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy text", 1500); }
+  catch { const r = document.createRange(); r.selectNodeContents($("out")); getSelection().removeAllRanges(); getSelection().addRange(r); $("copy").textContent = "Selected, tap to copy"; }
+});
+$("clear").addEventListener("click", () => { text = ""; render(); });
+// the transcript can be edited by hand whenever nothing is being written into it
+{
+  const o = $("out");
+  o.contentEditable = "plaintext-only"; if (o.contentEditable !== "plaintext-only") o.contentEditable = "true";
+  o.addEventListener("focus", () => { if (!text && o.querySelector(".empty")) o.textContent = ""; });
+  o.addEventListener("blur", () => { if (!text) render(); });
+  o.addEventListener("input", () => { if (live || running) return; text = o.innerText.replace(/\n$/, ""); $("copy").disabled = $("clear").disabled = !text; });
+}
+try { const s = localStorage.getItem("vtt.lang"); if (s !== null && LANGS[+s]) $("model").value = s; } catch {}
+$("model").addEventListener("change", () => { try { localStorage.setItem("vtt.lang", $("model").value); } catch {} });
+setBusy(true);
+boot();
+}
+</script>
+</body>
+</html>
