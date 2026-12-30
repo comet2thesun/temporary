@@ -8,39 +8,40 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f4f3ef;--card:#ffffff;--card2:#ecebe6;--ink:#111114;--sub:#45454f;--line:#dcdad3;--rec:#ff4b3e;--rec2:#ff8a3d;--gold:#9a5b00}
-:root.dark{color-scheme:dark;--bg:#0b0b0f;--card:#15151c;--card2:#1d1d26;--ink:#f6f6f8;--sub:#c3c3cf;--line:#2c2c38;--gold:#ffc94d}
+:root.dark{color-scheme:dark;--bg:#0b0b0f;--card:#17171f;--card2:#262632;--ink:#f6f6f8;--sub:#cfcfda;--line:#55556a;--gold:#ffc94d}
 .right{display:flex;align-items:center;gap:8px}
-#theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+#fs[hidden]{display:none}
+#theme,#fs{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 body{background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--rec) 22%,transparent),transparent 60%),var(--bg);min-height:100vh}
-main{max-width:620px;margin:0 auto;padding:22px 16px 40px}
+main{max-width:620px;margin:0 auto;padding:16px 16px 18px;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{font:800 26px/1.1 Sora,system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+h1{white-space:nowrap;font:800 24px/1.1 Sora,system-ui,sans-serif;margin:0;letter-spacing:-.02em}
 .badge{font:600 12px/1 Inter,sans-serif;padding:8px 14px;border-radius:99px;background:var(--card2);color:var(--sub);white-space:nowrap}
 .badge i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-right:6px;vertical-align:1px}
 .seg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:16px 0 0}
 .seg button{font:600 15px/1 Inter,sans-serif;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--sub);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .seg button:disabled{opacity:.4}
-.stage{position:relative;display:grid;place-items:center;margin:26px 0 8px;height:250px}
+.stage{position:relative;display:grid;place-items:center;margin:10px 0 6px;height:min(190px,26vh)}
 canvas#wave{position:absolute;inset:0;width:100%;height:100%}
-#orb{position:relative;width:150px;height:150px;border-radius:50%;border:0;cursor:pointer;color:#fff;background:radial-gradient(circle at 35% 30%,var(--rec2),var(--rec) 60%,#c81f18);box-shadow:0 0 0 10px color-mix(in srgb,var(--rec) 18%,transparent),0 18px 50px color-mix(in srgb,var(--rec) 45%,transparent);display:grid;place-items:center;transition:transform .15s}
+#orb{position:relative;width:min(124px,17vh);height:min(124px,17vh);border-radius:50%;border:0;cursor:pointer;color:#fff;background:radial-gradient(circle at 35% 30%,var(--rec2),var(--rec) 60%,#c81f18);box-shadow:0 0 0 10px color-mix(in srgb,var(--rec) 18%,transparent),0 18px 50px color-mix(in srgb,var(--rec) 45%,transparent);display:grid;place-items:center;transition:transform .15s}
 #orb:active{transform:scale(.96)}
-#orb svg{width:54px;height:54px}
+#orb svg{width:44%;height:44%}
 #orb.rec{animation:pulse 1.6s ease-in-out infinite}
-#orb:disabled{filter:grayscale(.6) brightness(.8);cursor:default}
+#orb:disabled{opacity:.6;cursor:default}
 @keyframes pulse{50%{box-shadow:0 0 0 22px color-mix(in srgb,var(--rec) 12%,transparent),0 18px 60px color-mix(in srgb,var(--rec) 55%,transparent)}}
 .orbspin{width:48px;height:48px;border:4px solid #fff;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#orb.rec,.orbspin{animation-duration:4s}}
 #hint{text-align:center;font:600 17px/1.4 Sora,sans-serif;margin:0 0 4px}
-#status{text-align:center;color:var(--sub);font-size:14px;min-height:22px;margin:0 0 16px}
+#status{text-align:center;color:var(--sub);font-size:14px;min-height:22px;margin:0 0 12px}
 #status progress{display:block;width:70%;margin:8px auto 0;height:6px;accent-color:var(--rec)}
-.langs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.langs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0}
 .langs button{font:600 14px/1 Inter,sans-serif;min-height:42px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .langs button[aria-pressed=true]{border-color:var(--rec);background:color-mix(in srgb,var(--rec) 18%,var(--card));}
-.modewrap{display:flex;justify-content:center;margin:4px 0 20px}
+.modewrap{display:flex;justify-content:center;margin:0 0 14px}
 .modepill{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 18px;font:600 13px/1 Inter,sans-serif;color:var(--sub)}
 .modepill select{font:700 15px/1 Sora,sans-serif;color:var(--ink);background:var(--card2);border:0;border-radius:99px;min-height:40px;padding:0 36px 0 16px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;cursor:pointer}
 .modepill select:disabled{opacity:.5}
@@ -48,25 +49,25 @@ canvas#wave{position:absolute;inset:0;width:100%;height:100%}
 .pause.show{display:flex}
 .pause b{color:var(--ink);font:700 15px Sora,sans-serif;min-width:3.2em}
 .pause input{flex:1;height:40px;accent-color:var(--rec)}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:18px 0 0;overflow:hidden}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:16px 0 0;flex:1 0 auto;display:flex;flex-direction:column;min-height:180px}
 .sheet header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 0 18px}
 .sheet h2{font:700 14px/1 Sora,sans-serif;margin:0;color:var(--sub)}
 .tools{display:flex;gap:6px}
 .tools button{font:600 14px/1 Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
-.tools button:disabled{opacity:.4}
-#out{min-height:200px;max-height:55vh;overflow-y:auto;padding:12px 18px 20px;font:500 19px/1.65 Inter,system-ui,sans-serif;color:var(--ink);white-space:pre-wrap;unicode-bidi:plaintext;outline:none}
+.tools button:disabled{opacity:.6}
+#out{flex:1 0 auto;min-height:90px;padding:12px 18px 20px;font:500 19px/1.65 Inter,system-ui,sans-serif;color:var(--ink);white-space:pre-wrap;unicode-bidi:plaintext;outline:none}
 #out:focus{box-shadow:inset 0 0 0 2px var(--rec)}
 .tail{color:var(--gold)}
 .empty{color:var(--sub);font-weight:400;font-size:16px}
 .legend{font-size:13px;color:var(--sub);padding:0 18px 14px;margin:0}.legend b{color:var(--gold)}
-small{display:block;text-align:center;color:var(--sub);font-size:13px;margin-top:18px}
+small{display:block;text-align:center;color:var(--sub);font-size:12.5px;margin-top:10px}
 :focus-visible{outline:3px solid var(--rec2);outline-offset:3px}
 .hide{display:none!important}
 </style>
 </head>
 <body>
 <main>
-  <div class="top"><h1>Voice to text</h1><div class="right"><span class="badge"><i></i>On-device · private</span><button id="theme" aria-label="Switch to dark theme">☾</button></div></div>
+  <div class="top"><h1>Voice to text</h1><div class="right"><span class="badge"><i></i>Private</span><button id="fs" aria-label="Full screen"></button><button id="theme" aria-label="Switch to dark theme">☾</button></div></div>
 
 
   <div class="stage"><canvas id="wave"></canvas>
@@ -87,7 +88,7 @@ small{display:block;text-align:center;color:var(--sub);font-size:13px;margin-top
     <div id="out"><span class="empty">Your words appear here. Tap to edit.</span></div>
     <p class="legend">In live mode, <b>gold words</b> are still being worked out and may change.</p>
   </section>
-  <small>First use of a language loads the needed components (about 32 MB) once. After that, everything stays on your phone.</small>
+  <small>First use downloads under 50 MB, then everything stays on your phone.</small>
 
   <div class="hide">
     <select id="model"><option value="0">English</option><option value="1">Hindi</option><option value="2">Marathi</option></select>
@@ -202,8 +203,8 @@ function getModel(file) {
   let done, fail; const p = new Promise((a, b) => { done = a; fail = b; }); waiting[file] = { p, done, fail };
   (async () => {
     const mb = n => (n / 1e6).toFixed(1);
-    say(`Loading the needed components… <progress max="33" value="0"></progress>`);
-    const buf = await get(BASE + "models/" + file + ".gz", n => say(`Loading the needed components… ${mb(n)} of about 33 MB <progress max="33" value="${n / 1e6}"></progress>`));
+    say(`Loading the needed components (under 50 MB)… <progress max="1" value="0"></progress>`);
+    const buf = await get(BASE + "models/" + file + ".gz", n => say(`Loading the needed components (under 50 MB)… ${Math.min(99, Math.round(n / 3.3e5))}% <progress max="1" value="${Math.min(1, n / 3.3e7)}"></progress>`));
     say("Loading the needed components…");
     const raw = await unpack(buf);
     worker.postMessage({ type: "model", file, buf: raw }, [raw]);
@@ -455,14 +456,16 @@ function setLang(v) {
 }
 const recording = () => /Stop/.test($("livebtn").textContent + $("recbtn").textContent);
 const spinning = () => !!($("livebtn").querySelector(".spin") || $("recbtn").querySelector(".spin"));
+const setHTML = (el, v) => { if (el.dataset.v !== v) { el.dataset.v = v; el.innerHTML = v; } };
+const setText = (el, v) => { if (el.textContent !== v) el.textContent = v; };
 function sync() {
   const orb = $("orb"), rec = recording(), busy = spinning(), locked = $("model").disabled;
   const idleOff = mode === "file" ? $("filebtn").classList.contains("off") : (mode === "rec" ? $("recbtn").disabled : $("livebtn").disabled);
   orb.classList.toggle("rec", rec);
-  if (busy) { orb.innerHTML = '<span class="orbspin"></span>'; orb.disabled = true; $("hint").textContent = /Stopping/.test($("livebtn").textContent) ? "Finishing up…" : "Starting…"; }
-  else if (rec) { orb.innerHTML = ICON.stop; orb.disabled = false; orb.setAttribute("aria-label", "Stop"); $("hint").textContent = mode === "rec" ? "Recording… tap to transcribe" : "Listening… tap to stop"; }
-  else { orb.innerHTML = mode === "file" ? ICON.file : ICON.mic; orb.disabled = idleOff; orb.setAttribute("aria-label", "Start");
-    $("hint").textContent = idleOff && locked ? "Working…" : mode === "file" ? "Tap to choose an audio file" : mode === "rec" ? "Tap to record, then get text" : mode === "pause" ? "Tap and speak, text lands at each pause" : "Tap and start talking"; }
+  if (busy) { setHTML(orb, '<span class="orbspin"></span>'); orb.disabled = true; setText($("hint"), /Stopping/.test($("livebtn").textContent) ? "Finishing up…" : "Starting…"); }
+  else if (rec) { setHTML(orb, ICON.stop); orb.disabled = false; orb.setAttribute("aria-label", "Stop"); setText($("hint"), mode === "rec" ? "Recording… tap to transcribe" : "Listening… tap to stop"); }
+  else { setHTML(orb, mode === "file" ? ICON.file : ICON.mic); orb.disabled = idleOff; orb.setAttribute("aria-label", "Start");
+    setText($("hint"), idleOff && locked ? "Getting ready…" : mode === "file" ? "Tap to choose an audio file" : mode === "rec" ? "Tap to record, then get text" : mode === "pause" ? "Tap and speak, text lands at each pause" : "Tap and start talking"); }
   $("modesel").disabled = rec || busy || locked;
   for (const b of $("langs").children) b.disabled = rec || busy || locked;
 }
@@ -474,7 +477,9 @@ $("orb").addEventListener("click", () => {
 });
 $("modesel").addEventListener("change", () => setMode($("modesel").value));
 $("langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.disabled) setLang(b.dataset.v); });
-new MutationObserver(sync).observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true, attributeFilter: ["disabled", "class"] });
+// watch only the hidden engine controls, never the parts sync() itself changes
+{ const mo = new MutationObserver(sync);
+  for (const id of ["livebtn", "recbtn", "filebtn", "model"]) mo.observe($(id), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["disabled", "class"] }); }
 // live sound wave from whatever stream the page opens
 const cv = $("wave"), g = cv.getContext("2d"); let an = null, data = null, level = 0;
 const orig = navigator.mediaDevices && navigator.mediaDevices.getUserMedia && navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
@@ -501,9 +506,20 @@ let t = 0;
 })();
 { const root = document.documentElement, b = $("theme");
   const apply = d => { root.classList.toggle("dark", d); b.textContent = d ? "☀" : "☾"; b.setAttribute("aria-label", d ? "Switch to light theme" : "Switch to dark theme"); };
-  let d = false; try { d = localStorage.getItem("vtt.theme") === "dark"; } catch {}
+  let d = false;  // always opens in light theme
   apply(d);
-  b.addEventListener("click", () => { d = !root.classList.contains("dark"); apply(d); try { localStorage.setItem("vtt.theme", d ? "dark" : "light"); } catch {} }); }
+  b.addEventListener("click", () => { d = !root.classList.contains("dark"); apply(d); }); }
+{ const b = $("fs"), root = document.documentElement;
+  const go = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const back = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  const req = root.requestFullscreen || root.webkitRequestFullscreen, ex = document.exitFullscreen || document.webkitExitFullscreen;
+  const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const paint = () => { b.innerHTML = isFs() ? back : go; b.setAttribute("aria-label", isFs() ? "Exit full screen" : "Full screen"); };
+  if (!req) b.hidden = true; else {
+    paint();
+    b.addEventListener("click", async () => { try { isFs() ? await ex.call(document) : await req.call(root); } catch {} paint(); });
+    document.addEventListener("fullscreenchange", paint); document.addEventListener("webkitfullscreenchange", paint);
+  } }
 setMode(["live", "pause", "rec", "file"].includes(mode) ? mode : "live");
 let sv = "0"; try { sv = localStorage.getItem("vtt.lang") || "0"; } catch {}
 setLang(["0", "1", "2"].includes(sv) ? sv : "0");
